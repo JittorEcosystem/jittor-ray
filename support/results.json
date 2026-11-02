@@ -1,0 +1,532 @@
+{
+  "runs": [
+    {
+      "hardware": "AMD EPYC 9554 64-Core Processor",
+      "python_version": "3.11.16",
+      "numpy_version": "1.26.4",
+      "measurement_sha256": {
+        "tools/runtime.py": "009b7b8a06112fbd79efa59673ef74e7b5b6b4829b9962f65fae2a2936f52dd0",
+        "tools/run_upstream_tests.py": "4c65d14373209133f95fb4b2dc3d1af332af43dde4a443884fc9b6e4e9f50667",
+        "examples/offline_training.py": "8482e041ac79f4f7a7b3e4af2765d58c981e21316a9d384e553c3f710cbcc318"
+      },
+      "runtime_payload_digest": "745de4cd2e98dbfa45c9a81776bf78d0ccb2a3c9eeb93a00206dd5a353ea0f06",
+      "placement_scope": "CPU probe in the test process; selected nodes have explicit CPU inputs",
+      "backend": "jittor",
+      "device": "cpu",
+      "torch_version": "2.0.2",
+      "library_version": "2.48.0",
+      "upstream_commit": "03491225d59a1ffde99c3628969ccf456be13efd",
+      "core_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+      "framework_payload_digest": "1e4daa1cbe0a8354e4490da2367674ff67d98da0354ca76d67ff2d9380c79914",
+      "framework_payload_files": 1343,
+      "jittor_version": "2.0.2",
+      "fallback_delta": 0,
+      "kind": "official-tests",
+      "selected": [
+        "python/ray/air/tests/test_torch_tensor_utils.py::test_move_tensors_to_device",
+        "python/ray/air/tests/test_torch_tensor_utils.py::test_move_invalid_batch_type",
+        "python/ray/train/tests/test_torch_checkpoint.py::test_from_state_dict",
+        "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_invalid_args",
+        "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_single_tensor",
+        "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_single_tensor_dtype",
+        "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_single_tensor_columns",
+        "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_multi_input",
+        "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_multi_input_single_dtype",
+        "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_multi_input_multi_dtype",
+        "python/ray/train/tests/test_torch_utils.py::test_contains_tensor"
+      ],
+      "collected": [
+        "python/ray/air/tests/test_torch_tensor_utils.py::test_move_tensors_to_device",
+        "python/ray/air/tests/test_torch_tensor_utils.py::test_move_invalid_batch_type",
+        "python/ray/train/tests/test_torch_checkpoint.py::test_from_state_dict",
+        "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_invalid_args",
+        "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_single_tensor",
+        "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_single_tensor_dtype",
+        "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_single_tensor_columns",
+        "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_multi_input",
+        "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_multi_input_single_dtype",
+        "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_multi_input_multi_dtype",
+        "python/ray/train/tests/test_torch_utils.py::test_contains_tensor"
+      ],
+      "reports": [
+        {
+          "nodeid": "python/ray/air/tests/test_torch_tensor_utils.py::test_move_tensors_to_device",
+          "phase": "setup",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/air/tests/test_torch_tensor_utils.py::test_move_tensors_to_device",
+          "phase": "call",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/air/tests/test_torch_tensor_utils.py::test_move_tensors_to_device",
+          "phase": "teardown",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/air/tests/test_torch_tensor_utils.py::test_move_invalid_batch_type",
+          "phase": "setup",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/air/tests/test_torch_tensor_utils.py::test_move_invalid_batch_type",
+          "phase": "call",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/air/tests/test_torch_tensor_utils.py::test_move_invalid_batch_type",
+          "phase": "teardown",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_checkpoint.py::test_from_state_dict",
+          "phase": "setup",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_checkpoint.py::test_from_state_dict",
+          "phase": "call",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_checkpoint.py::test_from_state_dict",
+          "phase": "teardown",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_invalid_args",
+          "phase": "setup",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_invalid_args",
+          "phase": "call",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_invalid_args",
+          "phase": "teardown",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_single_tensor",
+          "phase": "setup",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_single_tensor",
+          "phase": "call",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_single_tensor",
+          "phase": "teardown",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_single_tensor_dtype",
+          "phase": "setup",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_single_tensor_dtype",
+          "phase": "call",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_single_tensor_dtype",
+          "phase": "teardown",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_single_tensor_columns",
+          "phase": "setup",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_single_tensor_columns",
+          "phase": "call",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_single_tensor_columns",
+          "phase": "teardown",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_multi_input",
+          "phase": "setup",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_multi_input",
+          "phase": "call",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_multi_input",
+          "phase": "teardown",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_multi_input_single_dtype",
+          "phase": "setup",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_multi_input_single_dtype",
+          "phase": "call",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_multi_input_single_dtype",
+          "phase": "teardown",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_multi_input_multi_dtype",
+          "phase": "setup",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_multi_input_multi_dtype",
+          "phase": "call",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_multi_input_multi_dtype",
+          "phase": "teardown",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::test_contains_tensor",
+          "phase": "setup",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::test_contains_tensor",
+          "phase": "call",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::test_contains_tensor",
+          "phase": "teardown",
+          "outcome": "passed",
+          "xfail": false
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "test_source_sha256": {
+        "python/ray/air/tests/test_torch_tensor_utils.py": "746e162163d327cb43362eb12d026e06c66659e6342161aeef5ba5883797b6c1",
+        "python/ray/train/tests/test_torch_checkpoint.py": "eff489c5d1090a32f65da627c6acf3f7b128e9fd43f8c3b5d873e6177a3bcfc4",
+        "python/ray/train/tests/test_torch_utils.py": "06e866dc4d72eeee49fdc648df524d2937c5d7e5420dcc1db6b04a88bc06b337"
+      },
+      "raw_sha256": "1d44f22f18bfdb7acfe8bfef5b7f4294e19cccd29511c3f1b3746ffaa1945fa0"
+    },
+    {
+      "hardware": "AMD EPYC 9554 64-Core Processor",
+      "python_version": "3.11.16",
+      "numpy_version": "1.26.4",
+      "measurement_sha256": {
+        "tools/runtime.py": "009b7b8a06112fbd79efa59673ef74e7b5b6b4829b9962f65fae2a2936f52dd0",
+        "tools/run_upstream_tests.py": "4c65d14373209133f95fb4b2dc3d1af332af43dde4a443884fc9b6e4e9f50667",
+        "examples/offline_training.py": "8482e041ac79f4f7a7b3e4af2765d58c981e21316a9d384e553c3f710cbcc318"
+      },
+      "runtime_payload_digest": "745de4cd2e98dbfa45c9a81776bf78d0ccb2a3c9eeb93a00206dd5a353ea0f06",
+      "placement_scope": "CPU probe in the test process; selected nodes have explicit CPU inputs",
+      "backend": "torch",
+      "device": "cpu",
+      "torch_version": "2.11.0+cpu",
+      "library_version": "2.48.0",
+      "upstream_commit": "03491225d59a1ffde99c3628969ccf456be13efd",
+      "fallback_delta": null,
+      "kind": "official-tests",
+      "selected": [
+        "python/ray/air/tests/test_torch_tensor_utils.py::test_move_tensors_to_device",
+        "python/ray/air/tests/test_torch_tensor_utils.py::test_move_invalid_batch_type",
+        "python/ray/train/tests/test_torch_checkpoint.py::test_from_state_dict",
+        "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_invalid_args",
+        "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_single_tensor",
+        "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_single_tensor_dtype",
+        "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_single_tensor_columns",
+        "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_multi_input",
+        "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_multi_input_single_dtype",
+        "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_multi_input_multi_dtype",
+        "python/ray/train/tests/test_torch_utils.py::test_contains_tensor"
+      ],
+      "collected": [
+        "python/ray/air/tests/test_torch_tensor_utils.py::test_move_tensors_to_device",
+        "python/ray/air/tests/test_torch_tensor_utils.py::test_move_invalid_batch_type",
+        "python/ray/train/tests/test_torch_checkpoint.py::test_from_state_dict",
+        "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_invalid_args",
+        "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_single_tensor",
+        "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_single_tensor_dtype",
+        "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_single_tensor_columns",
+        "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_multi_input",
+        "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_multi_input_single_dtype",
+        "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_multi_input_multi_dtype",
+        "python/ray/train/tests/test_torch_utils.py::test_contains_tensor"
+      ],
+      "reports": [
+        {
+          "nodeid": "python/ray/air/tests/test_torch_tensor_utils.py::test_move_tensors_to_device",
+          "phase": "setup",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/air/tests/test_torch_tensor_utils.py::test_move_tensors_to_device",
+          "phase": "call",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/air/tests/test_torch_tensor_utils.py::test_move_tensors_to_device",
+          "phase": "teardown",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/air/tests/test_torch_tensor_utils.py::test_move_invalid_batch_type",
+          "phase": "setup",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/air/tests/test_torch_tensor_utils.py::test_move_invalid_batch_type",
+          "phase": "call",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/air/tests/test_torch_tensor_utils.py::test_move_invalid_batch_type",
+          "phase": "teardown",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_checkpoint.py::test_from_state_dict",
+          "phase": "setup",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_checkpoint.py::test_from_state_dict",
+          "phase": "call",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_checkpoint.py::test_from_state_dict",
+          "phase": "teardown",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_invalid_args",
+          "phase": "setup",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_invalid_args",
+          "phase": "call",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_invalid_args",
+          "phase": "teardown",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_single_tensor",
+          "phase": "setup",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_single_tensor",
+          "phase": "call",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_single_tensor",
+          "phase": "teardown",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_single_tensor_dtype",
+          "phase": "setup",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_single_tensor_dtype",
+          "phase": "call",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_single_tensor_dtype",
+          "phase": "teardown",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_single_tensor_columns",
+          "phase": "setup",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_single_tensor_columns",
+          "phase": "call",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_single_tensor_columns",
+          "phase": "teardown",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_multi_input",
+          "phase": "setup",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_multi_input",
+          "phase": "call",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_multi_input",
+          "phase": "teardown",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_multi_input_single_dtype",
+          "phase": "setup",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_multi_input_single_dtype",
+          "phase": "call",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_multi_input_single_dtype",
+          "phase": "teardown",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_multi_input_multi_dtype",
+          "phase": "setup",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_multi_input_multi_dtype",
+          "phase": "call",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_multi_input_multi_dtype",
+          "phase": "teardown",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::test_contains_tensor",
+          "phase": "setup",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::test_contains_tensor",
+          "phase": "call",
+          "outcome": "passed",
+          "xfail": false
+        },
+        {
+          "nodeid": "python/ray/train/tests/test_torch_utils.py::test_contains_tensor",
+          "phase": "teardown",
+          "outcome": "passed",
+          "xfail": false
+        }
+      ],
+      "collection_errors": [],
+      "exit_code": 0,
+      "test_source_sha256": {
+        "python/ray/air/tests/test_torch_tensor_utils.py": "746e162163d327cb43362eb12d026e06c66659e6342161aeef5ba5883797b6c1",
+        "python/ray/train/tests/test_torch_checkpoint.py": "eff489c5d1090a32f65da627c6acf3f7b128e9fd43f8c3b5d873e6177a3bcfc4",
+        "python/ray/train/tests/test_torch_utils.py": "06e866dc4d72eeee49fdc648df524d2937c5d7e5420dcc1db6b04a88bc06b337"
+      },
+      "raw_sha256": "ea518a97e0d12b84b4557a4068e1033c75e269b2615d719abd5ae8a86da89608"
+    }
+  ],
+  "comparison": {
+    "status": "passed",
+    "device": "cpu",
+    "case": "offline-training",
+    "level": "L3",
+    "upstream_commit": "03491225d59a1ffde99c3628969ccf456be13efd",
+    "atol": 1e-06,
+    "rtol": 1e-05,
+    "max_abs_error": 0.0,
+    "scalar_observations": 60,
+    "batch": 4,
+    "width": 2,
+    "dtype": "float32",
+    "input_sha256": {
+      "candidate": "4e1686f9aea2c56387d1c2e242ee453347c63289de3338bab02f6553b04ce73a",
+      "oracle": "cf738ad73302c1eff24c45274ddf2a9bb9a0720bbefb4dd8518400bcf5121e17"
+    }
+  }
+}
