@@ -104,20 +104,26 @@ def test_recorded_framework_identity_cannot_be_relabelled():
     with pytest.raises(ValueError):validate(results,config)
 
 
-def test_official_tasks_use_real_directories_and_cover_every_script():
+def test_official_tasks_use_real_sources_and_cover_every_script():
     config=verify_sources();rows=tasks(config)[1:]
     assigned=[path for row in rows for path in row['paths']]
     assert sorted(assigned)==sorted(config['examples'])
     assert len(assigned)==len(set(assigned))
-    assert all('/tree/'+config['commit']+'/' in row['url'] for row in rows)
-    assert all(Path(path).is_relative_to(row['directory']) for row in rows for path in row['paths'])
-    assert all(any(Path(path).parent.as_posix()==row['directory'] for path in row['paths']) for row in rows)
-    assert not any(row['id']=='offline-training' for row in rows)
-    if config['library']=='accelerate':
-        assert {row['directory'] for row in rows}=={'examples','examples/by_feature','examples/fsdp2','examples/inference/distributed'}
-    else:
-        tune=next(row for row in rows if row['directory']=='python/ray/tune/examples')
-        assert len(tune['paths'])>20
+    for row in rows:
+        key=row['directory']
+        if key in config['examples']:
+            assert '/blob/' in row['url'] and key in row['paths']
+        else:
+            assert '/tree/' in row['url']
+            assert any(path.startswith(key+'/') for path in row['paths'])
+    groups={row['directory']:row['paths'] for row in rows}
+    assert 'python/ray/tune/examples' not in groups
+    assert 'rllib/examples/envs' not in groups
+    assert len(groups['python/ray/tune/examples/optuna_example.py'])==3
+    assert len(groups['python/ray/train/examples/accelerate'])==2
+    changed=dict(config,examples=config['examples']+['python/ray/tune/examples/new_algorithm.py'])
+    with pytest.raises(ValueError,match='classification'):
+        tasks(changed)
 
 
 def test_template_four_links_and_preserved_local_comparison():
@@ -146,3 +152,29 @@ def test_missing_or_invented_task_names_fail(monkeypatch):
     monkeypatch.setattr(Path,'read_text',missing)
     with pytest.raises(ValueError,match='exactly cover'):
         tasks(verify_sources())
+
+
+def test_top_level_official_workflows_do_not_need_main_guard(tmp_path):
+    from upstream_inventory import discover
+    import subprocess
+    subprocess.run(['git','init','-q',str(tmp_path)],check=True)
+    paths={
+        'python/ray/train/examples/transformers/train.py': 'trainer.fit()\n',
+        'doc/source/serve/doc_code/app.py': 'app = Deployment.bind()\n',
+        'rllib/examples/rl_modules/classes/helper.py': 'framework = try_import()\n',
+        'doc/source/serve/doc_code/types_pb2.py': 'descriptor = build()\n',
+        'python/ray/train/examples/helper.py': 'def build():\n    return trainer.fit()\n',
+    }
+    for name,text in paths.items():
+        path=tmp_path/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_text(text)
+    subprocess.run(['git','-C',str(tmp_path),'add','.'],check=True)
+    assert set(discover(tmp_path,'ray'))=={
+        'python/ray/train/examples/transformers/train.py','doc/source/serve/doc_code/app.py'}
+
+
+def test_inventory_includes_module_level_training_and_serving():
+    examples=set(verify_sources()['examples'])
+    assert {'python/ray/train/examples/transformers/transformers_torch_trainer_basic.py',
+            'doc/source/serve/doc_code/tutorial_pytorch.py',
+            'doc/source/serve/doc_code/streaming_tutorial.py',
+            'rllib/examples/offline_rl/offline_rl_with_image_data.py'} <= examples

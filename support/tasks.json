@@ -1,127 +1,527 @@
 {
-  "python/ray/train/examples/pytorch": {
-    "zh": "PyTorch 分布式训练与调参",
-    "en": "Distributed PyTorch training and tuning"
+  "python/ray/train/examples/pytorch/torch_quick_start.py": {
+    "zh": "PyTorch 分布式训练入门",
+    "en": "Distributed PyTorch training basics"
   },
-  "doc/source/data/examples": {
-    "zh": "图像批量预测与目标检测",
-    "en": "Batch image prediction and object detection"
+  "python/ray/train/examples/pytorch/torch_fashion_mnist_example.py": {
+    "zh": "分布式图像分类训练",
+    "en": "Distributed image classification training"
   },
-  "doc/source/serve/doc_code": {
-    "zh": "模型推理服务部署",
-    "en": "Model inference serving"
+  "python/ray/tune/examples/tune_basic_example.py": {
+    "zh": "超参数搜索入门",
+    "en": "Hyperparameter tuning basics"
   },
-  "python/ray/tune/examples": {
-    "zh": "超参数搜索、调度与实验管理",
-    "en": "Hyperparameter search, scheduling and experiment management"
+  "python/ray/tune/examples/mnist_pytorch.py": {
+    "zh": "PyTorch 模型调参",
+    "en": "PyTorch model tuning"
   },
-  "rllib/examples": {
-    "zh": "强化学习训练与经验回放入门",
-    "en": "Reinforcement-learning training and replay basics"
+  "python/ray/train/examples/pytorch/tune_torch_regression_example.py": {
+    "zh": "分布式训练与 Tune 集成",
+    "en": "Distributed training with Tune"
   },
-  "rllib/examples/checkpoints": {
-    "zh": "策略检查点保存、恢复与导出",
-    "en": "Policy checkpoint saving, restoration and export"
+  "python/ray/train/examples/transformers": {
+    "zh": "Transformers 分布式训练",
+    "en": "Distributed Transformers training"
+  },
+  "doc/source/data/doc_code/key_concepts.py": {
+    "zh": "Ray Data 数据集与批处理入门",
+    "en": "Ray Data datasets and batch processing"
+  },
+  "doc/source/data/doc_code/preprocessors.py": {
+    "zh": "数据预处理与特征变换",
+    "en": "Data preprocessing and feature transforms"
+  },
+  "doc/source/serve/doc_code/quickstart.py": {
+    "zh": "Serve 部署入门",
+    "en": "Serve deployment basics"
+  },
+  "doc/source/serve/doc_code/transformers_example.py": {
+    "zh": "Transformers 生成与翻译服务",
+    "en": "Transformers generation and translation serving"
+  },
+  "doc/source/serve/doc_code/whisper_example.py": {
+    "zh": "Whisper 语音识别服务",
+    "en": "Whisper speech-recognition serving"
+  },
+  "doc/source/serve/doc_code/batching_guide.py": {
+    "zh": "服务动态批处理",
+    "en": "Dynamic request batching"
+  },
+  "doc/source/serve/doc_code/streaming_tutorial.py": {
+    "zh": "生成结果流式服务",
+    "en": "Streaming generation serving"
+  },
+  "doc/source/data/examples/pytorch_resnet_batch_prediction.ipynb": {
+    "zh": "图像分类批量推理",
+    "en": "Batch image classification"
+  },
+  "doc/source/data/examples/batch_inference_object_detection.ipynb": {
+    "zh": "目标检测批量推理",
+    "en": "Batch object detection"
+  },
+  "doc/source/serve/doc_code/vllm_example.py": {
+    "zh": "vLLM 文本生成服务",
+    "en": "vLLM text-generation serving"
+  },
+  "doc/source/serve/doc_code/distilbert.py": {
+    "zh": "文本分类服务",
+    "en": "Text-classification serving"
+  },
+  "doc/source/serve/doc_code/resnet50_example.py": {
+    "zh": "图像分类服务",
+    "en": "Image-classification serving"
+  },
+  "doc/source/serve/doc_code/object_detection.py": {
+    "zh": "目标检测服务",
+    "en": "Object-detection serving"
+  },
+  "doc/source/serve/doc_code/stable_diffusion.py": {
+    "zh": "图像生成服务",
+    "en": "Image-generation serving"
   },
   "rllib/examples/inference": {
     "zh": "训练后策略推理",
     "en": "Post-training policy inference"
   },
-  "rllib/examples/envs": {
-    "zh": "自定义环境与外部仿真接入",
-    "en": "Custom environments and external simulators"
+  "python/ray/tune/examples/async_hyperband_example.py": {
+    "zh": "ASHA 异步早停调参",
+    "en": "ASHA tuning"
   },
-  "rllib/examples/rl_modules": {
-    "zh": "自定义策略网络与模块迁移",
-    "en": "Custom policy networks and module migration"
+  "python/ray/tune/examples/hyperband_example.py": {
+    "zh": "HyperBand 资源调度",
+    "en": "HyperBand scheduling"
   },
-  "rllib/examples/connectors": {
-    "zh": "观测预处理与策略连接器",
-    "en": "Observation preprocessing and policy connectors"
+  "python/ray/tune/examples/optuna_example.py": {
+    "zh": "Optuna 超参数搜索",
+    "en": "Optuna search"
   },
-  "rllib/examples/evaluation": {
-    "zh": "自定义与并行策略评估",
-    "en": "Custom and parallel policy evaluation"
+  "python/ray/tune/examples/hyperopt_conditional_search_space_example.py": {
+    "zh": "HyperOpt 条件搜索空间",
+    "en": "HyperOpt conditional search"
   },
-  "rllib/examples/metrics": {
-    "zh": "训练指标采集",
-    "en": "Training metrics collection"
+  "python/ray/tune/examples/bayesopt_example.py": {
+    "zh": "贝叶斯优化搜索",
+    "en": "Bayesian optimization"
   },
-  "rllib/examples/debugging": {
-    "zh": "确定性采样与训练调试",
-    "en": "Deterministic sampling and training debugging"
+  "python/ray/tune/examples/ax_example.py": {
+    "zh": "Ax 实验搜索",
+    "en": "Ax search"
   },
-  "rllib/examples/ray_tune": {
-    "zh": "强化学习实验管理与调参",
-    "en": "Reinforcement-learning experiment management and tuning"
+  "python/ray/tune/examples/bohb_example.py": {
+    "zh": "BOHB 调参",
+    "en": "BOHB tuning"
+  },
+  "python/ray/tune/examples/nevergrad_example.py": {
+    "zh": "Nevergrad 无梯度搜索",
+    "en": "Nevergrad search"
+  },
+  "python/ray/tune/examples/pbt_example.py": {
+    "zh": "PBT 群体训练调参",
+    "en": "Population-based training"
+  },
+  "python/ray/tune/examples/pb2_example.py": {
+    "zh": "PB2 群体贝叶斯调参",
+    "en": "Population-based bandits"
+  },
+  "python/ray/tune/examples/custom_func_checkpointing.py": {
+    "zh": "调参检查点保存与恢复",
+    "en": "Tuning checkpoints"
+  },
+  "python/ray/tune/examples/logging_example.py": {
+    "zh": "调参日志记录",
+    "en": "Tuning logging"
+  },
+  "python/ray/tune/examples/mlflow_example.py": {
+    "zh": "MLflow 实验跟踪",
+    "en": "MLflow experiment tracking"
   },
   "python/ray/train/examples/accelerate": {
-    "zh": "结合 Accelerate 的分布式训练",
+    "zh": "Accelerate 分布式训练",
     "en": "Distributed training with Accelerate"
   },
   "python/ray/train/examples/deepspeed": {
-    "zh": "结合 DeepSpeed 的分布式训练",
+    "zh": "DeepSpeed 分布式训练",
     "en": "Distributed training with DeepSpeed"
   },
-  "rllib/examples/actions": {
-    "zh": "动作空间与自定义动作分布",
-    "en": "Action spaces and custom action distributions"
+  "doc/source/data/doc_code/custom_datasource_example.py": {
+    "zh": "自定义数据源",
+    "en": "Custom data sources"
   },
-  "rllib/examples/learners": {
-    "zh": "自定义损失与学习器优化",
-    "en": "Custom losses and learner optimization"
+  "python/ray/train/examples/experiment_tracking/lightning_exp_tracking_wandb.py": {
+    "zh": "WandB 训练实验跟踪",
+    "en": "WandB experiment tracking"
   },
-  "rllib/examples/algorithms": {
-    "zh": "自定义强化学习算法",
-    "en": "Custom reinforcement-learning algorithms"
+  "python/ray/train/examples/experiment_tracking/lightning_exp_tracking_tensorboard.py": {
+    "zh": "TensorBoard 训练监控",
+    "en": "TensorBoard training monitoring"
   },
-  "rllib/examples/multi_agent": {
-    "zh": "多智能体协作与自博弈",
-    "en": "Multi-agent cooperation and self-play"
+  "python/ray/train/examples/experiment_tracking/lightning_exp_tracking_comet.py": {
+    "zh": "Comet 训练实验跟踪",
+    "en": "Comet experiment tracking"
   },
-  "rllib/examples/offline_rl": {
-    "zh": "离线强化学习与行为克隆",
-    "en": "Offline reinforcement learning and behavior cloning"
+  "python/ray/air/examples/custom_trainer.py": {
+    "zh": "自定义分布式 Trainer",
+    "en": "Custom distributed trainers"
   },
-  "rllib/examples/gpus": {
-    "zh": "GPU 资源分配与混合精度训练",
-    "en": "GPU resource allocation and mixed-precision training"
+  "doc/source/serve/doc_code/multiplexed.py": {
+    "zh": "多模型复用服务",
+    "en": "Multiplexed model serving"
+  },
+  "doc/source/serve/doc_code/fastapi_example.py": {
+    "zh": "FastAPI 服务接入",
+    "en": "FastAPI service integration"
+  },
+  "doc/source/serve/doc_code/gradio-integration.py": {
+    "zh": "Gradio 交互服务",
+    "en": "Gradio interactive serving"
+  },
+  "doc/source/serve/doc_code/http_guide/http_guide.py": {
+    "zh": "HTTP 请求与连接管理",
+    "en": "HTTP request and connection handling"
+  },
+  "doc/source/serve/doc_code/http_guide/streaming_example.py": {
+    "zh": "HTTP 流式响应",
+    "en": "HTTP response streaming"
+  },
+  "doc/source/serve/doc_code/http_guide/websockets_example.py": {
+    "zh": "WebSocket 双向服务",
+    "en": "WebSocket serving"
+  },
+  "doc/source/serve/doc_code/grpc_proxy": {
+    "zh": "gRPC 服务接入",
+    "en": "gRPC serving"
+  },
+  "doc/source/serve/doc_code/model_composition": {
+    "zh": "多模型服务组合",
+    "en": "Composed model services"
+  },
+  "doc/source/serve/doc_code/app_builder.py": {
+    "zh": "参数化服务应用构建",
+    "en": "Parameterized serving applications"
+  },
+  "doc/source/serve/doc_code/configure_serve_deployment": {
+    "zh": "服务部署配置与更新",
+    "en": "Deployment configuration and updates"
+  },
+  "doc/source/serve/doc_code/autoscale_model_comp_example.py": {
+    "zh": "模型服务自动扩缩容",
+    "en": "Model-serving autoscaling"
+  },
+  "doc/source/serve/doc_code/custom_request_router_app.py": {
+    "zh": "自定义请求路由",
+    "en": "Custom request routing"
+  },
+  "doc/source/serve/doc_code/load_shedding.py": {
+    "zh": "服务过载保护",
+    "en": "Serving load shedding"
+  },
+  "doc/source/serve/doc_code/requests_best_practices.py": {
+    "zh": "请求并发与超时管理",
+    "en": "Request concurrency and timeout management"
+  },
+  "doc/source/serve/doc_code/fault_tolerance": {
+    "zh": "服务故障恢复",
+    "en": "Service fault recovery"
+  },
+  "doc/source/serve/doc_code/monitoring": {
+    "zh": "服务日志与指标监控",
+    "en": "Serving logs and metrics"
+  },
+  "doc/source/serve/doc_code/varying_deps.py": {
+    "zh": "部署依赖隔离",
+    "en": "Deployment dependency isolation"
+  },
+  "doc/source/serve/doc_code/production_guide/text_ml.py": {
+    "zh": "文本分类生产部署",
+    "en": "Production text-classification deployment"
+  },
+  "python/ray/util/client/examples/run_tune.py": {
+    "zh": "Ray Client 远程调参",
+    "en": "Remote tuning with Ray Client"
+  },
+  "rllib/examples/metrics": {
+    "zh": "强化学习训练指标采集",
+    "en": "RL training metrics"
+  },
+  "rllib/examples/checkpoints/continue_training_from_checkpoint.py": {
+    "zh": "策略检查点保存与恢复",
+    "en": "Policy checkpoint saving and restoration"
+  },
+  "rllib/examples/checkpoints/cartpole_dqn_export.py": {
+    "zh": "策略模型导出",
+    "en": "Policy model export"
+  },
+  "rllib/examples/envs/custom_gym_env.py": {
+    "zh": "自定义 Gym 环境",
+    "en": "Custom Gym environments"
+  },
+  "rllib/examples/envs/env_rendering_and_recording.py": {
+    "zh": "环境渲染与录像",
+    "en": "Environment rendering and recording"
+  },
+  "rllib/examples/envs/async_gym_env_vectorization.py": {
+    "zh": "异步环境向量化",
+    "en": "Asynchronous environment vectorization"
+  },
+  "rllib/examples/envs/agents_act_in_sequence.py": {
+    "zh": "多智能体环境动作调度",
+    "en": "Multi-agent environment action scheduling"
+  },
+  "rllib/examples/envs/env_w_protobuf_observations.py": {
+    "zh": "Protobuf 观测空间",
+    "en": "Protobuf observation spaces"
+  },
+  "rllib/examples/envs/env_connecting_to_rllib_w_tcp_client.py": {
+    "zh": "外部环境 TCP 接入",
+    "en": "External environment TCP integration"
+  },
+  "rllib/examples/envs/unity3d_env_local.py": {
+    "zh": "Unity3D 仿真接入",
+    "en": "Unity3D simulation integration"
+  },
+  "rllib/examples/envs/classes/multi_agent/bandit_envs_recommender_system.py": {
+    "zh": "多臂老虎机推荐环境",
+    "en": "Bandit recommendation environment"
+  },
+  "rllib/examples/rl_modules/custom_cnn_rl_module.py": {
+    "zh": "自定义策略网络",
+    "en": "Custom policy networks"
+  },
+  "rllib/examples/rl_modules/action_masking_rl_module.py": {
+    "zh": "策略动作掩码",
+    "en": "Policy action masking"
+  },
+  "rllib/examples/rl_modules/migrate_modelv2_to_new_api_stack_by_config.py": {
+    "zh": "策略模块新接口迁移",
+    "en": "Policy module API migration"
+  },
+  "rllib/examples/rl_modules/pretraining_single_agent_training_multi_agent.py": {
+    "zh": "策略预训练与多智能体迁移",
+    "en": "Policy pretraining and multi-agent transfer"
+  },
+  "rllib/examples/connectors/single_agent_observation_preprocessor.py": {
+    "zh": "自定义观测预处理",
+    "en": "Custom observation preprocessing"
+  },
+  "rllib/examples/connectors/flatten_observations_dict_space.py": {
+    "zh": "字典观测展平",
+    "en": "Dictionary observation flattening"
+  },
+  "rllib/examples/connectors/frame_stacking.py": {
+    "zh": "观测帧堆叠",
+    "en": "Observation frame stacking"
+  },
+  "rllib/examples/connectors/mean_std_filtering.py": {
+    "zh": "观测均值方差归一化",
+    "en": "Observation normalization"
+  },
+  "rllib/examples/connectors/prev_actions_prev_rewards.py": {
+    "zh": "历史动作与奖励连接",
+    "en": "Previous actions and rewards"
+  },
+  "rllib/examples/evaluation/custom_evaluation.py": {
+    "zh": "自定义策略评估",
+    "en": "Custom policy evaluation"
+  },
+  "rllib/examples/evaluation/evaluation_parallel_to_training.py": {
+    "zh": "训练并行策略评估",
+    "en": "Evaluation parallel to training"
+  },
+  "rllib/examples/debugging": {
+    "zh": "确定性采样与训练调试",
+    "en": "Deterministic sampling and debugging"
+  },
+  "rllib/examples/learners/ppo_load_rl_modules.py": {
+    "zh": "PPO 策略模块加载",
+    "en": "PPO module loading"
+  },
+  "rllib/examples/learners/ppo_with_custom_loss_fn.py": {
+    "zh": "PPO 自定义损失",
+    "en": "Custom PPO loss"
+  },
+  "rllib/examples/learners/ppo_with_torch_lr_schedulers.py": {
+    "zh": "PPO 学习率调度",
+    "en": "PPO learning-rate scheduling"
+  },
+  "rllib/examples/learners/separate_vf_lr_and_optimizer.py": {
+    "zh": "价值函数独立优化器",
+    "en": "Separate value-function optimization"
+  },
+  "rllib/examples/actions/autoregressive_actions.py": {
+    "zh": "自回归动作建模",
+    "en": "Autoregressive actions"
+  },
+  "rllib/examples/actions/custom_action_distribution.py": {
+    "zh": "自定义动作分布",
+    "en": "Custom action distributions"
+  },
+  "rllib/examples/actions/nested_action_spaces.py": {
+    "zh": "嵌套动作空间",
+    "en": "Nested action spaces"
+  },
+  "rllib/examples/multi_agent/multi_agent_cartpole.py": {
+    "zh": "多智能体协同训练",
+    "en": "Multi-agent cooperative training"
+  },
+  "rllib/examples/multi_agent/custom_heuristic_policy.py": {
+    "zh": "启发式与学习策略混合",
+    "en": "Heuristic and learned policies"
+  },
+  "rllib/examples/multi_agent/pettingzoo_independent_learning.py": {
+    "zh": "PettingZoo 独立策略训练",
+    "en": "PettingZoo independent learning"
+  },
+  "rllib/examples/multi_agent/pettingzoo_parameter_sharing.py": {
+    "zh": "PettingZoo 参数共享训练",
+    "en": "PettingZoo parameter sharing"
+  },
+  "rllib/examples/multi_agent/self_play_with_open_spiel.py": {
+    "zh": "OpenSpiel 自博弈",
+    "en": "OpenSpiel self-play"
+  },
+  "rllib/examples/centralized_critic.py": {
+    "zh": "集中式 Critic 训练",
+    "en": "Centralized critic training"
+  },
+  "rllib/examples/replay_buffer_api.py": {
+    "zh": "经验回放缓冲区",
+    "en": "Replay buffers"
+  },
+  "rllib/examples/offline_rl/cartpole_recording.py": {
+    "zh": "离线经验数据采集",
+    "en": "Offline experience collection"
+  },
+  "rllib/examples/offline_rl/custom_input_api.py": {
+    "zh": "自定义离线训练输入",
+    "en": "Custom offline training inputs"
+  },
+  "rllib/examples/offline_rl/offline_rl.py": {
+    "zh": "离线强化学习",
+    "en": "Offline reinforcement learning"
+  },
+  "rllib/examples/offline_rl/train_w_bc_finetune_w_ppo.py": {
+    "zh": "行为克隆与 PPO 微调",
+    "en": "Behavior cloning and PPO fine-tuning"
+  },
+  "rllib/examples/ray_tune/custom_experiment.py": {
+    "zh": "强化学习实验定制",
+    "en": "Custom RL experiments"
+  },
+  "rllib/examples/ray_tune/custom_logger.py": {
+    "zh": "强化学习日志定制",
+    "en": "Custom RL logging"
+  },
+  "rllib/examples/ray_tune/custom_progress_reporter.py": {
+    "zh": "强化学习进度监控",
+    "en": "RL progress reporting"
+  },
+  "rllib/examples/gpus/float16_training_and_inference.py": {
+    "zh": "策略混合精度训练与推理",
+    "en": "Mixed-precision policy training and inference"
+  },
+  "rllib/examples/gpus/fractional_gpus_per_learner.py": {
+    "zh": "学习器 GPU 资源分配",
+    "en": "Learner GPU allocation"
+  },
+  "rllib/examples/gpus/gpus_on_env_runners.py": {
+    "zh": "环境采样器 GPU 分配",
+    "en": "Environment-runner GPU allocation"
   },
   "rllib/examples/fault_tolerance": {
     "zh": "环境故障恢复",
     "en": "Environment fault recovery"
   },
-  "python/ray/util/collective/examples": {
-    "zh": "多 GPU 集合通信",
-    "en": "Multi-GPU collective communication"
+  "python/ray/util/collective/examples/nccl_allreduce_example.py": {
+    "zh": "NCCL AllReduce 集合通信",
+    "en": "NCCL AllReduce"
   },
-  "python/ray/tune/examples/pbt_transformers": {
-    "zh": "Transformer 群体训练调参",
-    "en": "Population-based tuning for Transformers"
+  "python/ray/util/collective/examples/nccl_p2p_example_multigpu.py": {
+    "zh": "NCCL 点对点通信",
+    "en": "NCCL point-to-point communication"
   },
   "rllib/examples/ray_serve": {
     "zh": "强化学习策略服务",
-    "en": "Reinforcement-learning policy serving"
-  },
-  "python/ray/train/examples/pytorch/torch_data_prefetch_benchmark": {
-    "zh": "训练数据预取与设备传输测速",
-    "en": "Training data prefetch and device-transfer benchmarks"
+    "en": "RL policy serving"
   },
   "python/ray/train/examples/pytorch_geometric": {
     "zh": "图神经网络分布式训练",
-    "en": "Distributed graph-neural-network training"
+    "en": "Distributed graph neural network training"
   },
-  "python/ray/train/examples/tf": {
-    "zh": "TensorFlow 分布式训练与调参",
-    "en": "Distributed TensorFlow training and tuning"
+  "python/ray/tune/examples/pbt_transformers": {
+    "zh": "Transformer PBT 调参",
+    "en": "Transformer population-based training"
   },
-  "python/ray/train/examples/horovod": {
-    "zh": "结合 Horovod 的分布式训练",
-    "en": "Distributed training with Horovod"
+  "python/ray/tune/examples/pbt_dcgan_mnist": {
+    "zh": "DCGAN PBT 调参",
+    "en": "DCGAN population-based training"
   },
-  "rllib/examples/curiosity": {
-    "zh": "好奇心探索与内在奖励",
-    "en": "Curiosity-driven exploration and intrinsic rewards"
+  "python/ray/tune/examples/mnist_ptl_mini.py": {
+    "zh": "Lightning 模型调参",
+    "en": "Lightning model tuning"
+  },
+  "python/ray/tune/examples/lightgbm_example.py": {
+    "zh": "LightGBM 模型调参",
+    "en": "LightGBM tuning"
+  },
+  "python/ray/tune/examples/xgboost_example.py": {
+    "zh": "XGBoost 模型调参与资源调整",
+    "en": "XGBoost tuning and resource adaptation"
+  },
+  "python/ray/train/examples/tf/tensorflow_quick_start.py": {
+    "zh": "TensorFlow 分布式训练入门",
+    "en": "Distributed TensorFlow training basics"
+  },
+  "python/ray/train/examples/tf/tensorflow_mnist_example.py": {
+    "zh": "TensorFlow 图像分类训练",
+    "en": "TensorFlow image classification"
+  },
+  "python/ray/train/examples/tf/tensorflow_autoencoder_example.py": {
+    "zh": "TensorFlow 自编码器训练",
+    "en": "TensorFlow autoencoder training"
+  },
+  "python/ray/train/examples/tf/tune_tensorflow_mnist_example.py": {
+    "zh": "TensorFlow 分布式训练调参",
+    "en": "Distributed TensorFlow tuning"
+  },
+  "python/ray/tune/examples/tf_mnist_example.py": {
+    "zh": "TensorFlow 与 Keras 模型调参",
+    "en": "TensorFlow and Keras tuning"
+  },
+  "python/ray/train/examples/horovod/horovod_pytorch_example.py": {
+    "zh": "Horovod 分布式训练",
+    "en": "Horovod distributed training"
+  },
+  "python/ray/train/examples/horovod/horovod_tune_example.py": {
+    "zh": "Horovod 训练调参",
+    "en": "Horovod tuning"
+  },
+  "doc/source/serve/doc_code/aws_neuron_core_inference_serve.py": {
+    "zh": "AWS Neuron 模型服务",
+    "en": "AWS Neuron serving"
+  },
+  "rllib/examples/algorithms/vpg_custom_algorithm.py": {
+    "zh": "自定义 VPG 算法",
+    "en": "Custom VPG algorithm"
+  },
+  "rllib/examples/algorithms/appo_custom_algorithm_w_shared_data_actor.py": {
+    "zh": "共享数据 Actor 的 APPO 算法",
+    "en": "APPO with shared-data actors"
+  },
+  "rllib/examples/algorithms/maml_lr_supervised_learning.py": {
+    "zh": "MAML 元学习",
+    "en": "MAML meta-learning"
+  },
+  "rllib/examples/curiosity/count_based_curiosity.py": {
+    "zh": "计数式探索奖励",
+    "en": "Count-based curiosity"
+  },
+  "rllib/examples/curiosity/euclidian_distance_based_curiosity.py": {
+    "zh": "距离式探索奖励",
+    "en": "Distance-based curiosity"
+  },
+  "rllib/examples/curiosity/intrinsic_curiosity_model_based_curiosity.py": {
+    "zh": "内在好奇心模型探索",
+    "en": "Intrinsic curiosity model exploration"
   },
   "rllib/examples/curriculum": {
     "zh": "课程学习",
@@ -131,16 +531,40 @@
     "zh": "分层强化学习",
     "en": "Hierarchical reinforcement learning"
   },
-  "python/ray/tune/examples/pbt_dcgan_mnist": {
-    "zh": "DCGAN 群体训练调参",
-    "en": "Population-based tuning for DCGAN"
+  "rllib/examples/quadx_waypoints.py": {
+    "zh": "无人机航点控制",
+    "en": "Drone waypoint control"
   },
-  "rllib/examples/_old_api_stack": {
-    "zh": "旧版接口的策略与动作建模",
-    "en": "Policy and action modeling with the legacy API"
+  "python/ray/train/examples/pytorch/torch_data_prefetch_benchmark": {
+    "zh": "训练数据预取与传输测速",
+    "en": "Training data prefetch and transfer benchmark"
   },
-  "rllib/examples/_old_api_stack/connectors": {
-    "zh": "旧版接口的策略连接与自博弈",
-    "en": "Legacy policy connectors and self-play"
+  "doc/source/serve/doc_code/intel_gaudi_inference_serve.py": {
+    "zh": "Intel Gaudi 模型服务",
+    "en": "Intel Gaudi serving"
+  },
+  "doc/source/serve/doc_code/sklearn_quickstart.py": {
+    "zh": "Scikit-learn 模型服务",
+    "en": "Scikit-learn model serving"
+  },
+  "doc/source/serve/doc_code/tutorial_tensorflow.py": {
+    "zh": "TensorFlow 模型服务",
+    "en": "TensorFlow model serving"
+  },
+  "rllib/examples/_old_api_stack/parametric_actions_cartpole.py": {
+    "zh": "旧版参数化动作空间",
+    "en": "Legacy parametric actions"
+  },
+  "rllib/examples/_old_api_stack/attention_net_supervised.py": {
+    "zh": "旧版注意力策略训练",
+    "en": "Legacy attention policy training"
+  },
+  "rllib/examples/_old_api_stack/connectors/run_connector_policy.py": {
+    "zh": "旧版策略连接器推理",
+    "en": "Legacy connector policy inference"
+  },
+  "rllib/examples/_old_api_stack/connectors/self_play_with_policy_checkpoint.py": {
+    "zh": "旧版检查点自博弈",
+    "en": "Legacy checkpoint self-play"
   }
 }

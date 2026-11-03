@@ -1,9 +1,18 @@
 """Check executable-example discovery against the clean pinned upstream checkout."""
 import argparse
+import ast
 import json
 from pathlib import Path
 import subprocess
 from runtime import ROOT, verify_sources
+
+
+NON_TASK_HELPERS = {
+    'doc/source/serve/doc_code/fake_email_creator.py': 'Synthetic tutorial data generator',
+    'rllib/examples/catalogs/custom_action_distribution.py': 'Imported catalog implementation',
+    'rllib/examples/catalogs/mobilenet_v2_encoder.py': 'Imported encoder catalog',
+    'rllib/examples/envs/greyscale_env.py': 'Environment wrapper implementation',
+}
 
 
 def discover(checkout, library):
@@ -16,7 +25,20 @@ def discover(checkout, library):
             continue
         if not path.endswith('.py'):continue
         eligible=path.startswith('examples/') if library=='accelerate' else (('/examples/' in path and path.startswith(('python/ray/','rllib/'))) or path.startswith(('doc/source/serve/doc_code/','doc/source/data/doc_code/')))
-        if eligible and '__main__' in (checkout/path).read_text():paths.append(path)
+        if not eligible:continue
+        source=(checkout/path).read_text()
+        if '__main__' in source:
+            paths.append(path)
+            continue
+        # Documentation examples can execute at module scope or expose a bound
+        # Serve application. Definition-only helpers and generated code are not tasks.
+        if any(part in {'classes','models','utils','_docs'} for part in Path(path).parts):continue
+        if path.endswith(('_pb2.py','_pb2_grpc.py','__init__.py','common.py')):continue
+        if path in NON_TASK_HELPERS:continue
+        tree=ast.parse(source)
+        if any(isinstance(node,(ast.Expr,ast.Assign,ast.AnnAssign,ast.With,ast.For))
+               and any(isinstance(part,ast.Call) for part in ast.walk(node))
+               for node in tree.body):paths.append(path)
     return paths
 
 

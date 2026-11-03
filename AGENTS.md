@@ -9,9 +9,11 @@
 - Use independent native PyTorch and Jittor interpreters, explicit CPU selection, and separate compilation caches. Serialize first JIT compilation.
 - Stage task files explicitly and commit with a concise English message.
 
-- Follow the vLLM support/validation template: one unit-test row first, then official example task directories. Never manufacture a directory from a script filename or add a row per model/device variant. Keep all discovered scripts assigned exactly once.
+- Follow the vLLM support/validation template: one unit-test row first, then semantic official example tasks (real directories or representative files for flat layouts). Never manufacture a directory from a script filename or add a row per model/device variant. Keep all discovered scripts assigned exactly once.
 - Keep bilingual semantic task names only in `support/tasks.json`. Each row has four device links to its stable validation section. Show representative selections and results there; keep acceptance rules in testing docs.
 - Local integration examples retain their own validation anchors and evidence, outside the official-example support table. Preserve actual selected test nodes, failed assertions and source identities when regrouping. Never promote an official directory from a local example result.
 - Run generated-page checks and template host regressions after changes; preserve upstream source snapshots and licenses in release archives.
 
 - Implementation priority: keep unit tests first; `support/tasks.json` key order is the sole manual order for the remaining tasks in both support and validation pages. Review priorities by common workflows, mainstream extensions, distributed scaling, then specialist performance/integrations. Explicitly place each new task; never sort alphabetically or by validation status. Keep states, evidence, grouping and anchors unchanged when reordering.
+
+- Collection parents such as Tune examples or all environments are not tasks. Classify each independent semantic scenario in `tools/task_groups.py`; group only model, client/server or API variants of that scenario. Flat layouts link a real representative file. New unclassified source entries must fail.

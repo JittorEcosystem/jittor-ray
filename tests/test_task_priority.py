@@ -39,3 +39,10 @@ def test_manual_priority_order_on_both_pages(en,monkeypatch):
     # Order can change without changing any support cell or validation anchor.
     assert sorted(line for line in original_pages[0].splitlines() if line.startswith('|'))==sorted(line for line in changed_pages[0].splitlines() if line.startswith('|'))
     assert sorted(re.findall(r'<a id="([^"]+)"',original_pages[1]))==sorted(re.findall(r'<a id="([^"]+)"',changed_pages[1]))
+
+
+def test_common_workflows_precede_specialized_features():
+    names=list(json.loads((ROOT/'support/tasks.json').read_text()))
+    assert names.index('python/ray/train/examples/pytorch/torch_quick_start.py') < names.index('python/ray/tune/examples/pbt_transformers')
+    assert names.index('doc/source/serve/doc_code/quickstart.py') < names.index('doc/source/serve/doc_code/intel_gaudi_inference_serve.py')
+    assert '/_old_api_stack/' in names[-1]

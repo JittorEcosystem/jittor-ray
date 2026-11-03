@@ -19,22 +19,9 @@ Ordered by recommended implementation priority; complete the tasks above first.
 
 Selected nodes: `python/ray/air/tests/test_torch_tensor_utils.py::test_move_tensors_to_device`, `python/ray/air/tests/test_torch_tensor_utils.py::test_move_invalid_batch_type`, `python/ray/train/tests/test_torch_checkpoint.py::test_from_state_dict`, `python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_invalid_args`, `python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_single_tensor`, `python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_single_tensor_dtype`, `python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_single_tensor_columns`, `python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_multi_input`, `python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_multi_input_single_dtype`, `python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_multi_input_multi_dtype`, `python/ray/train/tests/test_torch_utils.py::test_contains_tensor`
 
-<a id="task-d85f2de844d6"></a>
+<a id="task-5bd94c415348"></a>
 
-## Distributed PyTorch training and tuning
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | — | Unverified | — | Other configurations |
-| CUDA | — | Unverified | — | Hardware execution pending |
-| ROCm | — | Unverified | — | Hardware execution pending |
-| Ascend | — | Unverified | — | Hardware execution pending |
-
-[Official example directory](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/pytorch)
-
-<a id="task-2f8976cd60c9"></a>
-
-## Batch image prediction and object detection
+## Distributed PyTorch training basics
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -43,24 +30,11 @@ Selected nodes: `python/ray/air/tests/test_torch_tensor_utils.py::test_move_tens
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
-[Official example directory](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/data/examples)
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/pytorch/torch_quick_start.py)
 
-<a id="task-1ff62388b30b"></a>
+<a id="task-2c4f93f7e272"></a>
 
-## Model inference serving
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | — | Unverified | — | Other configurations |
-| CUDA | — | Unverified | — | Hardware execution pending |
-| ROCm | — | Unverified | — | Hardware execution pending |
-| Ascend | — | Unverified | — | Hardware execution pending |
-
-[Official example directory](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code)
-
-<a id="task-69273b8846f8"></a>
-
-## Hyperparameter search, scheduling and experiment management
+## Distributed image classification training
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -69,24 +43,11 @@ Selected nodes: `python/ray/air/tests/test_torch_tensor_utils.py::test_move_tens
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
-[Official example directory](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples)
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/pytorch/torch_fashion_mnist_example.py)
 
-<a id="task-2c4b6d14006c"></a>
+<a id="task-54012e160ae1"></a>
 
-## Reinforcement-learning training and replay basics
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | — | Unverified | — | Other configurations |
-| CUDA | — | Unverified | — | Hardware execution pending |
-| ROCm | — | Unverified | — | Hardware execution pending |
-| Ascend | — | Unverified | — | Hardware execution pending |
-
-[Official example directory](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples)
-
-<a id="task-10842bc87451"></a>
-
-## Policy checkpoint saving, restoration and export
+## Hyperparameter tuning basics
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -95,7 +56,228 @@ Selected nodes: `python/ray/air/tests/test_torch_tensor_utils.py::test_move_tens
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
-[Official example directory](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/checkpoints)
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/tune_basic_example.py)
+
+<a id="task-b5fdc532326a"></a>
+
+## PyTorch model tuning
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/mnist_pytorch.py)
+
+<a id="task-16f5a30fa9ea"></a>
+
+## Distributed training with Tune
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/pytorch/tune_torch_regression_example.py)
+
+<a id="task-985bb70c8b7a"></a>
+
+## Distributed Transformers training
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/transformers)
+
+<a id="task-2270a286ec5e"></a>
+
+## Ray Data datasets and batch processing
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/data/doc_code/key_concepts.py)
+
+<a id="task-58152f42e8bf"></a>
+
+## Data preprocessing and feature transforms
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/data/doc_code/preprocessors.py)
+
+<a id="task-3e8d19ef599a"></a>
+
+## Serve deployment basics
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/quickstart.py)
+
+<a id="task-77297bf16356"></a>
+
+## Transformers generation and translation serving
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/transformers_example.py)
+
+<a id="task-d2161a2572e1"></a>
+
+## Whisper speech-recognition serving
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/whisper_example.py)
+
+<a id="task-2c61083cfd99"></a>
+
+## Dynamic request batching
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/batching_guide.py)
+
+<a id="task-acf30101121c"></a>
+
+## Streaming generation serving
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/streaming_tutorial.py)
+
+<a id="task-642d2e4e64d1"></a>
+
+## Batch image classification
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/data/examples/pytorch_resnet_batch_prediction.ipynb)
+
+<a id="task-714564f3dc09"></a>
+
+## Batch object detection
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/data/examples/batch_inference_object_detection.ipynb)
+
+<a id="task-4f3a0203cd00"></a>
+
+## vLLM text-generation serving
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/vllm_example.py)
+
+<a id="task-1a331d320704"></a>
+
+## Text-classification serving
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/distilbert.py)
+
+<a id="task-7c84f7a7ade7"></a>
+
+## Image-classification serving
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/resnet50_example.py)
+
+<a id="task-c3f21dcec1dc"></a>
+
+## Object-detection serving
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/object_detection.py)
+
+<a id="task-528fbb7f4a8e"></a>
+
+## Image-generation serving
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/stable_diffusion.py)
 
 <a id="task-9429675c2dfc"></a>
 
@@ -108,24 +290,11 @@ Selected nodes: `python/ray/air/tests/test_torch_tensor_utils.py::test_move_tens
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
-[Official example directory](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/inference)
+[Official example](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/inference)
 
-<a id="task-c6d779e71237"></a>
+<a id="task-bd790ba3eef1"></a>
 
-## Custom environments and external simulators
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | — | Unverified | — | Other configurations |
-| CUDA | — | Unverified | — | Hardware execution pending |
-| ROCm | — | Unverified | — | Hardware execution pending |
-| Ascend | — | Unverified | — | Hardware execution pending |
-
-[Official example directory](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/envs)
-
-<a id="task-ee09650aed62"></a>
-
-## Custom policy networks and module migration
+## ASHA tuning
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -134,24 +303,11 @@ Selected nodes: `python/ray/air/tests/test_torch_tensor_utils.py::test_move_tens
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
-[Official example directory](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/rl_modules)
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/async_hyperband_example.py)
 
-<a id="task-f1651e32f35d"></a>
+<a id="task-8702accccfb5"></a>
 
-## Observation preprocessing and policy connectors
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | — | Unverified | — | Other configurations |
-| CUDA | — | Unverified | — | Hardware execution pending |
-| ROCm | — | Unverified | — | Hardware execution pending |
-| Ascend | — | Unverified | — | Hardware execution pending |
-
-[Official example directory](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/connectors)
-
-<a id="task-4ff1c40cc0d7"></a>
-
-## Custom and parallel policy evaluation
+## HyperBand scheduling
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -160,24 +316,11 @@ Selected nodes: `python/ray/air/tests/test_torch_tensor_utils.py::test_move_tens
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
-[Official example directory](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/evaluation)
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/hyperband_example.py)
 
-<a id="task-5d51496fd1c1"></a>
+<a id="task-db13fda39a04"></a>
 
-## Training metrics collection
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | — | Unverified | — | Other configurations |
-| CUDA | — | Unverified | — | Hardware execution pending |
-| ROCm | — | Unverified | — | Hardware execution pending |
-| Ascend | — | Unverified | — | Hardware execution pending |
-
-[Official example directory](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/metrics)
-
-<a id="task-626eb7bffacd"></a>
-
-## Deterministic sampling and training debugging
+## Optuna search
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -186,11 +329,11 @@ Selected nodes: `python/ray/air/tests/test_torch_tensor_utils.py::test_move_tens
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
-[Official example directory](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/debugging)
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/optuna_example.py)
 
-<a id="task-98ce73040c1f"></a>
+<a id="task-3e9de432c113"></a>
 
-## Reinforcement-learning experiment management and tuning
+## HyperOpt conditional search
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -199,7 +342,124 @@ Selected nodes: `python/ray/air/tests/test_torch_tensor_utils.py::test_move_tens
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
-[Official example directory](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/ray_tune)
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/hyperopt_conditional_search_space_example.py)
+
+<a id="task-67d76eed050d"></a>
+
+## Bayesian optimization
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/bayesopt_example.py)
+
+<a id="task-a924e3d86df8"></a>
+
+## Ax search
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/ax_example.py)
+
+<a id="task-5371a6d2b070"></a>
+
+## BOHB tuning
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/bohb_example.py)
+
+<a id="task-f26aa943f24e"></a>
+
+## Nevergrad search
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/nevergrad_example.py)
+
+<a id="task-bd186b5f45aa"></a>
+
+## Population-based training
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/pbt_example.py)
+
+<a id="task-c3050f68e51a"></a>
+
+## Population-based bandits
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/pb2_example.py)
+
+<a id="task-7f855888ee85"></a>
+
+## Tuning checkpoints
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/custom_func_checkpointing.py)
+
+<a id="task-b9d6056900f8"></a>
+
+## Tuning logging
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/logging_example.py)
+
+<a id="task-c23358f76fd4"></a>
+
+## MLflow experiment tracking
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/mlflow_example.py)
 
 <a id="task-119542a936e6"></a>
 
@@ -212,7 +472,7 @@ Selected nodes: `python/ray/air/tests/test_torch_tensor_utils.py::test_move_tens
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
-[Official example directory](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/accelerate)
+[Official example](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/accelerate)
 
 <a id="task-745ebfae204a"></a>
 
@@ -225,24 +485,11 @@ Selected nodes: `python/ray/air/tests/test_torch_tensor_utils.py::test_move_tens
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
-[Official example directory](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/deepspeed)
+[Official example](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/deepspeed)
 
-<a id="task-dce18986e2d6"></a>
+<a id="task-56691f8ee810"></a>
 
-## Action spaces and custom action distributions
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | — | Unverified | — | Other configurations |
-| CUDA | — | Unverified | — | Hardware execution pending |
-| ROCm | — | Unverified | — | Hardware execution pending |
-| Ascend | — | Unverified | — | Hardware execution pending |
-
-[Official example directory](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/actions)
-
-<a id="task-8b2424a6faa4"></a>
-
-## Custom losses and learner optimization
+## Custom data sources
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -251,24 +498,11 @@ Selected nodes: `python/ray/air/tests/test_torch_tensor_utils.py::test_move_tens
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
-[Official example directory](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/learners)
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/data/doc_code/custom_datasource_example.py)
 
-<a id="task-add380003268"></a>
+<a id="task-26df02d9899c"></a>
 
-## Custom reinforcement-learning algorithms
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | — | Unverified | — | Other configurations |
-| CUDA | — | Unverified | — | Hardware execution pending |
-| ROCm | — | Unverified | — | Hardware execution pending |
-| Ascend | — | Unverified | — | Hardware execution pending |
-
-[Official example directory](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/algorithms)
-
-<a id="task-d13f2fd864e9"></a>
-
-## Multi-agent cooperation and self-play
+## WandB experiment tracking
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -277,24 +511,11 @@ Selected nodes: `python/ray/air/tests/test_torch_tensor_utils.py::test_move_tens
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
-[Official example directory](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/multi_agent)
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/experiment_tracking/lightning_exp_tracking_wandb.py)
 
-<a id="task-bf7ee1ce6d7b"></a>
+<a id="task-f3a70e69fddc"></a>
 
-## Offline reinforcement learning and behavior cloning
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | — | Unverified | — | Other configurations |
-| CUDA | — | Unverified | — | Hardware execution pending |
-| ROCm | — | Unverified | — | Hardware execution pending |
-| Ascend | — | Unverified | — | Hardware execution pending |
-
-[Official example directory](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/offline_rl)
-
-<a id="task-435f314437a1"></a>
-
-## GPU resource allocation and mixed-precision training
+## TensorBoard training monitoring
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -303,7 +524,891 @@ Selected nodes: `python/ray/air/tests/test_torch_tensor_utils.py::test_move_tens
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
-[Official example directory](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/gpus)
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/experiment_tracking/lightning_exp_tracking_tensorboard.py)
+
+<a id="task-7266365922c5"></a>
+
+## Comet experiment tracking
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/experiment_tracking/lightning_exp_tracking_comet.py)
+
+<a id="task-bf570eb990e9"></a>
+
+## Custom distributed trainers
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/air/examples/custom_trainer.py)
+
+<a id="task-a28e0448ef29"></a>
+
+## Multiplexed model serving
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/multiplexed.py)
+
+<a id="task-8a8448f3fa48"></a>
+
+## FastAPI service integration
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/fastapi_example.py)
+
+<a id="task-3e4462c37adc"></a>
+
+## Gradio interactive serving
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/gradio-integration.py)
+
+<a id="task-69edc79509b5"></a>
+
+## HTTP request and connection handling
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/http_guide/http_guide.py)
+
+<a id="task-c27e5c6053b5"></a>
+
+## HTTP response streaming
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/http_guide/streaming_example.py)
+
+<a id="task-20da4925ba18"></a>
+
+## WebSocket serving
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/http_guide/websockets_example.py)
+
+<a id="task-1e30dd945e2e"></a>
+
+## gRPC serving
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/grpc_proxy)
+
+<a id="task-f780e03546c2"></a>
+
+## Composed model services
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/model_composition)
+
+<a id="task-29463e4de389"></a>
+
+## Parameterized serving applications
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/app_builder.py)
+
+<a id="task-0fa7526b929d"></a>
+
+## Deployment configuration and updates
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/configure_serve_deployment)
+
+<a id="task-c9287a09ecca"></a>
+
+## Model-serving autoscaling
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/autoscale_model_comp_example.py)
+
+<a id="task-bf046db62fa8"></a>
+
+## Custom request routing
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/custom_request_router_app.py)
+
+<a id="task-ad0d28d40395"></a>
+
+## Serving load shedding
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/load_shedding.py)
+
+<a id="task-a3e46eb209aa"></a>
+
+## Request concurrency and timeout management
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/requests_best_practices.py)
+
+<a id="task-17d61160702f"></a>
+
+## Service fault recovery
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/fault_tolerance)
+
+<a id="task-a4305125dd32"></a>
+
+## Serving logs and metrics
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/monitoring)
+
+<a id="task-174bff2acf45"></a>
+
+## Deployment dependency isolation
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/varying_deps.py)
+
+<a id="task-039bbc9f919e"></a>
+
+## Production text-classification deployment
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/production_guide/text_ml.py)
+
+<a id="task-26ecfe79692e"></a>
+
+## Remote tuning with Ray Client
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/util/client/examples/run_tune.py)
+
+<a id="task-5d51496fd1c1"></a>
+
+## RL training metrics
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/metrics)
+
+<a id="task-afc1fb2bfc9b"></a>
+
+## Policy checkpoint saving and restoration
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/checkpoints/continue_training_from_checkpoint.py)
+
+<a id="task-a180813c0424"></a>
+
+## Policy model export
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/checkpoints/cartpole_dqn_export.py)
+
+<a id="task-6e3704a828fc"></a>
+
+## Custom Gym environments
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/envs/custom_gym_env.py)
+
+<a id="task-7929d77180bd"></a>
+
+## Environment rendering and recording
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/envs/env_rendering_and_recording.py)
+
+<a id="task-620d973022ef"></a>
+
+## Asynchronous environment vectorization
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/envs/async_gym_env_vectorization.py)
+
+<a id="task-7a6b4ae8d0c5"></a>
+
+## Multi-agent environment action scheduling
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/envs/agents_act_in_sequence.py)
+
+<a id="task-5cbd1b407e2d"></a>
+
+## Protobuf observation spaces
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/envs/env_w_protobuf_observations.py)
+
+<a id="task-1e596e93c0cb"></a>
+
+## External environment TCP integration
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/envs/env_connecting_to_rllib_w_tcp_client.py)
+
+<a id="task-7716848d945d"></a>
+
+## Unity3D simulation integration
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/envs/unity3d_env_local.py)
+
+<a id="task-3c3e5ca4c072"></a>
+
+## Bandit recommendation environment
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/envs/classes/multi_agent/bandit_envs_recommender_system.py)
+
+<a id="task-d873f1bc23de"></a>
+
+## Custom policy networks
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/rl_modules/custom_cnn_rl_module.py)
+
+<a id="task-1a8692e0bc24"></a>
+
+## Policy action masking
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/rl_modules/action_masking_rl_module.py)
+
+<a id="task-42257cdb709f"></a>
+
+## Policy module API migration
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/rl_modules/migrate_modelv2_to_new_api_stack_by_config.py)
+
+<a id="task-abbfad5799f4"></a>
+
+## Policy pretraining and multi-agent transfer
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/rl_modules/pretraining_single_agent_training_multi_agent.py)
+
+<a id="task-4acc5348affb"></a>
+
+## Custom observation preprocessing
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/connectors/single_agent_observation_preprocessor.py)
+
+<a id="task-ac76fdc4b5cb"></a>
+
+## Dictionary observation flattening
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/connectors/flatten_observations_dict_space.py)
+
+<a id="task-dc308a3b7848"></a>
+
+## Observation frame stacking
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/connectors/frame_stacking.py)
+
+<a id="task-3841760fff69"></a>
+
+## Observation normalization
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/connectors/mean_std_filtering.py)
+
+<a id="task-b736c79bfa12"></a>
+
+## Previous actions and rewards
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/connectors/prev_actions_prev_rewards.py)
+
+<a id="task-b103b2b57d27"></a>
+
+## Custom policy evaluation
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/evaluation/custom_evaluation.py)
+
+<a id="task-7ea2466117c4"></a>
+
+## Evaluation parallel to training
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/evaluation/evaluation_parallel_to_training.py)
+
+<a id="task-626eb7bffacd"></a>
+
+## Deterministic sampling and debugging
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/debugging)
+
+<a id="task-2ee1b30e6bfd"></a>
+
+## PPO module loading
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/learners/ppo_load_rl_modules.py)
+
+<a id="task-fc40a931c29b"></a>
+
+## Custom PPO loss
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/learners/ppo_with_custom_loss_fn.py)
+
+<a id="task-fa097118776f"></a>
+
+## PPO learning-rate scheduling
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/learners/ppo_with_torch_lr_schedulers.py)
+
+<a id="task-a0029bde30a8"></a>
+
+## Separate value-function optimization
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/learners/separate_vf_lr_and_optimizer.py)
+
+<a id="task-5fa0b5516a54"></a>
+
+## Autoregressive actions
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/actions/autoregressive_actions.py)
+
+<a id="task-6b9af67aefa6"></a>
+
+## Custom action distributions
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/actions/custom_action_distribution.py)
+
+<a id="task-edd70a936078"></a>
+
+## Nested action spaces
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/actions/nested_action_spaces.py)
+
+<a id="task-0aa74d037665"></a>
+
+## Multi-agent cooperative training
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/multi_agent/multi_agent_cartpole.py)
+
+<a id="task-420019f9182d"></a>
+
+## Heuristic and learned policies
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/multi_agent/custom_heuristic_policy.py)
+
+<a id="task-9779124ddd45"></a>
+
+## PettingZoo independent learning
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/multi_agent/pettingzoo_independent_learning.py)
+
+<a id="task-e81c19352e75"></a>
+
+## PettingZoo parameter sharing
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/multi_agent/pettingzoo_parameter_sharing.py)
+
+<a id="task-14543913c55c"></a>
+
+## OpenSpiel self-play
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/multi_agent/self_play_with_open_spiel.py)
+
+<a id="task-d192ed346c2f"></a>
+
+## Centralized critic training
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/centralized_critic.py)
+
+<a id="task-54daa00d7612"></a>
+
+## Replay buffers
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/replay_buffer_api.py)
+
+<a id="task-06f12d2691be"></a>
+
+## Offline experience collection
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/offline_rl/cartpole_recording.py)
+
+<a id="task-295f8eecb4b0"></a>
+
+## Custom offline training inputs
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/offline_rl/custom_input_api.py)
+
+<a id="task-e4f17d8f4722"></a>
+
+## Offline reinforcement learning
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/offline_rl/offline_rl.py)
+
+<a id="task-70417023bb7c"></a>
+
+## Behavior cloning and PPO fine-tuning
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/offline_rl/train_w_bc_finetune_w_ppo.py)
+
+<a id="task-5c52a8fd6591"></a>
+
+## Custom RL experiments
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/ray_tune/custom_experiment.py)
+
+<a id="task-725e79737c9c"></a>
+
+## Custom RL logging
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/ray_tune/custom_logger.py)
+
+<a id="task-7dca7e3403b5"></a>
+
+## RL progress reporting
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/ray_tune/custom_progress_reporter.py)
+
+<a id="task-eda48d072fe8"></a>
+
+## Mixed-precision policy training and inference
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/gpus/float16_training_and_inference.py)
+
+<a id="task-f39d6dd959e6"></a>
+
+## Learner GPU allocation
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/gpus/fractional_gpus_per_learner.py)
+
+<a id="task-a9365ee95fe5"></a>
+
+## Environment-runner GPU allocation
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/gpus/gpus_on_env_runners.py)
 
 <a id="task-a6a410ef61ee"></a>
 
@@ -316,24 +1421,11 @@ Selected nodes: `python/ray/air/tests/test_torch_tensor_utils.py::test_move_tens
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
-[Official example directory](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/fault_tolerance)
+[Official example](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/fault_tolerance)
 
-<a id="task-da7ae507dd3b"></a>
+<a id="task-a6abf5696aeb"></a>
 
-## Multi-GPU collective communication
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | — | Unverified | — | Other configurations |
-| CUDA | — | Unverified | — | Hardware execution pending |
-| ROCm | — | Unverified | — | Hardware execution pending |
-| Ascend | — | Unverified | — | Hardware execution pending |
-
-[Official example directory](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/util/collective/examples)
-
-<a id="task-25fb327ada9e"></a>
-
-## Population-based tuning for Transformers
+## NCCL AllReduce
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -342,11 +1434,24 @@ Selected nodes: `python/ray/air/tests/test_torch_tensor_utils.py::test_move_tens
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
-[Official example directory](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/pbt_transformers)
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/util/collective/examples/nccl_allreduce_example.py)
+
+<a id="task-391af94c8653"></a>
+
+## NCCL point-to-point communication
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/util/collective/examples/nccl_p2p_example_multigpu.py)
 
 <a id="task-abee7eb5219c"></a>
 
-## Reinforcement-learning policy serving
+## RL policy serving
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -355,24 +1460,11 @@ Selected nodes: `python/ray/air/tests/test_torch_tensor_utils.py::test_move_tens
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
-[Official example directory](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/ray_serve)
-
-<a id="task-041e3f380891"></a>
-
-## Training data prefetch and device-transfer benchmarks
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | — | Unverified | — | Other configurations |
-| CUDA | — | Unverified | — | Hardware execution pending |
-| ROCm | — | Unverified | — | Hardware execution pending |
-| Ascend | — | Unverified | — | Hardware execution pending |
-
-[Official example directory](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/pytorch/torch_data_prefetch_benchmark)
+[Official example](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/ray_serve)
 
 <a id="task-0788cd878e68"></a>
 
-## Distributed graph-neural-network training
+## Distributed graph neural network training
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -381,24 +1473,11 @@ Selected nodes: `python/ray/air/tests/test_torch_tensor_utils.py::test_move_tens
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
-[Official example directory](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/pytorch_geometric)
+[Official example](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/pytorch_geometric)
 
-<a id="task-bdef82324ebf"></a>
+<a id="task-25fb327ada9e"></a>
 
-## Distributed TensorFlow training and tuning
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | — | Unverified | — | Other configurations |
-| CUDA | — | Unverified | — | Hardware execution pending |
-| ROCm | — | Unverified | — | Hardware execution pending |
-| Ascend | — | Unverified | — | Hardware execution pending |
-
-[Official example directory](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/tf)
-
-<a id="task-f2239ed2026d"></a>
-
-## Distributed training with Horovod
+## Transformer population-based training
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -407,11 +1486,11 @@ Selected nodes: `python/ray/air/tests/test_torch_tensor_utils.py::test_move_tens
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
-[Official example directory](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/horovod)
+[Official example](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/pbt_transformers)
 
-<a id="task-445e98d7716a"></a>
+<a id="task-0b1cb409cce7"></a>
 
-## Curiosity-driven exploration and intrinsic rewards
+## DCGAN population-based training
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -420,7 +1499,228 @@ Selected nodes: `python/ray/air/tests/test_torch_tensor_utils.py::test_move_tens
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
-[Official example directory](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/curiosity)
+[Official example](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/pbt_dcgan_mnist)
+
+<a id="task-ebf3b19687c6"></a>
+
+## Lightning model tuning
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/mnist_ptl_mini.py)
+
+<a id="task-5a5bd1da60d1"></a>
+
+## LightGBM tuning
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/lightgbm_example.py)
+
+<a id="task-08406c58aaee"></a>
+
+## XGBoost tuning and resource adaptation
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/xgboost_example.py)
+
+<a id="task-d16885483234"></a>
+
+## Distributed TensorFlow training basics
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/tf/tensorflow_quick_start.py)
+
+<a id="task-aff3e150c344"></a>
+
+## TensorFlow image classification
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/tf/tensorflow_mnist_example.py)
+
+<a id="task-e855eede94fb"></a>
+
+## TensorFlow autoencoder training
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/tf/tensorflow_autoencoder_example.py)
+
+<a id="task-ac5e8a48e2f1"></a>
+
+## Distributed TensorFlow tuning
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/tf/tune_tensorflow_mnist_example.py)
+
+<a id="task-0b0d4bb11e1e"></a>
+
+## TensorFlow and Keras tuning
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/tf_mnist_example.py)
+
+<a id="task-d610dc6e5fd9"></a>
+
+## Horovod distributed training
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/horovod/horovod_pytorch_example.py)
+
+<a id="task-0cb51454076f"></a>
+
+## Horovod tuning
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/horovod/horovod_tune_example.py)
+
+<a id="task-2b14d825d5f6"></a>
+
+## AWS Neuron serving
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/aws_neuron_core_inference_serve.py)
+
+<a id="task-fcdaa89d8dc3"></a>
+
+## Custom VPG algorithm
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/algorithms/vpg_custom_algorithm.py)
+
+<a id="task-11db2d00e3ef"></a>
+
+## APPO with shared-data actors
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/algorithms/appo_custom_algorithm_w_shared_data_actor.py)
+
+<a id="task-22234902830e"></a>
+
+## MAML meta-learning
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/algorithms/maml_lr_supervised_learning.py)
+
+<a id="task-c1fe3a9af7b0"></a>
+
+## Count-based curiosity
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/curiosity/count_based_curiosity.py)
+
+<a id="task-4f2c75d6ee0d"></a>
+
+## Distance-based curiosity
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/curiosity/euclidian_distance_based_curiosity.py)
+
+<a id="task-c511febc74e3"></a>
+
+## Intrinsic curiosity model exploration
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/curiosity/intrinsic_curiosity_model_based_curiosity.py)
 
 <a id="task-af87df8a3b3c"></a>
 
@@ -433,7 +1733,7 @@ Selected nodes: `python/ray/air/tests/test_torch_tensor_utils.py::test_move_tens
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
-[Official example directory](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/curriculum)
+[Official example](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/curriculum)
 
 <a id="task-ac7093851605"></a>
 
@@ -446,24 +1746,11 @@ Selected nodes: `python/ray/air/tests/test_torch_tensor_utils.py::test_move_tens
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
-[Official example directory](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/hierarchical)
+[Official example](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/hierarchical)
 
-<a id="task-0b1cb409cce7"></a>
+<a id="task-35fac7b314d6"></a>
 
-## Population-based tuning for DCGAN
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | — | Unverified | — | Other configurations |
-| CUDA | — | Unverified | — | Hardware execution pending |
-| ROCm | — | Unverified | — | Hardware execution pending |
-| Ascend | — | Unverified | — | Hardware execution pending |
-
-[Official example directory](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/pbt_dcgan_mnist)
-
-<a id="task-5d97fad51e89"></a>
-
-## Policy and action modeling with the legacy API
+## Drone waypoint control
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -472,11 +1759,11 @@ Selected nodes: `python/ray/air/tests/test_torch_tensor_utils.py::test_move_tens
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
-[Official example directory](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/_old_api_stack)
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/quadx_waypoints.py)
 
-<a id="task-983c75510a49"></a>
+<a id="task-041e3f380891"></a>
 
-## Legacy policy connectors and self-play
+## Training data prefetch and transfer benchmark
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -485,7 +1772,98 @@ Selected nodes: `python/ray/air/tests/test_torch_tensor_utils.py::test_move_tens
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
-[Official example directory](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/_old_api_stack/connectors)
+[Official example](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/pytorch/torch_data_prefetch_benchmark)
+
+<a id="task-e4904488ed7d"></a>
+
+## Intel Gaudi serving
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/intel_gaudi_inference_serve.py)
+
+<a id="task-dda5fdd54e44"></a>
+
+## Scikit-learn model serving
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/sklearn_quickstart.py)
+
+<a id="task-1caf5e4bc21f"></a>
+
+## TensorFlow model serving
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/tutorial_tensorflow.py)
+
+<a id="task-08f0e69257b4"></a>
+
+## Legacy parametric actions
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/_old_api_stack/parametric_actions_cartpole.py)
+
+<a id="task-60584041fd3f"></a>
+
+## Legacy attention policy training
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/_old_api_stack/attention_net_supervised.py)
+
+<a id="task-590d78ddfdd2"></a>
+
+## Legacy connector policy inference
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/_old_api_stack/connectors/run_connector_policy.py)
+
+<a id="task-67ccdaa5cdd5"></a>
+
+## Legacy checkpoint self-play
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | — | Unverified | — | Other configurations |
+| CUDA | — | Unverified | — | Hardware execution pending |
+| ROCm | — | Unverified | — | Hardware execution pending |
+| Ascend | — | Unverified | — | Hardware execution pending |
+
+[Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/_old_api_stack/connectors/self_play_with_policy_checkpoint.py)
 
 <a id="offline-training"></a>
 
