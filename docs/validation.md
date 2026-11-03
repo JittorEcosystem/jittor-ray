@@ -2,6 +2,8 @@
 
 [中文](validation.md) · [English](validation.en.md)
 
+按建议实施优先级排序，优先完成上方任务。
+
 [功能支持](support.md) · [验收标准](testing.md#acceptance-criteria)
 
 <a id="unit-tests"></a>
@@ -16,6 +18,19 @@
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
 选定节点：`python/ray/air/tests/test_torch_tensor_utils.py::test_move_tensors_to_device`, `python/ray/air/tests/test_torch_tensor_utils.py::test_move_invalid_batch_type`, `python/ray/train/tests/test_torch_checkpoint.py::test_from_state_dict`, `python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_invalid_args`, `python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_single_tensor`, `python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_single_tensor_dtype`, `python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_single_tensor_columns`, `python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_multi_input`, `python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_multi_input_single_dtype`, `python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_multi_input_multi_dtype`, `python/ray/train/tests/test_torch_utils.py::test_contains_tensor`
+
+<a id="task-d85f2de844d6"></a>
+
+## PyTorch 分布式训练与调参
+
+| 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
+|---|---|---|---|---|
+| CPU | — | 未验证 | — | 其他配置 |
+| CUDA | — | 未验证 | — | 待目标硬件执行 |
+| ROCm | — | 未验证 | — | 待目标硬件执行 |
+| Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/pytorch)
 
 <a id="task-2f8976cd60c9"></a>
 
@@ -43,6 +58,149 @@
 
 [官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code)
 
+<a id="task-69273b8846f8"></a>
+
+## 超参数搜索、调度与实验管理
+
+| 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
+|---|---|---|---|---|
+| CPU | — | 未验证 | — | 其他配置 |
+| CUDA | — | 未验证 | — | 待目标硬件执行 |
+| ROCm | — | 未验证 | — | 待目标硬件执行 |
+| Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples)
+
+<a id="task-2c4b6d14006c"></a>
+
+## 强化学习训练与经验回放入门
+
+| 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
+|---|---|---|---|---|
+| CPU | — | 未验证 | — | 其他配置 |
+| CUDA | — | 未验证 | — | 待目标硬件执行 |
+| ROCm | — | 未验证 | — | 待目标硬件执行 |
+| Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples)
+
+<a id="task-10842bc87451"></a>
+
+## 策略检查点保存、恢复与导出
+
+| 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
+|---|---|---|---|---|
+| CPU | — | 未验证 | — | 其他配置 |
+| CUDA | — | 未验证 | — | 待目标硬件执行 |
+| ROCm | — | 未验证 | — | 待目标硬件执行 |
+| Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/checkpoints)
+
+<a id="task-9429675c2dfc"></a>
+
+## 训练后策略推理
+
+| 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
+|---|---|---|---|---|
+| CPU | — | 未验证 | — | 其他配置 |
+| CUDA | — | 未验证 | — | 待目标硬件执行 |
+| ROCm | — | 未验证 | — | 待目标硬件执行 |
+| Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/inference)
+
+<a id="task-c6d779e71237"></a>
+
+## 自定义环境与外部仿真接入
+
+| 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
+|---|---|---|---|---|
+| CPU | — | 未验证 | — | 其他配置 |
+| CUDA | — | 未验证 | — | 待目标硬件执行 |
+| ROCm | — | 未验证 | — | 待目标硬件执行 |
+| Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/envs)
+
+<a id="task-ee09650aed62"></a>
+
+## 自定义策略网络与模块迁移
+
+| 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
+|---|---|---|---|---|
+| CPU | — | 未验证 | — | 其他配置 |
+| CUDA | — | 未验证 | — | 待目标硬件执行 |
+| ROCm | — | 未验证 | — | 待目标硬件执行 |
+| Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/rl_modules)
+
+<a id="task-f1651e32f35d"></a>
+
+## 观测预处理与策略连接器
+
+| 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
+|---|---|---|---|---|
+| CPU | — | 未验证 | — | 其他配置 |
+| CUDA | — | 未验证 | — | 待目标硬件执行 |
+| ROCm | — | 未验证 | — | 待目标硬件执行 |
+| Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/connectors)
+
+<a id="task-4ff1c40cc0d7"></a>
+
+## 自定义与并行策略评估
+
+| 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
+|---|---|---|---|---|
+| CPU | — | 未验证 | — | 其他配置 |
+| CUDA | — | 未验证 | — | 待目标硬件执行 |
+| ROCm | — | 未验证 | — | 待目标硬件执行 |
+| Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/evaluation)
+
+<a id="task-5d51496fd1c1"></a>
+
+## 训练指标采集
+
+| 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
+|---|---|---|---|---|
+| CPU | — | 未验证 | — | 其他配置 |
+| CUDA | — | 未验证 | — | 待目标硬件执行 |
+| ROCm | — | 未验证 | — | 待目标硬件执行 |
+| Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/metrics)
+
+<a id="task-626eb7bffacd"></a>
+
+## 确定性采样与训练调试
+
+| 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
+|---|---|---|---|---|
+| CPU | — | 未验证 | — | 其他配置 |
+| CUDA | — | 未验证 | — | 待目标硬件执行 |
+| ROCm | — | 未验证 | — | 待目标硬件执行 |
+| Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/debugging)
+
+<a id="task-98ce73040c1f"></a>
+
+## 强化学习实验管理与调参
+
+| 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
+|---|---|---|---|---|
+| CPU | — | 未验证 | — | 其他配置 |
+| CUDA | — | 未验证 | — | 待目标硬件执行 |
+| ROCm | — | 未验证 | — | 待目标硬件执行 |
+| Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/ray_tune)
+
 <a id="task-119542a936e6"></a>
 
 ## 结合 Accelerate 的分布式训练
@@ -69,22 +227,9 @@
 
 [官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/deepspeed)
 
-<a id="task-f2239ed2026d"></a>
+<a id="task-dce18986e2d6"></a>
 
-## 结合 Horovod 的分布式训练
-
-| 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
-|---|---|---|---|---|
-| CPU | — | 未验证 | — | 其他配置 |
-| CUDA | — | 未验证 | — | 待目标硬件执行 |
-| ROCm | — | 未验证 | — | 待目标硬件执行 |
-| Ascend | — | 未验证 | — | 待目标硬件执行 |
-
-[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/horovod)
-
-<a id="task-d85f2de844d6"></a>
-
-## PyTorch 分布式训练与调参
+## 动作空间与自定义动作分布
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
@@ -93,7 +238,124 @@
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
-[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/pytorch)
+[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/actions)
+
+<a id="task-8b2424a6faa4"></a>
+
+## 自定义损失与学习器优化
+
+| 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
+|---|---|---|---|---|
+| CPU | — | 未验证 | — | 其他配置 |
+| CUDA | — | 未验证 | — | 待目标硬件执行 |
+| ROCm | — | 未验证 | — | 待目标硬件执行 |
+| Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/learners)
+
+<a id="task-add380003268"></a>
+
+## 自定义强化学习算法
+
+| 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
+|---|---|---|---|---|
+| CPU | — | 未验证 | — | 其他配置 |
+| CUDA | — | 未验证 | — | 待目标硬件执行 |
+| ROCm | — | 未验证 | — | 待目标硬件执行 |
+| Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/algorithms)
+
+<a id="task-d13f2fd864e9"></a>
+
+## 多智能体协作与自博弈
+
+| 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
+|---|---|---|---|---|
+| CPU | — | 未验证 | — | 其他配置 |
+| CUDA | — | 未验证 | — | 待目标硬件执行 |
+| ROCm | — | 未验证 | — | 待目标硬件执行 |
+| Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/multi_agent)
+
+<a id="task-bf7ee1ce6d7b"></a>
+
+## 离线强化学习与行为克隆
+
+| 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
+|---|---|---|---|---|
+| CPU | — | 未验证 | — | 其他配置 |
+| CUDA | — | 未验证 | — | 待目标硬件执行 |
+| ROCm | — | 未验证 | — | 待目标硬件执行 |
+| Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/offline_rl)
+
+<a id="task-435f314437a1"></a>
+
+## GPU 资源分配与混合精度训练
+
+| 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
+|---|---|---|---|---|
+| CPU | — | 未验证 | — | 其他配置 |
+| CUDA | — | 未验证 | — | 待目标硬件执行 |
+| ROCm | — | 未验证 | — | 待目标硬件执行 |
+| Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/gpus)
+
+<a id="task-a6a410ef61ee"></a>
+
+## 环境故障恢复
+
+| 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
+|---|---|---|---|---|
+| CPU | — | 未验证 | — | 其他配置 |
+| CUDA | — | 未验证 | — | 待目标硬件执行 |
+| ROCm | — | 未验证 | — | 待目标硬件执行 |
+| Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/fault_tolerance)
+
+<a id="task-da7ae507dd3b"></a>
+
+## 多 GPU 集合通信
+
+| 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
+|---|---|---|---|---|
+| CPU | — | 未验证 | — | 其他配置 |
+| CUDA | — | 未验证 | — | 待目标硬件执行 |
+| ROCm | — | 未验证 | — | 待目标硬件执行 |
+| Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/util/collective/examples)
+
+<a id="task-25fb327ada9e"></a>
+
+## Transformer 群体训练调参
+
+| 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
+|---|---|---|---|---|
+| CPU | — | 未验证 | — | 其他配置 |
+| CUDA | — | 未验证 | — | 待目标硬件执行 |
+| ROCm | — | 未验证 | — | 待目标硬件执行 |
+| Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/pbt_transformers)
+
+<a id="task-abee7eb5219c"></a>
+
+## 强化学习策略服务
+
+| 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
+|---|---|---|---|---|
+| CPU | — | 未验证 | — | 其他配置 |
+| CUDA | — | 未验证 | — | 待目标硬件执行 |
+| ROCm | — | 未验证 | — | 待目标硬件执行 |
+| Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/ray_serve)
 
 <a id="task-041e3f380891"></a>
 
@@ -134,22 +396,9 @@
 
 [官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/tf)
 
-<a id="task-69273b8846f8"></a>
+<a id="task-f2239ed2026d"></a>
 
-## 超参数搜索、调度与实验管理
-
-| 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
-|---|---|---|---|---|
-| CPU | — | 未验证 | — | 其他配置 |
-| CUDA | — | 未验证 | — | 待目标硬件执行 |
-| ROCm | — | 未验证 | — | 待目标硬件执行 |
-| Ascend | — | 未验证 | — | 待目标硬件执行 |
-
-[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples)
-
-<a id="task-0b1cb409cce7"></a>
-
-## DCGAN 群体训练调参
+## 结合 Horovod 的分布式训练
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
@@ -158,124 +407,7 @@
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
-[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/pbt_dcgan_mnist)
-
-<a id="task-25fb327ada9e"></a>
-
-## Transformer 群体训练调参
-
-| 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
-|---|---|---|---|---|
-| CPU | — | 未验证 | — | 其他配置 |
-| CUDA | — | 未验证 | — | 待目标硬件执行 |
-| ROCm | — | 未验证 | — | 待目标硬件执行 |
-| Ascend | — | 未验证 | — | 待目标硬件执行 |
-
-[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/pbt_transformers)
-
-<a id="task-da7ae507dd3b"></a>
-
-## 多 GPU 集合通信
-
-| 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
-|---|---|---|---|---|
-| CPU | — | 未验证 | — | 其他配置 |
-| CUDA | — | 未验证 | — | 待目标硬件执行 |
-| ROCm | — | 未验证 | — | 待目标硬件执行 |
-| Ascend | — | 未验证 | — | 待目标硬件执行 |
-
-[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/util/collective/examples)
-
-<a id="task-2c4b6d14006c"></a>
-
-## 强化学习训练与经验回放入门
-
-| 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
-|---|---|---|---|---|
-| CPU | — | 未验证 | — | 其他配置 |
-| CUDA | — | 未验证 | — | 待目标硬件执行 |
-| ROCm | — | 未验证 | — | 待目标硬件执行 |
-| Ascend | — | 未验证 | — | 待目标硬件执行 |
-
-[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples)
-
-<a id="task-5d97fad51e89"></a>
-
-## 旧版接口的策略与动作建模
-
-| 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
-|---|---|---|---|---|
-| CPU | — | 未验证 | — | 其他配置 |
-| CUDA | — | 未验证 | — | 待目标硬件执行 |
-| ROCm | — | 未验证 | — | 待目标硬件执行 |
-| Ascend | — | 未验证 | — | 待目标硬件执行 |
-
-[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/_old_api_stack)
-
-<a id="task-983c75510a49"></a>
-
-## 旧版接口的策略连接与自博弈
-
-| 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
-|---|---|---|---|---|
-| CPU | — | 未验证 | — | 其他配置 |
-| CUDA | — | 未验证 | — | 待目标硬件执行 |
-| ROCm | — | 未验证 | — | 待目标硬件执行 |
-| Ascend | — | 未验证 | — | 待目标硬件执行 |
-
-[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/_old_api_stack/connectors)
-
-<a id="task-dce18986e2d6"></a>
-
-## 动作空间与自定义动作分布
-
-| 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
-|---|---|---|---|---|
-| CPU | — | 未验证 | — | 其他配置 |
-| CUDA | — | 未验证 | — | 待目标硬件执行 |
-| ROCm | — | 未验证 | — | 待目标硬件执行 |
-| Ascend | — | 未验证 | — | 待目标硬件执行 |
-
-[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/actions)
-
-<a id="task-add380003268"></a>
-
-## 自定义强化学习算法
-
-| 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
-|---|---|---|---|---|
-| CPU | — | 未验证 | — | 其他配置 |
-| CUDA | — | 未验证 | — | 待目标硬件执行 |
-| ROCm | — | 未验证 | — | 待目标硬件执行 |
-| Ascend | — | 未验证 | — | 待目标硬件执行 |
-
-[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/algorithms)
-
-<a id="task-10842bc87451"></a>
-
-## 策略检查点保存、恢复与导出
-
-| 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
-|---|---|---|---|---|
-| CPU | — | 未验证 | — | 其他配置 |
-| CUDA | — | 未验证 | — | 待目标硬件执行 |
-| ROCm | — | 未验证 | — | 待目标硬件执行 |
-| Ascend | — | 未验证 | — | 待目标硬件执行 |
-
-[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/checkpoints)
-
-<a id="task-f1651e32f35d"></a>
-
-## 观测预处理与策略连接器
-
-| 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
-|---|---|---|---|---|
-| CPU | — | 未验证 | — | 其他配置 |
-| CUDA | — | 未验证 | — | 待目标硬件执行 |
-| ROCm | — | 未验证 | — | 待目标硬件执行 |
-| Ascend | — | 未验证 | — | 待目标硬件执行 |
-
-[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/connectors)
+[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/horovod)
 
 <a id="task-445e98d7716a"></a>
 
@@ -303,71 +435,6 @@
 
 [官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/curriculum)
 
-<a id="task-626eb7bffacd"></a>
-
-## 确定性采样与训练调试
-
-| 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
-|---|---|---|---|---|
-| CPU | — | 未验证 | — | 其他配置 |
-| CUDA | — | 未验证 | — | 待目标硬件执行 |
-| ROCm | — | 未验证 | — | 待目标硬件执行 |
-| Ascend | — | 未验证 | — | 待目标硬件执行 |
-
-[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/debugging)
-
-<a id="task-c6d779e71237"></a>
-
-## 自定义环境与外部仿真接入
-
-| 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
-|---|---|---|---|---|
-| CPU | — | 未验证 | — | 其他配置 |
-| CUDA | — | 未验证 | — | 待目标硬件执行 |
-| ROCm | — | 未验证 | — | 待目标硬件执行 |
-| Ascend | — | 未验证 | — | 待目标硬件执行 |
-
-[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/envs)
-
-<a id="task-4ff1c40cc0d7"></a>
-
-## 自定义与并行策略评估
-
-| 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
-|---|---|---|---|---|
-| CPU | — | 未验证 | — | 其他配置 |
-| CUDA | — | 未验证 | — | 待目标硬件执行 |
-| ROCm | — | 未验证 | — | 待目标硬件执行 |
-| Ascend | — | 未验证 | — | 待目标硬件执行 |
-
-[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/evaluation)
-
-<a id="task-a6a410ef61ee"></a>
-
-## 环境故障恢复
-
-| 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
-|---|---|---|---|---|
-| CPU | — | 未验证 | — | 其他配置 |
-| CUDA | — | 未验证 | — | 待目标硬件执行 |
-| ROCm | — | 未验证 | — | 待目标硬件执行 |
-| Ascend | — | 未验证 | — | 待目标硬件执行 |
-
-[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/fault_tolerance)
-
-<a id="task-435f314437a1"></a>
-
-## GPU 资源分配与混合精度训练
-
-| 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
-|---|---|---|---|---|
-| CPU | — | 未验证 | — | 其他配置 |
-| CUDA | — | 未验证 | — | 待目标硬件执行 |
-| ROCm | — | 未验证 | — | 待目标硬件执行 |
-| Ascend | — | 未验证 | — | 待目标硬件执行 |
-
-[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/gpus)
-
 <a id="task-ac7093851605"></a>
 
 ## 分层强化学习
@@ -381,22 +448,9 @@
 
 [官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/hierarchical)
 
-<a id="task-9429675c2dfc"></a>
+<a id="task-0b1cb409cce7"></a>
 
-## 训练后策略推理
-
-| 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
-|---|---|---|---|---|
-| CPU | — | 未验证 | — | 其他配置 |
-| CUDA | — | 未验证 | — | 待目标硬件执行 |
-| ROCm | — | 未验证 | — | 待目标硬件执行 |
-| Ascend | — | 未验证 | — | 待目标硬件执行 |
-
-[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/inference)
-
-<a id="task-8b2424a6faa4"></a>
-
-## 自定义损失与学习器优化
+## DCGAN 群体训练调参
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
@@ -405,24 +459,11 @@
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
-[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/learners)
+[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/pbt_dcgan_mnist)
 
-<a id="task-5d51496fd1c1"></a>
+<a id="task-5d97fad51e89"></a>
 
-## 训练指标采集
-
-| 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
-|---|---|---|---|---|
-| CPU | — | 未验证 | — | 其他配置 |
-| CUDA | — | 未验证 | — | 待目标硬件执行 |
-| ROCm | — | 未验证 | — | 待目标硬件执行 |
-| Ascend | — | 未验证 | — | 待目标硬件执行 |
-
-[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/metrics)
-
-<a id="task-d13f2fd864e9"></a>
-
-## 多智能体协作与自博弈
+## 旧版接口的策略与动作建模
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
@@ -431,24 +472,11 @@
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
-[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/multi_agent)
+[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/_old_api_stack)
 
-<a id="task-bf7ee1ce6d7b"></a>
+<a id="task-983c75510a49"></a>
 
-## 离线强化学习与行为克隆
-
-| 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
-|---|---|---|---|---|
-| CPU | — | 未验证 | — | 其他配置 |
-| CUDA | — | 未验证 | — | 待目标硬件执行 |
-| ROCm | — | 未验证 | — | 待目标硬件执行 |
-| Ascend | — | 未验证 | — | 待目标硬件执行 |
-
-[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/offline_rl)
-
-<a id="task-abee7eb5219c"></a>
-
-## 强化学习策略服务
+## 旧版接口的策略连接与自博弈
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
@@ -457,33 +485,7 @@
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
-[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/ray_serve)
-
-<a id="task-98ce73040c1f"></a>
-
-## 强化学习实验管理与调参
-
-| 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
-|---|---|---|---|---|
-| CPU | — | 未验证 | — | 其他配置 |
-| CUDA | — | 未验证 | — | 待目标硬件执行 |
-| ROCm | — | 未验证 | — | 待目标硬件执行 |
-| Ascend | — | 未验证 | — | 待目标硬件执行 |
-
-[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/ray_tune)
-
-<a id="task-ee09650aed62"></a>
-
-## 自定义策略网络与模块迁移
-
-| 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
-|---|---|---|---|---|
-| CPU | — | 未验证 | — | 其他配置 |
-| CUDA | — | 未验证 | — | 待目标硬件执行 |
-| ROCm | — | 未验证 | — | 待目标硬件执行 |
-| Ascend | — | 未验证 | — | 待目标硬件执行 |
-
-[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/rl_modules)
+[官方示例目录](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/_old_api_stack/connectors)
 
 <a id="offline-training"></a>
 

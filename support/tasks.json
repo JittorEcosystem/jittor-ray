@@ -1,4 +1,8 @@
 {
+  "python/ray/train/examples/pytorch": {
+    "zh": "PyTorch 分布式训练与调参",
+    "en": "Distributed PyTorch training and tuning"
+  },
   "doc/source/data/examples": {
     "zh": "图像批量预测与目标检测",
     "en": "Batch image prediction and object detection"
@@ -6,6 +10,50 @@
   "doc/source/serve/doc_code": {
     "zh": "模型推理服务部署",
     "en": "Model inference serving"
+  },
+  "python/ray/tune/examples": {
+    "zh": "超参数搜索、调度与实验管理",
+    "en": "Hyperparameter search, scheduling and experiment management"
+  },
+  "rllib/examples": {
+    "zh": "强化学习训练与经验回放入门",
+    "en": "Reinforcement-learning training and replay basics"
+  },
+  "rllib/examples/checkpoints": {
+    "zh": "策略检查点保存、恢复与导出",
+    "en": "Policy checkpoint saving, restoration and export"
+  },
+  "rllib/examples/inference": {
+    "zh": "训练后策略推理",
+    "en": "Post-training policy inference"
+  },
+  "rllib/examples/envs": {
+    "zh": "自定义环境与外部仿真接入",
+    "en": "Custom environments and external simulators"
+  },
+  "rllib/examples/rl_modules": {
+    "zh": "自定义策略网络与模块迁移",
+    "en": "Custom policy networks and module migration"
+  },
+  "rllib/examples/connectors": {
+    "zh": "观测预处理与策略连接器",
+    "en": "Observation preprocessing and policy connectors"
+  },
+  "rllib/examples/evaluation": {
+    "zh": "自定义与并行策略评估",
+    "en": "Custom and parallel policy evaluation"
+  },
+  "rllib/examples/metrics": {
+    "zh": "训练指标采集",
+    "en": "Training metrics collection"
+  },
+  "rllib/examples/debugging": {
+    "zh": "确定性采样与训练调试",
+    "en": "Deterministic sampling and training debugging"
+  },
+  "rllib/examples/ray_tune": {
+    "zh": "强化学习实验管理与调参",
+    "en": "Reinforcement-learning experiment management and tuning"
   },
   "python/ray/train/examples/accelerate": {
     "zh": "结合 Accelerate 的分布式训练",
@@ -15,13 +63,45 @@
     "zh": "结合 DeepSpeed 的分布式训练",
     "en": "Distributed training with DeepSpeed"
   },
-  "python/ray/train/examples/horovod": {
-    "zh": "结合 Horovod 的分布式训练",
-    "en": "Distributed training with Horovod"
+  "rllib/examples/actions": {
+    "zh": "动作空间与自定义动作分布",
+    "en": "Action spaces and custom action distributions"
   },
-  "python/ray/train/examples/pytorch": {
-    "zh": "PyTorch 分布式训练与调参",
-    "en": "Distributed PyTorch training and tuning"
+  "rllib/examples/learners": {
+    "zh": "自定义损失与学习器优化",
+    "en": "Custom losses and learner optimization"
+  },
+  "rllib/examples/algorithms": {
+    "zh": "自定义强化学习算法",
+    "en": "Custom reinforcement-learning algorithms"
+  },
+  "rllib/examples/multi_agent": {
+    "zh": "多智能体协作与自博弈",
+    "en": "Multi-agent cooperation and self-play"
+  },
+  "rllib/examples/offline_rl": {
+    "zh": "离线强化学习与行为克隆",
+    "en": "Offline reinforcement learning and behavior cloning"
+  },
+  "rllib/examples/gpus": {
+    "zh": "GPU 资源分配与混合精度训练",
+    "en": "GPU resource allocation and mixed-precision training"
+  },
+  "rllib/examples/fault_tolerance": {
+    "zh": "环境故障恢复",
+    "en": "Environment fault recovery"
+  },
+  "python/ray/util/collective/examples": {
+    "zh": "多 GPU 集合通信",
+    "en": "Multi-GPU collective communication"
+  },
+  "python/ray/tune/examples/pbt_transformers": {
+    "zh": "Transformer 群体训练调参",
+    "en": "Population-based tuning for Transformers"
+  },
+  "rllib/examples/ray_serve": {
+    "zh": "强化学习策略服务",
+    "en": "Reinforcement-learning policy serving"
   },
   "python/ray/train/examples/pytorch/torch_data_prefetch_benchmark": {
     "zh": "训练数据预取与设备传输测速",
@@ -35,49 +115,9 @@
     "zh": "TensorFlow 分布式训练与调参",
     "en": "Distributed TensorFlow training and tuning"
   },
-  "python/ray/tune/examples": {
-    "zh": "超参数搜索、调度与实验管理",
-    "en": "Hyperparameter search, scheduling and experiment management"
-  },
-  "python/ray/tune/examples/pbt_dcgan_mnist": {
-    "zh": "DCGAN 群体训练调参",
-    "en": "Population-based tuning for DCGAN"
-  },
-  "python/ray/tune/examples/pbt_transformers": {
-    "zh": "Transformer 群体训练调参",
-    "en": "Population-based tuning for Transformers"
-  },
-  "python/ray/util/collective/examples": {
-    "zh": "多 GPU 集合通信",
-    "en": "Multi-GPU collective communication"
-  },
-  "rllib/examples": {
-    "zh": "强化学习训练与经验回放入门",
-    "en": "Reinforcement-learning training and replay basics"
-  },
-  "rllib/examples/_old_api_stack": {
-    "zh": "旧版接口的策略与动作建模",
-    "en": "Policy and action modeling with the legacy API"
-  },
-  "rllib/examples/_old_api_stack/connectors": {
-    "zh": "旧版接口的策略连接与自博弈",
-    "en": "Legacy policy connectors and self-play"
-  },
-  "rllib/examples/actions": {
-    "zh": "动作空间与自定义动作分布",
-    "en": "Action spaces and custom action distributions"
-  },
-  "rllib/examples/algorithms": {
-    "zh": "自定义强化学习算法",
-    "en": "Custom reinforcement-learning algorithms"
-  },
-  "rllib/examples/checkpoints": {
-    "zh": "策略检查点保存、恢复与导出",
-    "en": "Policy checkpoint saving, restoration and export"
-  },
-  "rllib/examples/connectors": {
-    "zh": "观测预处理与策略连接器",
-    "en": "Observation preprocessing and policy connectors"
+  "python/ray/train/examples/horovod": {
+    "zh": "结合 Horovod 的分布式训练",
+    "en": "Distributed training with Horovod"
   },
   "rllib/examples/curiosity": {
     "zh": "好奇心探索与内在奖励",
@@ -87,60 +127,20 @@
     "zh": "课程学习",
     "en": "Curriculum learning"
   },
-  "rllib/examples/debugging": {
-    "zh": "确定性采样与训练调试",
-    "en": "Deterministic sampling and training debugging"
-  },
-  "rllib/examples/envs": {
-    "zh": "自定义环境与外部仿真接入",
-    "en": "Custom environments and external simulators"
-  },
-  "rllib/examples/evaluation": {
-    "zh": "自定义与并行策略评估",
-    "en": "Custom and parallel policy evaluation"
-  },
-  "rllib/examples/fault_tolerance": {
-    "zh": "环境故障恢复",
-    "en": "Environment fault recovery"
-  },
-  "rllib/examples/gpus": {
-    "zh": "GPU 资源分配与混合精度训练",
-    "en": "GPU resource allocation and mixed-precision training"
-  },
   "rllib/examples/hierarchical": {
     "zh": "分层强化学习",
     "en": "Hierarchical reinforcement learning"
   },
-  "rllib/examples/inference": {
-    "zh": "训练后策略推理",
-    "en": "Post-training policy inference"
+  "python/ray/tune/examples/pbt_dcgan_mnist": {
+    "zh": "DCGAN 群体训练调参",
+    "en": "Population-based tuning for DCGAN"
   },
-  "rllib/examples/learners": {
-    "zh": "自定义损失与学习器优化",
-    "en": "Custom losses and learner optimization"
+  "rllib/examples/_old_api_stack": {
+    "zh": "旧版接口的策略与动作建模",
+    "en": "Policy and action modeling with the legacy API"
   },
-  "rllib/examples/metrics": {
-    "zh": "训练指标采集",
-    "en": "Training metrics collection"
-  },
-  "rllib/examples/multi_agent": {
-    "zh": "多智能体协作与自博弈",
-    "en": "Multi-agent cooperation and self-play"
-  },
-  "rllib/examples/offline_rl": {
-    "zh": "离线强化学习与行为克隆",
-    "en": "Offline reinforcement learning and behavior cloning"
-  },
-  "rllib/examples/ray_serve": {
-    "zh": "强化学习策略服务",
-    "en": "Reinforcement-learning policy serving"
-  },
-  "rllib/examples/ray_tune": {
-    "zh": "强化学习实验管理与调参",
-    "en": "Reinforcement-learning experiment management and tuning"
-  },
-  "rllib/examples/rl_modules": {
-    "zh": "自定义策略网络与模块迁移",
-    "en": "Custom policy networks and module migration"
+  "rllib/examples/_old_api_stack/connectors": {
+    "zh": "旧版接口的策略连接与自博弈",
+    "en": "Legacy policy connectors and self-play"
   }
 }
