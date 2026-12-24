@@ -8,8 +8,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
-      STATE: ${{ runner.temp }}/integration-cpu
-      JITTOR_SOURCE_ROOT: ${{ runner.temp }}/jittor-source
       HF_HUB_OFFLINE: '1'
       TRANSFORMERS_OFFLINE: '1'
     steps:
@@ -17,6 +15,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Set CPU workspace paths
+        run: |
+          echo "STATE=$RUNNER_TEMP/integration-cpu" >> "$GITHUB_ENV"
+          echo "JITTOR_SOURCE_ROOT=$RUNNER_TEMP/jittor-source" >> "$GITHUB_ENV"
       - name: Prepare independent environments
         run: |
           git clone https://github.com/Jittor/jittor.git "$JITTOR_SOURCE_ROOT"
