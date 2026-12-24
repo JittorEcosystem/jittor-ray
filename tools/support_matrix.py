@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate task support and readable validation records in both languages."""
 import argparse
+import cuda_evidence
 import hashlib
 import json
 from pathlib import Path
@@ -33,6 +34,8 @@ def passed_nodes(run):
 
 
 def validate(results,config):
+    if 'cuda_units' in results:
+        cuda_evidence.validate_cuda(results['cuda_units'], config)
     for run in results['runs']:
         if run['upstream_commit']!=config['commit'] or run['library_version']!=config['version']:raise ValueError('Stale runtime evidence')
         if run.get('measurement_sha256')!=measurement_hashes():raise ValueError('Stale measurement code')
@@ -49,6 +52,9 @@ def validate(results,config):
 
 
 def state(task,device,results):
+    if device == 'CUDA' and task['id'] == 'unit-tests' and 'cuda_units' in results:
+        outcomes = results['cuda_units']['pinned']['outcomes'].values()
+        return 'partial' if 'passed' in outcomes and 'failed' not in outcomes else 'blocked'
     if device!='CPU':return 'unverified'
     if task['id']=='unit-tests':
         candidates=[r for r in results['runs'] if r['backend']=='jittor' and r['kind']=='official-tests']
@@ -69,9 +75,18 @@ def render(config,results,en):
             if d=='CPU' and task['id']=='unit-tests':
                 runs=[r for r in results['runs'] if r['kind']=='official-tests'];scope=f"{len(config['official_nodes'])} selected official nodes" if en else f"{len(config['official_nodes'])} 个官方节点";evidence='; '.join(r['backend']+': '+str(len(passed_nodes(r)))+'/'+str(len(r['collected']))+(' passed' if en else ' 通过') for r in runs) or '—';uncovered='Remaining official tests and distributed workers' if en else '其余官方测试及分布式 worker'
             elif d!='CPU':uncovered='Hardware execution pending' if en else '待目标硬件执行'
+            if d == 'CUDA' and task['id'] == 'unit-tests' and 'cuda_units' in results:
+                pinned = results['cuda_units']['pinned']
+                single, dual = (len(config['cuda_tests'][k]) for k in ('single', 'dual'))
+                scope = (f'{single} single-GPU and {dual} dual-GPU nodes' if en else
+                         f'单卡 {single} 项、双卡 {dual} 项')
+                evidence = ('Pinned Jittor · ' if en else '锁定版 Jittor · ') + cuda_evidence.counts(pinned, en)
+                uncovered = 'Other configurations' if en else '其他配置'
             validation.append(f'| {d} | {scope} | {states[status]} | {evidence} | {uncovered} |')
         if task['id']=='unit-tests':
-            validation += ['',('Selected nodes: ' if en else '选定节点：')+', '.join('`'+p+'`' for p in task['paths']),'']
+            validation += ['',('Selected CPU nodes: ' if en else 'CPU 选定节点：')+', '.join('`'+p+'`' for p in task['paths']),'']
+            if 'cuda_units' in results:
+                validation += cuda_evidence.details(results['cuda_units'], en)
         else:
             validation += ['', '['+('Official example' if en else '官方示例')+']('+url+')', '']
         if task['id']=='unit-tests' and results.get('limitations'):
@@ -98,8 +113,8 @@ def main():
     for en in [False,True]:
         for kind,text in zip(['support','validation'],render(config,results,en)):
             path=ROOT/('docs/'+kind+('.en' if en else '')+'.md')
-            if a.update:path.write_text(text)
-            elif not path.exists() or path.read_text()!=text:raise ValueError('Generated document is stale: '+str(path))
+            if a.update:path.write_bytes(text.encode('utf-8'))
+            elif not path.exists() or path.read_text(encoding='utf-8')!=text:raise ValueError('Generated document is stale: '+str(path))
     print('Official source hashes, evidence and bilingual pages verified')
 
 

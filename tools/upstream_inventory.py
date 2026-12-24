@@ -1,6 +1,7 @@
 """Check executable-example discovery against the clean pinned upstream checkout."""
 import argparse
 import ast
+import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -48,6 +49,9 @@ def main():
     if subprocess.check_output(['git','-C',str(checkout),'status','--porcelain','--untracked-files=no'],text=True).strip():raise ValueError('Upstream must be clean')
     remote=subprocess.check_output(['git','-C',str(checkout),'remote','get-url','origin'],text=True).strip().removesuffix('.git').replace('git@github.com:','https://github.com/')
     if remote!=config['upstream']:raise ValueError('Upstream remote differs')
+    for path, digest in config['cuda_tests']['sources'].items():
+        if hashlib.sha256((checkout / path).read_bytes()).hexdigest() != digest:
+            raise ValueError('Official CUDA source differs: ' + path)
     discovered=discover(checkout,config['library'])
     if a.update:
         config['examples']=discovered;(ROOT/'upstream/lock.json').write_text(json.dumps(config,indent=2)+'\n')

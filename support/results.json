@@ -528,5 +528,183 @@
       "candidate": "4e1686f9aea2c56387d1c2e242ee453347c63289de3338bab02f6553b04ce73a",
       "oracle": "cf738ad73302c1eff24c45274ddf2a9bb9a0720bbefb4dd8518400bcf5121e17"
     }
+  },
+  "cuda_units": {
+    "ray_commit": "03491225d59a1ffde99c3628969ccf456be13efd",
+    "sources": {
+      "python/ray/train/tests/test_iter_torch_batches_gpu.py": "88a1bf1ec83538df3badc3820ca3921680e0c392566001fc820a2965b2836c4b",
+      "python/ray/train/tests/test_gpu_auto_transfer.py": "ca0fdfc2e15372d32222685e4ecc07b0f4f204fd826917b84b3620428bcc2eb8",
+      "python/ray/train/tests/test_gpu.py": "9c5bd58e8973d988b2db16b58204205f4b8c8f7a48364fa5ab83abbe347fe5d1"
+    },
+    "pinned": {
+      "backend": "jittor",
+      "core_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+      "torch_version": "2.0.2",
+      "fallback_delta": 0,
+      "jobs": [
+        232406,
+        232447
+      ],
+      "raw_sha256": [
+        "74267504dcb271587a656eea9432db353c46d58a594ccf44d1e79b5cc63c00f7",
+        "02d6d450d1044746e8d69e8a7caa30bebf87b58eb285d467179e23d5abe73e32",
+        "f626ff68be1800c8aebf1f191a0deed1cd29d6fd3d151cf0fb182d1c70fdebc8",
+        "a169107900c495a26c3bb56156967fe6e028a78d0b6146569d55874fb908942f",
+        "f5d39c3267ba832ebd90f7b9ed6730213ab97a8f8d0b2f3e9f1168ce6864009a",
+        "2447b38772b9bd0b76e0015da867d19c7653684b7f8ca2b056a4101960ab8c32",
+        "8cc163111a40abf7b222f4bc4465915997b89dc1d92a644cae4c135bbae656ca"
+      ],
+      "outcomes": {
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[True-cuda:0-default-arrow]": "skipped",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-single-arrow]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-single-numpy]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-single-pandas]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-tuple-arrow]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-tuple-numpy]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-tuple-pandas]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-dict-arrow]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-dict-numpy]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-dict-pandas]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-list-arrow]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-list-numpy]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-list-pandas]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-chunked_dict-arrow]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-default-arrow]": "skipped",
+        "python/ray/train/tests/test_gpu_auto_transfer.py::test_auto_transfer_data_from_host_to_device[cuda-True]": "failed",
+        "python/ray/train/tests/test_gpu_auto_transfer.py::test_auto_transfer_data_from_host_to_device[cuda-False]": "passed",
+        "python/ray/train/tests/test_gpu.py::test_torch_prepare_model": "failed",
+        "python/ray/train/tests/test_gpu.py::test_torch_prepare_model_uses_device": "failed",
+        "python/ray/train/tests/test_gpu.py::test_torch_prepare_dataloader[LinearDataset]": "failed",
+        "python/ray/train/tests/test_gpu.py::test_torch_prepare_dataloader[LinearDatasetDict]": "failed",
+        "python/ray/train/tests/test_gpu.py::test_torch_prepare_dataloader[NonTensorDataset]": "failed",
+        "python/ray/train/tests/test_gpu.py::test_torch_fail_on_nccl_timeout": "failed"
+      },
+      "failures": {
+        "python/ray/train/tests/test_gpu_auto_transfer.py::test_auto_transfer_data_from_host_to_device[cuda-True]": "assert 0.3169998526573181 >= 27.446444146335125",
+        "python/ray/train/tests/test_gpu.py::test_torch_prepare_model": "TypeError: cannot pickle 'TorchNamespace' object",
+        "python/ray/train/tests/test_gpu.py::test_torch_prepare_model_uses_device": "TypeError: cannot pickle 'TorchNamespace' object",
+        "python/ray/train/tests/test_gpu.py::test_torch_prepare_dataloader[LinearDataset]": "ray.train.base_trainer.TrainingFailedError: The Ray Train run failed.",
+        "python/ray/train/tests/test_gpu.py::test_torch_prepare_dataloader[LinearDatasetDict]": "ray.train.base_trainer.TrainingFailedError: The Ray Train run failed.",
+        "python/ray/train/tests/test_gpu.py::test_torch_prepare_dataloader[NonTensorDataset]": "ray.train.base_trainer.TrainingFailedError: The Ray Train run failed.",
+        "python/ray/train/tests/test_gpu.py::test_torch_fail_on_nccl_timeout": "TypeError: cannot pickle 'TorchNamespace' object"
+      }
+    },
+    "candidate": {
+      "backend": "jittor",
+      "core_commit": "747ac151baf7bb123c3bfea418c70473f6f62b81",
+      "torch_version": "2.0.2",
+      "fallback_delta": 0,
+      "jobs": [
+        263590
+      ],
+      "raw_sha256": [
+        "b3c3e9722132944a7577ec2f6b11905eb72f29bfc2c137b08ce4fd664e4890c2",
+        "0eee38b85b8b26f1396b7728df630cf6e79399699f00cde5df36564de8eb0b33",
+        "a0ea8975bff4ff56a48e7e77143e0ecb67f491f69b689d024c95460a16d575ff",
+        "6e3b41e3b5c877e3027c78c43a030941a9cf1d6b36ed9402ea1974483201d1f4",
+        "13c4505e8a73b13c7adb06c19f175337e32135329dc39d766f748891da6c205b",
+        "317e0b1f7d2bc8c3b429e177650eda678487a7c2b7f3c3e6b796d4db6ff9344f",
+        "4a0024daab9366c12b0b5f82af794bdc2c31562827a9e8f32d2d6d5256cd0666"
+      ],
+      "outcomes": {
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[True-cuda:0-default-arrow]": "skipped",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-single-arrow]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-single-numpy]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-single-pandas]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-tuple-arrow]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-tuple-numpy]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-tuple-pandas]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-dict-arrow]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-dict-numpy]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-dict-pandas]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-list-arrow]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-list-numpy]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-list-pandas]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-chunked_dict-arrow]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-default-arrow]": "skipped",
+        "python/ray/train/tests/test_gpu_auto_transfer.py::test_auto_transfer_data_from_host_to_device[cuda-True]": "failed",
+        "python/ray/train/tests/test_gpu_auto_transfer.py::test_auto_transfer_data_from_host_to_device[cuda-False]": "passed",
+        "python/ray/train/tests/test_gpu.py::test_torch_fail_on_nccl_timeout": "passed",
+        "python/ray/train/tests/test_gpu.py::test_torch_prepare_dataloader[LinearDatasetDict]": "passed",
+        "python/ray/train/tests/test_gpu.py::test_torch_prepare_dataloader[LinearDataset]": "passed",
+        "python/ray/train/tests/test_gpu.py::test_torch_prepare_dataloader[NonTensorDataset]": "passed",
+        "python/ray/train/tests/test_gpu.py::test_torch_prepare_model": "passed",
+        "python/ray/train/tests/test_gpu.py::test_torch_prepare_model_uses_device": "passed"
+      },
+      "failures": {
+        "python/ray/train/tests/test_gpu_auto_transfer.py::test_auto_transfer_data_from_host_to_device[cuda-True]": "assert 0.3330239951610565 >= 29.812480926513672"
+      }
+    },
+    "reference": {
+      "backend": "torch",
+      "core_commit": null,
+      "torch_version": "2.11.0+cu128",
+      "fallback_delta": null,
+      "jobs": [
+        263590
+      ],
+      "raw_sha256": [
+        "4129ddffdba05674b5cedeeb62e69cec0eb06eb06eb69148127c1f4c4b7edefb",
+        "c63715213bc09bcea47c57890e8eca9df58e17d3693dbe45303f27dd9bd4e683",
+        "cf73b53d7822ffa44e5732cc41f0bd7e12710325c2cbf37f9b9ef50d1fa48dc1",
+        "a81cdb7da698a96fe69e5b6748732713a0b200c913b7d57051df03b3aa3a285d",
+        "347cb797e91b1c689aaa125ebe823e68673bbbd738872baf303f959298943c84",
+        "447824e8dcf75c165d7ae48d661098ea6a078f194a91313b8239324a950a7a77",
+        "cdec101956bc149472a664d9d29c2d5d110e6252c1847d9c6f560355aaaaece5"
+      ],
+      "outcomes": {
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[True-cuda:0-default-arrow]": "skipped",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-single-arrow]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-single-numpy]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-single-pandas]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-tuple-arrow]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-tuple-numpy]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-tuple-pandas]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-dict-arrow]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-dict-numpy]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-dict-pandas]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-list-arrow]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-list-numpy]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-list-pandas]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-chunked_dict-arrow]": "passed",
+        "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-default-arrow]": "skipped",
+        "python/ray/train/tests/test_gpu_auto_transfer.py::test_auto_transfer_data_from_host_to_device[cuda-True]": "passed",
+        "python/ray/train/tests/test_gpu_auto_transfer.py::test_auto_transfer_data_from_host_to_device[cuda-False]": "passed",
+        "python/ray/train/tests/test_gpu.py::test_torch_fail_on_nccl_timeout": "failed",
+        "python/ray/train/tests/test_gpu.py::test_torch_prepare_dataloader[LinearDatasetDict]": "passed",
+        "python/ray/train/tests/test_gpu.py::test_torch_prepare_dataloader[LinearDataset]": "passed",
+        "python/ray/train/tests/test_gpu.py::test_torch_prepare_dataloader[NonTensorDataset]": "passed",
+        "python/ray/train/tests/test_gpu.py::test_torch_prepare_model": "passed",
+        "python/ray/train/tests/test_gpu.py::test_torch_prepare_model_uses_device": "passed"
+      },
+      "failures": {
+        "python/ray/train/tests/test_gpu.py::test_torch_fail_on_nccl_timeout": "Failed: Timeout >180.0s"
+      }
+    },
+    "transfer_check": {
+      "backend": "jittor",
+      "device": "cuda:0",
+      "ray_commit": "03491225d59a1ffde99c3628969ccf456be13efd",
+      "core_commit": "747ac151baf7bb123c3bfea418c70473f6f62b81",
+      "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fallback_delta": 0,
+      "shape": [
+        4096,
+        4096
+      ],
+      "dtype": "float32",
+      "verified_outputs": {
+        "manual": 10,
+        "loader-off": 10,
+        "loader-on": 10
+      },
+      "raw_sha256": "11ac915dacf72a7249bee9a405a74248dbaaf162409fe88284ce7f8e54532e9b",
+      "timing_node": "python/ray/train/tests/test_gpu_auto_transfer.py::test_auto_transfer_data_from_host_to_device[cuda-True]"
+    },
+    "skip_reasons": {
+      "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[True-cuda:0-default-arrow]": "Collate function not found for (arrow, default)",
+      "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-default-arrow]": "Collate function not found for (arrow, default)"
+    },
+    "retest_hardware": "NVIDIA GeForce RTX 4090 (2 GPUs) \u00b7 Driver 580.178.04 \u00b7 Slurm 263590"
   }
 }

@@ -8,7 +8,7 @@ Click a device status for tested configurations and results. Ordered by recommen
 
 | Task | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
 |---|---|---|---|---|
-| [Unit tests](testing.en.md) | [Partially verified](validation.en.md#unit-tests) | [Unverified](validation.en.md#unit-tests) | [Unverified](validation.en.md#unit-tests) | [Unverified](validation.en.md#unit-tests) |
+| [Unit tests](testing.en.md) | [Partially verified](validation.en.md#unit-tests) | [Blocked](validation.en.md#unit-tests) | [Unverified](validation.en.md#unit-tests) | [Unverified](validation.en.md#unit-tests) |
 | [Distributed PyTorch training basics](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/pytorch/torch_quick_start.py) | [Unverified](validation.en.md#task-5bd94c415348) | [Unverified](validation.en.md#task-5bd94c415348) | [Unverified](validation.en.md#task-5bd94c415348) | [Unverified](validation.en.md#task-5bd94c415348) |
 | [Distributed image classification training](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/pytorch/torch_fashion_mnist_example.py) | [Unverified](validation.en.md#task-2c4f93f7e272) | [Unverified](validation.en.md#task-2c4f93f7e272) | [Unverified](validation.en.md#task-2c4f93f7e272) | [Unverified](validation.en.md#task-2c4f93f7e272) |
 | [Hyperparameter tuning basics](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/tune_basic_example.py) | [Unverified](validation.en.md#task-54012e160ae1) | [Unverified](validation.en.md#task-54012e160ae1) | [Unverified](validation.en.md#task-54012e160ae1) | [Unverified](validation.en.md#task-54012e160ae1) |
