@@ -49,6 +49,9 @@ def main():
     if subprocess.check_output(['git','-C',str(checkout),'status','--porcelain','--untracked-files=no'],text=True).strip():raise ValueError('Upstream must be clean')
     remote=subprocess.check_output(['git','-C',str(checkout),'remote','get-url','origin'],text=True).strip().removesuffix('.git').replace('git@github.com:','https://github.com/')
     if remote!=config['upstream']:raise ValueError('Upstream remote differs')
+    for path, digest in config['cuda_tests']['sources'].items():
+        if hashlib.sha256((checkout / path).read_bytes()).hexdigest() != digest:
+            raise ValueError('Official CUDA source differs: ' + path)
     discovered=discover(checkout,config['library'])
     for path, digest in config.get('example_source_sha256', {}).items():
         if path not in discovered or hashlib.sha256((checkout / path).read_bytes()).hexdigest() != digest:

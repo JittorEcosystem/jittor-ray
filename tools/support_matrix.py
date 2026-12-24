@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate task support and readable validation records in both languages."""
 import argparse
+import cuda_evidence
 import hashlib
 import json
 import math
@@ -43,6 +44,8 @@ def passed_nodes(run):
 
 
 def validate(results,config):
+    if 'cuda_units' in results:
+        cuda_evidence.validate_cuda(results['cuda_units'], config)
     for run in results['runs']:
         if run['upstream_commit']!=config['commit'] or run['library_version']!=config['version']:raise ValueError('Stale runtime evidence')
         if run.get('measurement_sha256')!=measurement_hashes():raise ValueError('Stale measurement code')
@@ -108,6 +111,9 @@ def validate_cpu_example(path, example, config):
 
 
 def state(task,device,results):
+    if device == 'CUDA' and task['id'] == 'unit-tests' and 'cuda_units' in results:
+        outcomes = results['cuda_units']['pinned']['outcomes'].values()
+        return 'partial' if 'passed' in outcomes and 'failed' not in outcomes else 'blocked'
     if device!='CPU':return 'unverified'
     if task['id']=='unit-tests':
         candidates=[r for r in results['runs'] if r['backend']=='jittor' and r['kind']=='official-tests']
@@ -149,9 +155,18 @@ def render(config,results,en):
                                                     for name, item in runs.items()) + f' · Slurm `{job}`'
                     uncovered = 'Model training and other configurations' if en else '模型训练及其他配置'
             elif d!='CPU':uncovered='Hardware execution pending' if en else '待目标硬件执行'
+            if d == 'CUDA' and task['id'] == 'unit-tests' and 'cuda_units' in results:
+                pinned = results['cuda_units']['pinned']
+                single, dual = (len(config['cuda_tests'][k]) for k in ('single', 'dual'))
+                scope = (f'{single} single-GPU and {dual} dual-GPU nodes' if en else
+                         f'单卡 {single} 项、双卡 {dual} 项')
+                evidence = ('Pinned Jittor · ' if en else '锁定版 Jittor · ') + cuda_evidence.counts(pinned, en)
+                uncovered = 'Other configurations' if en else '其他配置'
             validation.append(f'| {d} | {scope} | {states[status]} | {evidence} | {uncovered} |')
         if task['id']=='unit-tests':
-            validation += ['',('Selected nodes: ' if en else '选定节点：')+', '.join('`'+p+'`' for p in task['paths']),'']
+            validation += ['',('Selected CPU nodes: ' if en else 'CPU 选定节点：')+', '.join('`'+p+'`' for p in task['paths']),'']
+            if 'cuda_units' in results:
+                validation += cuda_evidence.details(results['cuda_units'], en)
         else:
             validation += ['', '['+('Official example' if en else '官方示例')+']('+url+')', '']
         if task['id']=='unit-tests' and results.get('limitations'):

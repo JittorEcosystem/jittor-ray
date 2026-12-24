@@ -2266,5 +2266,39 @@
     "widgets/render.py": "09dc5a3743cc22b3c5fada76e19aaabfd679b01dcc77323187ed9887849aa190",
     "widgets/util.py": "b30a6890784d2e433531615025f392d39a1e1ff1a075a827360c46ae04002d1b",
     "workflow/__init__.py": "182f01632d63bca72c7dfcc38f5613ca9b03a4eb500330b382f811b7fae3c1c6"
+  },
+  "cuda_tests": {
+    "sources": {
+      "python/ray/train/tests/test_iter_torch_batches_gpu.py": "88a1bf1ec83538df3badc3820ca3921680e0c392566001fc820a2965b2836c4b",
+      "python/ray/train/tests/test_gpu_auto_transfer.py": "ca0fdfc2e15372d32222685e4ecc07b0f4f204fd826917b84b3620428bcc2eb8",
+      "python/ray/train/tests/test_gpu.py": "9c5bd58e8973d988b2db16b58204205f4b8c8f7a48364fa5ab83abbe347fe5d1"
+    },
+    "single": [
+      "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-single-arrow]",
+      "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-single-numpy]",
+      "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-single-pandas]",
+      "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-tuple-arrow]",
+      "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-tuple-numpy]",
+      "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-tuple-pandas]",
+      "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-dict-arrow]",
+      "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-dict-numpy]",
+      "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-dict-pandas]",
+      "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-list-arrow]",
+      "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-list-numpy]",
+      "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-list-pandas]",
+      "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-chunked_dict-arrow]",
+      "python/ray/train/tests/test_gpu_auto_transfer.py::test_auto_transfer_data_from_host_to_device[cuda-False]",
+      "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-default-arrow]",
+      "python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[True-cuda:0-default-arrow]",
+      "python/ray/train/tests/test_gpu_auto_transfer.py::test_auto_transfer_data_from_host_to_device[cuda-True]"
+    ],
+    "dual": [
+      "python/ray/train/tests/test_gpu.py::test_torch_prepare_model",
+      "python/ray/train/tests/test_gpu.py::test_torch_prepare_model_uses_device",
+      "python/ray/train/tests/test_gpu.py::test_torch_prepare_dataloader[LinearDataset]",
+      "python/ray/train/tests/test_gpu.py::test_torch_prepare_dataloader[LinearDatasetDict]",
+      "python/ray/train/tests/test_gpu.py::test_torch_prepare_dataloader[NonTensorDataset]",
+      "python/ray/train/tests/test_gpu.py::test_torch_fail_on_nccl_timeout"
+    ]
   }
 }
