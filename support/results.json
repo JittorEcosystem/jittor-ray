@@ -1,4 +1,233 @@
 {
+  "cpu_examples": {
+    "python/ray/tune/examples/tune_basic_example.py": {
+      "runs": {
+        "jittor": {
+          "backend": "jittor",
+          "source_sha256": "5f7cce8626d9fe60fd38ac84c065e3ddeb1447d9c5fee929f3a738271a83be9a",
+          "upstream_commit": "03491225d59a1ffde99c3628969ccf456be13efd",
+          "core_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+          "device": "cpu",
+          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "fallback_delta": 0,
+          "ray_cpu": 4,
+          "level": "L1",
+          "workload": "Python scalar objective",
+          "best_mean_loss": -7.087342965946587,
+          "best_config": {
+            "steps": 5,
+            "width": 19.532709563206023,
+            "height": -82.22019567037415,
+            "activation": "tanh"
+          },
+          "script_args": [
+            "--smoke-test"
+          ],
+          "job_id": 237913,
+          "raw_sha256": "696ffe9c37ecb8f4dd245caacad6c64c40fe30eb31b54887d710ff15a18a5e55",
+          "trials": 10,
+          "reports_per_trial": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ]
+        },
+        "torch": {
+          "backend": "torch",
+          "source_sha256": "5f7cce8626d9fe60fd38ac84c065e3ddeb1447d9c5fee929f3a738271a83be9a",
+          "upstream_commit": "03491225d59a1ffde99c3628969ccf456be13efd",
+          "core_commit": null,
+          "device": "cpu",
+          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "fallback_delta": null,
+          "ray_cpu": 4,
+          "level": "L1",
+          "workload": "Python scalar objective",
+          "best_mean_loss": -7.087342965946587,
+          "best_config": {
+            "steps": 5,
+            "width": 19.532709563206023,
+            "height": -82.22019567037415,
+            "activation": "tanh"
+          },
+          "script_args": [
+            "--smoke-test"
+          ],
+          "job_id": 237913,
+          "raw_sha256": "98579dbf4213fb0e7f75a9e57c6250e25fb20db0634fda09e9bf6503bb4ef807",
+          "trials": 10,
+          "reports_per_trial": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ]
+        }
+      }
+    },
+    "doc/source/data/doc_code/key_concepts.py": {
+      "runs": {
+        "jittor": {
+          "backend": "jittor",
+          "source_path": "doc/source/data/doc_code/key_concepts.py",
+          "upstream_commit": "03491225d59a1ffde99c3628969ccf456be13efd",
+          "source_sha256": "d6bf79dadd3b5b22ec1d7c311c83ce558cc2c18cb654b33d3330ae66844befa2",
+          "git_blob": "5625d61f45b658ff00c965116626b85b59f03234",
+          "device": "cpu",
+          "core_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "fallback_delta": 0,
+          "level": "L1",
+          "trials": 1,
+          "row_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "ray_cpu": 4,
+          "raw_sha256": "957cb04c43654dc40c698de7a4f5ffdad8fd40f25230fae2bdecca14db20d309",
+          "job_id": 242046
+        },
+        "torch": {
+          "backend": "torch",
+          "source_path": "doc/source/data/doc_code/key_concepts.py",
+          "upstream_commit": "03491225d59a1ffde99c3628969ccf456be13efd",
+          "source_sha256": "d6bf79dadd3b5b22ec1d7c311c83ce558cc2c18cb654b33d3330ae66844befa2",
+          "git_blob": "5625d61f45b658ff00c965116626b85b59f03234",
+          "device": "cpu",
+          "core_commit": null,
+          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "fallback_delta": null,
+          "level": "L1",
+          "trials": 1,
+          "row_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "ray_cpu": 4,
+          "raw_sha256": "d3dd07fe0e90eace76cecb838114c2365038845dd621b8814911cce1fc97af41",
+          "job_id": 242046
+        }
+      }
+    },
+    "doc/source/data/doc_code/preprocessors.py": {
+      "runs": {
+        "jittor": {
+          "backend": "jittor",
+          "source_path": "doc/source/data/doc_code/preprocessors.py",
+          "upstream_commit": "03491225d59a1ffde99c3628969ccf456be13efd",
+          "source_sha256": "40cf096fd2ebc2ade8f092aa03aa3628d12995b23d74980f56954ea18dc212ff",
+          "git_blob": "3ff41460a730cfe62f14da5c62827d540d4ae024",
+          "device": "cpu",
+          "core_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "fallback_delta": 0,
+          "level": "L1",
+          "excluded_section": "trainer",
+          "ray_cpu": 4,
+          "raw_sha256": "1bca7acd2dac8101b429359330f0773512af68eb18190a4602ead9ee3671e87d",
+          "job_id": 242148,
+          "checks_passed": [
+            "chain",
+            "concatenate",
+            "custom_stateful",
+            "fit_transform",
+            "simple_imputer",
+            "split_first",
+            "split_second",
+            "transform",
+            "transform_batch"
+          ],
+          "split_row_count": 8,
+          "split_ids": [
+            [
+              0,
+              1,
+              2,
+              4
+            ],
+            [
+              3,
+              5,
+              6,
+              7
+            ]
+          ]
+        },
+        "torch": {
+          "backend": "torch",
+          "source_path": "doc/source/data/doc_code/preprocessors.py",
+          "upstream_commit": "03491225d59a1ffde99c3628969ccf456be13efd",
+          "source_sha256": "40cf096fd2ebc2ade8f092aa03aa3628d12995b23d74980f56954ea18dc212ff",
+          "git_blob": "3ff41460a730cfe62f14da5c62827d540d4ae024",
+          "device": "cpu",
+          "core_commit": null,
+          "hardware": "AMD EPYC 7763 64-Core Processor",
+          "fallback_delta": null,
+          "level": "L1",
+          "excluded_section": "trainer",
+          "ray_cpu": 4,
+          "raw_sha256": "18936994bb4419c7b5a636e6662f8f7e90bcc1b5978d05eb57e10f8ab89a7417",
+          "job_id": 242148,
+          "checks_passed": [
+            "chain",
+            "concatenate",
+            "custom_stateful",
+            "fit_transform",
+            "simple_imputer",
+            "split_first",
+            "split_second",
+            "transform",
+            "transform_batch"
+          ],
+          "split_row_count": 8,
+          "split_ids": [
+            [
+              0,
+              1,
+              2,
+              4
+            ],
+            [
+              3,
+              5,
+              6,
+              7
+            ]
+          ]
+        }
+      },
+      "prior_job_id": 242062
+    }
+  },
   "runs": [
     {
       "hardware": "AMD EPYC 9554 64-Core Processor",

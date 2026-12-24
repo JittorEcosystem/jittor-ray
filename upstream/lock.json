@@ -1,4 +1,8 @@
 {
+  "example_source_sha256": {
+    "doc/source/data/doc_code/key_concepts.py": "d6bf79dadd3b5b22ec1d7c311c83ce558cc2c18cb654b33d3330ae66844befa2",
+    "doc/source/data/doc_code/preprocessors.py": "40cf096fd2ebc2ade8f092aa03aa3628d12995b23d74980f56954ea18dc212ff"
+  },
   "library": "ray",
   "version": "2.48.0",
   "upstream": "https://github.com/ray-project/ray",
