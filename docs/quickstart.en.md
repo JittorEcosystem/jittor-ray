@@ -39,4 +39,20 @@ python tools/compare.py --candidate "$STATE/candidate.json" --oracle "$STATE/ora
 
 The included task uses CPU and fixed float32 weights/inputs. Raw observations, caches and reports live under `$STATE`; use a new output filename for each run. GPU tasks require their platform SDK and separate validation.
 
+## Torch activation settings for RLlib
+
+Some Ray 2.48 models expect an activation layer that can be constructed without arguments. If `relu` resolves to a function requiring a tensor, specify the layer name before building the module. Run this from the repository root with RLlib installed.
+
+```python
+from ray.rllib.core.rl_module.default_model_config import DefaultModelConfig
+from ray.rllib.core.rl_module.rl_module import RLModuleSpec
+from tools.rllib_config import torch_model_config
+
+settings = DefaultModelConfig(fcnet_activation="relu")
+spec = RLModuleSpec(model_config=torch_model_config(settings))
+assert spec.model_config["fcnet_activation"] == "ReLU"
+```
+
+`torch_model_config` takes a mapping or a `DefaultModelConfig` instance and returns a shallow dictionary copy. It translates `relu`, `elu` and `silu` to `ReLU`, `ELU` and `SiLU` only for the top-level `fcnet_activation`, `conv_activation` and `head_fcnet_activation` fields. Custom objects and the original settings are preserved. Record explicit and default configurations separately.
+
 [Official examples](upstream-guide.en.md) · [Testing](testing.en.md)
