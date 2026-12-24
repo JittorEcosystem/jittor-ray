@@ -21,6 +21,50 @@ For Torch model export, the separate TensorFlow entry is excluded. The Lightning
 | PyTorch | 113/129 | 57/63 | 120/142 |
 | Jittor | 93/129 | 42/63 | 97/142 |
 
+## Results by component
+
+| Component | Tasks | Jittor passes | PyTorch passes | PyTorch only | Neither completed |
+|---|---:|---:|---:|---:|---:|
+| Train | 17 | 5 | 13 | 8 | 4 |
+| Tune | 21 | 17 | 19 | 2 | 2 |
+| Data | 5 | 4 | 5 | 1 | 0 |
+| Serve | 32 | 25 | 27 | 2 | 5 |
+| RLlib | 63 | 43 | 53 | 10 | 10 |
+| AIR | 1 | 1 | 1 | 0 | 0 |
+| Util | 3 | 2 | 2 | 0 | 1 |
+
+The two Serve hardware checks count in the last column. A gap alone does not identify which project needs a fix.
+
+## Tasks passed only by PyTorch (23)
+
+| Task and evidence | Jittor outcome by affected device |
+|---|---|
+| [Distributed PyTorch training basics](validation.en.md#task-5bd94c415348) | CPU · Fail / CUDA · Fail |
+| [Distributed image classification training](validation.en.md#task-2c4f93f7e272) | CPU · Fail / CUDA · Fail |
+| [Distributed Transformers training](validation.en.md#task-985bb70c8b7a) | CPU · Fail / CUDA · Fail |
+| [Streaming generation serving](validation.en.md#task-acf30101121c) | CUDA · Fail |
+| [Batch object detection](validation.en.md#task-714564f3dc09) | CPU · Fail / CUDA · Fail |
+| [Text-classification serving](validation.en.md#task-1a331d320704) | CUDA · Fail |
+| [Ax search](validation.en.md#task-a924e3d86df8) | CPU · Fail |
+| [Distributed training with DeepSpeed](validation.en.md#task-745ebfae204a) | CUDA · Blocked |
+| [TensorBoard training monitoring](validation.en.md#task-f3a70e69fddc) | CPU · Fail |
+| [Policy action masking](validation.en.md#task-1a8692e0bc24) | CPU · Fail / CUDA · Fail |
+| [Policy module API migration](validation.en.md#task-42257cdb709f) | CPU · Fail |
+| [Custom observation preprocessing](validation.en.md#task-4acc5348affb) | CPU · Fail / CUDA · Fail |
+| [Observation frame stacking](validation.en.md#task-dc308a3b7848) | CPU · Fail / CUDA · Fail |
+| [Observation normalization](validation.en.md#task-3841760fff69) | CPU · Fail / CUDA · Fail |
+| [Previous actions and rewards](validation.en.md#task-b736c79bfa12) | CPU · Fail / CUDA · Fail |
+| [Deterministic sampling and debugging](validation.en.md#task-626eb7bffacd) | CPU · Fail |
+| [Offline reinforcement learning](validation.en.md#task-e4f17d8f4722) | CPU · Fail |
+| [Behavior cloning and PPO fine-tuning](validation.en.md#task-70417023bb7c) | CPU · Fail |
+| [Distributed graph neural network training](validation.en.md#task-0788cd878e68) | CPU · Fail |
+| [Lightning model tuning](validation.en.md#task-ebf3b19687c6) | CPU · Fail |
+| [Horovod distributed training](validation.en.md#task-d610dc6e5fd9) | CPU · Blocked / CUDA · Blocked |
+| [Horovod tuning](validation.en.md#task-0cb51454076f) | CPU · Blocked / CUDA · Blocked |
+| [Intrinsic curiosity model exploration](validation.en.md#task-c511febc74e3) | CPU · Fail / CUDA · Fail |
+
+## Task results
+
 † The report flags an external framework. A pass covers the environment only. [Jobs, sources and artifact digests](../support/l1_baseline.csv)
 
 | Task | PyTorch CPU | Jittor CPU | PyTorch CUDA | Jittor CUDA |

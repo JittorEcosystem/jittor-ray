@@ -6,6 +6,21 @@ Ray 2.48.0 的 Jittor Torch 前端集成、官方测试与可复现 CPU 示例�
 
 离线示例通过 Ray Train TorchCheckpoint 保存并恢复三步训练模型，对比梯度与参数。官方测试覆盖 AIR 张量、DataFrame 转换和 checkpoint。
 
+## 验收进展
+
+[142 项官方示例的 L1 对照表](docs/l1-baseline.md)按 Train、Tune、Data、Serve、RLlib、AIR 和 Util 汇总。每个任务在所选设备上全部跑通才计为通过。
+
+| 环境 | CPU | CUDA | 按任务去重 |
+|---|---:|---:|---:|
+| Jittor | 93/129 | 42/63 | 97/142 |
+| 原生 PyTorch | 113/129 | 57/63 | 120/142 |
+
+两端均通过 97 项，仅 PyTorch 通过 23 项，另有 22 项两端均未完整通过，其中 2 项缺专用硬件。总数包含 11 项外部框架环境检查。扣除后 Jittor 通过 86/131，PyTorch 通过 109/131。
+
+示例实测源码与上游 `307663f9` 相同。[官方单测复测](docs/validation.md#unit-retest)另用 `f722430a`，Jittor 在 CPU 上 11 项全部通过，在 CUDA 上 20 项通过、2 项跳过、1 项搬运计时失败。该版本的 [CPU 三步训练对照](docs/validation.md#offline-training)达到 L3。仓库锁定版的状态单列在[支持表](docs/support.md)中。
+
+[锁定版 CPU 运行记录](https://github.com/JittorEcosystem/jittor-ray/actions/runs/51608236613) · 两端均通过 11/11 项官方单测，三步训练的 60 个观测值最大绝对差为 0。
+
 ## 仓库内容
 
 - 固定上游版本、官方测试原件及许可证

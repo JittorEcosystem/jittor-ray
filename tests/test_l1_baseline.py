@@ -118,3 +118,25 @@ def test_support_and_validation_show_each_record_on_its_device(data, en):
                 assert ('Pinned ' if en else '锁定版') in column
             seen += 1
     assert seen == 192
+
+
+@pytest.mark.parametrize('en', [False, True])
+def test_component_summary_and_readme_match_the_runs(data, en):
+    config, results, examples = data
+    table = baseline.load(results['l1_baseline'], config, examples)
+    groups = baseline.by_component(table, en)
+    rows = [line.split('|')[2:-1] for line in groups if line.startswith('| ')][1:]
+    assert len(rows) == 7
+    assert [sum(map(int, col)) for col in zip(*rows)] == [142, 97, 120, 23, 22]
+    readme = (ROOT / ('README.en.md' if en else 'README.md')).read_text(encoding='utf-8')
+    for role in baseline.BACKENDS:
+        for device in baseline.DEVICES:
+            statuses = [c[device, role]['status'] for c in table.values() if (device, role) in c]
+            assert f"{statuses.count('passed')}/{len(statuses)}" in readme
+        assert f"{sum(baseline.passed(c, role) for c in table.values())}/{len(table)}" in readme
+
+    gaps = baseline.gaps(table, examples, en)
+    expected = [task['id'] for task in examples if baseline.passed(table[task['id']], 'torch')
+                and not baseline.passed(table[task['id']], 'jittor')]
+    assert len(expected) == 23
+    assert [row.split('#')[1].split(')')[0] for row in gaps if row.startswith('| [')] == expected

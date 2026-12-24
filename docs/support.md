@@ -14,7 +14,7 @@ L1 结果来自实测提交 `e05f8d44`，源码与上游 [`307663f9`](https://gi
 
 | 任务 | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
 |---|---|---|---|---|
-| [单测](testing.md) | [部分验证](validation.md#unit-tests) | [阻塞](validation.md#unit-tests) | [未验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) |
+| [单测](testing.md) | [锁定版部分验证<br>f722430a 复测 11/11](validation.md#unit-tests) | [锁定版阻塞<br>f722430a 复测 20/23](validation.md#unit-tests) | [未验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) |
 | [PyTorch 分布式训练入门](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/pytorch/torch_quick_start.py) | [L1 失败](validation.md#task-5bd94c415348) | [L1 失败](validation.md#task-5bd94c415348) | [未验证](validation.md#task-5bd94c415348) | [未验证](validation.md#task-5bd94c415348) |
 | [分布式图像分类训练](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/pytorch/torch_fashion_mnist_example.py) | [L1 失败](validation.md#task-2c4f93f7e272) | [L1 失败](validation.md#task-2c4f93f7e272) | [未验证](validation.md#task-2c4f93f7e272) | [未验证](validation.md#task-2c4f93f7e272) |
 | [超参数搜索入门](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/tune_basic_example.py) | [锁定版部分验证<br>L1 通过](validation.md#task-54012e160ae1) | [未验证](validation.md#task-54012e160ae1) | [未验证](validation.md#task-54012e160ae1) | [未验证](validation.md#task-54012e160ae1) |

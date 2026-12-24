@@ -21,6 +21,50 @@ Torch 模型导出单独计分，TensorFlow 入口的结果不计入该项。Lig
 | PyTorch | 113/129 | 57/63 | 120/142 |
 | Jittor | 93/129 | 42/63 | 97/142 |
 
+## 分模块结果
+
+| 模块 | 任务数 | Jittor 通过 | PyTorch 通过 | 仅 PyTorch 通过 | 两端均未完整通过 |
+|---|---:|---:|---:|---:|---:|
+| Train | 17 | 5 | 13 | 8 | 4 |
+| Tune | 21 | 17 | 19 | 2 | 2 |
+| Data | 5 | 4 | 5 | 1 | 0 |
+| Serve | 32 | 25 | 27 | 2 | 5 |
+| RLlib | 63 | 43 | 53 | 10 | 10 |
+| AIR | 1 | 1 | 1 | 0 | 0 |
+| Util | 3 | 2 | 2 | 0 | 1 |
+
+最后一列含 Serve 的两项专用硬件检查。两端结果不同的任务仍需逐项定位原因。
+
+## 仅 PyTorch 完整通过的任务 (23)
+
+| 任务与证据 | Jittor 未通过的设备及结果 |
+|---|---|
+| [PyTorch 分布式训练入门](validation.md#task-5bd94c415348) | CPU · 失败 / CUDA · 失败 |
+| [分布式图像分类训练](validation.md#task-2c4f93f7e272) | CPU · 失败 / CUDA · 失败 |
+| [Transformers 分布式训练](validation.md#task-985bb70c8b7a) | CPU · 失败 / CUDA · 失败 |
+| [生成结果流式服务](validation.md#task-acf30101121c) | CUDA · 失败 |
+| [目标检测批量推理](validation.md#task-714564f3dc09) | CPU · 失败 / CUDA · 失败 |
+| [文本分类服务](validation.md#task-1a331d320704) | CUDA · 失败 |
+| [Ax 实验搜索](validation.md#task-a924e3d86df8) | CPU · 失败 |
+| [DeepSpeed 分布式训练](validation.md#task-745ebfae204a) | CUDA · 前置阻塞 |
+| [TensorBoard 训练监控](validation.md#task-f3a70e69fddc) | CPU · 失败 |
+| [策略动作掩码](validation.md#task-1a8692e0bc24) | CPU · 失败 / CUDA · 失败 |
+| [策略模块新接口迁移](validation.md#task-42257cdb709f) | CPU · 失败 |
+| [自定义观测预处理](validation.md#task-4acc5348affb) | CPU · 失败 / CUDA · 失败 |
+| [观测帧堆叠](validation.md#task-dc308a3b7848) | CPU · 失败 / CUDA · 失败 |
+| [观测均值方差归一化](validation.md#task-3841760fff69) | CPU · 失败 / CUDA · 失败 |
+| [历史动作与奖励连接](validation.md#task-b736c79bfa12) | CPU · 失败 / CUDA · 失败 |
+| [确定性采样与训练调试](validation.md#task-626eb7bffacd) | CPU · 失败 |
+| [离线强化学习](validation.md#task-e4f17d8f4722) | CPU · 失败 |
+| [行为克隆与 PPO 微调](validation.md#task-70417023bb7c) | CPU · 失败 |
+| [图神经网络分布式训练](validation.md#task-0788cd878e68) | CPU · 失败 |
+| [Lightning 模型调参](validation.md#task-ebf3b19687c6) | CPU · 失败 |
+| [Horovod 分布式训练](validation.md#task-d610dc6e5fd9) | CPU · 前置阻塞 / CUDA · 前置阻塞 |
+| [Horovod 训练调参](validation.md#task-0cb51454076f) | CPU · 前置阻塞 / CUDA · 前置阻塞 |
+| [内在好奇心模型探索](validation.md#task-c511febc74e3) | CPU · 失败 / CUDA · 失败 |
+
+## 逐项结果
+
 † 表示报告明确标记为外部框架。这些任务仅证明对应环境能运行该路径。[作业号、源文件和原始产物哈希](../support/l1_baseline.csv)
 
 | 任务 | PyTorch CPU | Jittor CPU | PyTorch CUDA | Jittor CUDA |

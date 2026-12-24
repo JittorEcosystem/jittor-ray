@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 
 import l1_baseline
+import unit_retest
 from runtime import ROOT, verify_sources, measurement_hashes, payload_digest
 
 
@@ -48,6 +49,8 @@ def passed_nodes(run):
 def validate(results,config):
     if 'cuda_units' in results:
         cuda_evidence.validate_cuda(results['cuda_units'], config)
+    if 'unit_retest' in results:
+        unit_retest.validate(results['unit_retest'], config, results['cuda_units'])
     for run in results['runs']:
         if run['upstream_commit']!=config['commit'] or run['library_version']!=config['version']:raise ValueError('Stale runtime evidence')
         if run.get('measurement_sha256')!=measurement_hashes():raise ValueError('Stale measurement code')
@@ -186,11 +189,20 @@ def render(config,results,en):
                     label = f'{pin_label}{label}<br>{trial_label}'
                     scope += '<br>' + trial_scope
                     evidence += '<br>' + trial_evidence
+            if task['id'] == 'unit-tests' and d in ('CPU', 'CUDA') and 'unit_retest' in results:
+                data = results['unit_retest']
+                groups = ('cpu',) if d == 'CPU' else ('single', 'dual')
+                outcomes = [v for group in groups for v in data['runs'][group]['jittor']['outcomes'].values()]
+                pin_label = 'Pinned ' if en else '锁定版'
+                retest_label = 'retest' if en else '复测'
+                label = f"{pin_label}{label}<br>{data['core_commit'][:8]} {retest_label} {outcomes.count('passed')}/{len(outcomes)}"
             links.append(f"[{label}](validation{suffix}.md#{task['id']})")
             validation.append(f'| {d} | {scope} | {label} | {evidence} | {uncovered} |')
         support.append(f'| [{title}]({url}) | ' + ' | '.join(links) + ' |')
         if task['id']=='unit-tests':
             validation += ['',('Selected CPU nodes: ' if en else 'CPU 选定节点：')+', '.join('`'+p+'`' for p in task['paths']),'']
+            if 'unit_retest' in results:
+                validation += unit_retest.details(results['unit_retest'], en)
             if 'cuda_units' in results:
                 validation += cuda_evidence.details(results['cuda_units'], en)
         else:
@@ -205,6 +217,13 @@ def render(config,results,en):
                        '[examples/offline_training.py](../examples/offline_training.py)', '',
                        ('| Device | Selected configuration | Result | Evidence | Not covered |' if en else '| 芯片 | 选定配置 | 结果 | 证据 | 未覆盖 |'), '|---|---|---|---|---|',
                        f"| CPU | float32, batch={c['batch']}, width={c['width']}, 3 steps | "+('Partially verified' if en else '部分验证')+f" | L3; max abs error={c['max_abs_error']:.3g}; atol={c['atol']}, rtol={c['rtol']} | "+('Distributed execution and other sizes/dtypes' if en else '分布式执行及其他规模/精度')+' |', '']
+        if 'unit_retest' in results:
+            retest = results['unit_retest']
+            comp = retest['comparison']
+            heading = 'CPU retest' if en else 'CPU 复测'
+            validation += [f"{heading} · `{retest['core_commit'][:8]}` · Slurm {retest['job']} · "
+                           f"L3 · n={comp['scalar_observations']} · max abs error={comp['max_abs_error']:.3g} · "
+                           f"atol={comp['atol']}, rtol={comp['rtol']}", '']
     validation+=['<a id="execution-results"></a>','',('## Execution evidence' if en else '## 执行证据'),'']
     for r in results['runs']:
         validation += [f"- {r['backend']} CPU: {len(passed_nodes(r))}/{len(r['collected'])} "+('official nodes passed' if en else '官方节点通过')+f"; upstream {config['version']}; framework {r['torch_version']}; {r['hardware']}; SHA256 `{r['raw_sha256']}`."]

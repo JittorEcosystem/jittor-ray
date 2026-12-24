@@ -14,12 +14,32 @@ L1 results use `e05f8d44`, whose source tree matches upstream [`307663f9`](https
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | 11 selected official nodes | Partially verified | jittor: 11/11 passed; torch: 11/11 passed | Remaining official tests and distributed workers |
-| CUDA | 17 single-GPU and 6 dual-GPU nodes | Blocked | Pinned Jittor · 14 passed, 7 failed, 2 skipped | Other configurations |
+| CPU | 11 selected official nodes | Pinned Partially verified<br>f722430a retest 11/11 | jittor: 11/11 passed; torch: 11/11 passed | Remaining official tests and distributed workers |
+| CUDA | 17 single-GPU and 6 dual-GPU nodes | Pinned Blocked<br>f722430a retest 20/23 | Pinned Jittor · 14 passed, 7 failed, 2 skipped | Other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
 Selected CPU nodes: `python/ray/air/tests/test_torch_tensor_utils.py::test_move_tensors_to_device`, `python/ray/air/tests/test_torch_tensor_utils.py::test_move_invalid_batch_type`, `python/ray/train/tests/test_torch_checkpoint.py::test_from_state_dict`, `python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_invalid_args`, `python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_single_tensor`, `python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_single_tensor_dtype`, `python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_single_tensor_columns`, `python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_multi_input`, `python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_multi_input_single_dtype`, `python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_multi_input_multi_dtype`, `python/ray/train/tests/test_torch_utils.py::test_contains_tensor`
+
+<a id="unit-retest"></a>
+
+### Upstream retest
+
+Jittor [`f722430a`](https://github.com/Jittor/jittor/commit/f722430ac61e86be148e21aa013614264e88b157) · PyTorch `2.11.0+cu128` · Slurm `300983`
+
+AMD EPYC 7763 64-Core Processor · 2 × NVIDIA GeForce RTX 4090 · driver 580.178.04
+
+Counts show passes, failures and skips in that order. The pinned status is unchanged.
+
+| Device | Jittor | PyTorch |
+|---|---:|---:|
+| CPU | 11 / 0 / 0 | 11 / 0 / 0 |
+| CUDA × 1 | 14 / 1 / 2 | 15 / 0 / 2 |
+| CUDA × 2 | 6 / 0 / 0 | 6 / 0 / 0 |
+
+`python/ray/train/tests/test_gpu_auto_transfer.py::test_auto_transfer_data_from_host_to_device[cuda-True]` · `assert 0.15033599734306335 >= 27.97020721435547`
+
+The timing assertion failed. A separate correctness check passed for all 30 outputs. Both backends skipped the same two Arrow cases listed below.
 
 ### CUDA
 
@@ -1909,6 +1929,8 @@ The Jittor retest failed the automatic transfer timing assertion. A separate che
 | Device | Selected configuration | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | float32, batch=4, width=2, 3 steps | Partially verified | L3; max abs error=0; atol=1e-06, rtol=1e-05 | Distributed execution and other sizes/dtypes |
+
+CPU retest · `f722430a` · Slurm 300983 · L3 · n=60 · max abs error=0 · atol=1e-06, rtol=1e-05
 
 <a id="execution-results"></a>
 

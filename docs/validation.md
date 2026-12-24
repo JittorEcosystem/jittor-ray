@@ -14,12 +14,32 @@ L1 结果来自实测提交 `e05f8d44`，源码与上游 [`307663f9`](https://gi
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | 11 个官方节点 | 部分验证 | jittor: 11/11 通过; torch: 11/11 通过 | 其余官方测试及分布式 worker |
-| CUDA | 单卡 17 项、双卡 6 项 | 阻塞 | 锁定版 Jittor · 14 通过，7 失败，2 跳过 | 其他配置 |
+| CPU | 11 个官方节点 | 锁定版部分验证<br>f722430a 复测 11/11 | jittor: 11/11 通过; torch: 11/11 通过 | 其余官方测试及分布式 worker |
+| CUDA | 单卡 17 项、双卡 6 项 | 锁定版阻塞<br>f722430a 复测 20/23 | 锁定版 Jittor · 14 通过，7 失败，2 跳过 | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
 CPU 选定节点：`python/ray/air/tests/test_torch_tensor_utils.py::test_move_tensors_to_device`, `python/ray/air/tests/test_torch_tensor_utils.py::test_move_invalid_batch_type`, `python/ray/train/tests/test_torch_checkpoint.py::test_from_state_dict`, `python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_invalid_args`, `python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_single_tensor`, `python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_single_tensor_dtype`, `python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_single_tensor_columns`, `python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_multi_input`, `python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_multi_input_single_dtype`, `python/ray/train/tests/test_torch_utils.py::TestConvertPandasToTorch::test_multi_input_multi_dtype`, `python/ray/train/tests/test_torch_utils.py::test_contains_tensor`
+
+<a id="unit-retest"></a>
+
+### 上游版本复测
+
+Jittor [`f722430a`](https://github.com/Jittor/jittor/commit/f722430ac61e86be148e21aa013614264e88b157) · PyTorch `2.11.0+cu128` · Slurm `300983`
+
+AMD EPYC 7763 64-Core Processor · 2 × NVIDIA GeForce RTX 4090 · driver 580.178.04
+
+各列依次为通过、失败、跳过的数量。复测不改变锁定版状态。
+
+| 设备 | Jittor | PyTorch |
+|---|---:|---:|
+| CPU | 11 / 0 / 0 | 11 / 0 / 0 |
+| CUDA × 1 | 14 / 1 / 2 | 15 / 0 / 2 |
+| CUDA × 2 | 6 / 0 / 0 | 6 / 0 / 0 |
+
+`python/ray/train/tests/test_gpu_auto_transfer.py::test_auto_transfer_data_from_host_to_device[cuda-True]` · `assert 0.15033599734306335 >= 27.97020721435547`
+
+自动搬运耗时断言失败，独立检查的 30 个输出均正确。两端跳过相同的两项 Arrow 测试，节点见下方。
 
 ### CUDA
 
@@ -1909,6 +1929,8 @@ Jittor 复测中自动搬运的耗时断言失败。独立检查中，手动搬�
 | 芯片 | 选定配置 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
 | CPU | float32, batch=4, width=2, 3 steps | 部分验证 | L3; max abs error=0; atol=1e-06, rtol=1e-05 | 分布式执行及其他规模/精度 |
+
+CPU 复测 · `f722430a` · Slurm 300983 · L3 · n=60 · max abs error=0 · atol=1e-06, rtol=1e-05
 
 <a id="execution-results"></a>
 

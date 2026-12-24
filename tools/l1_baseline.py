@@ -118,6 +118,52 @@ def summary(table, en):
     return f'[L1 示例对照表](l1-baseline.md) · {counts}'
 
 
+def by_component(table, en):
+    """Group representative source paths without changing task order or IDs."""
+    groups = {}
+    for cells in table.values():
+        source = next(iter(cells.values()))['source']
+        component = 'rllib' if source.startswith('rllib/') else source.split('/')[2]
+        groups.setdefault(component, []).append(cells)
+    header = ('| Component | Tasks | Jittor passes | PyTorch passes | PyTorch only | Neither completed |'
+              if en else '| 模块 | 任务数 | Jittor 通过 | PyTorch 通过 | 仅 PyTorch 通过 | 两端均未完整通过 |')
+    lines = ['## Results by component' if en else '## 分模块结果', '',
+             header, '|---|---:|---:|---:|---:|---:|']
+    names = {'train': 'Train', 'tune': 'Tune', 'data': 'Data', 'serve': 'Serve',
+             'rllib': 'RLlib', 'air': 'AIR', 'util': 'Util'}
+    for component, entries in groups.items():
+        pairs = [(passed(c, 'jittor'), passed(c, 'torch')) for c in entries]
+        jt = sum(j for j, _ in pairs)
+        torch = sum(t for _, t in pairs)
+        lines.append(f'| {names[component]} | {len(entries)} | {jt} | {torch} | '
+                     f'{pairs.count((False, True))} | {pairs.count((False, False))} |')
+    lines += ['', ('The two Serve hardware checks count in the last column. A gap alone does not '
+                   'identify which project needs a fix.' if en else
+                   '最后一列含 Serve 的两项专用硬件检查。两端结果不同的任务仍需逐项定位原因。'), '']
+    return lines
+
+
+def gaps(table, tasks, en):
+    """Show where the reference completed the entire selection and Jittor did not."""
+    rows = []
+    page = 'validation.en.md' if en else 'validation.md'
+    for task in tasks:
+        cells = table[task['id']]
+        if not passed(cells, 'torch') or passed(cells, 'jittor'):
+            continue
+        title = task['en' if en else 'zh']
+        issues = []
+        for device in DEVICES:
+            run = cells.get((device, 'jittor'))
+            if run and run['status'] != 'passed':
+                issues.append(f"{device.upper()} · {LABELS[run['status']][en]}")
+        rows.append(f"| [{title}]({page}#{task['id']}) | {' / '.join(issues)} |")
+    heading = ('Tasks passed only by PyTorch' if en else '仅 PyTorch 完整通过的任务')
+    return [f'## {heading} ({len(rows)})', '',
+            ('| Task and evidence | Jittor outcome by affected device |' if en else
+             '| 任务与证据 | Jittor 未通过的设备及结果 |'), '|---|---|', *rows, '']
+
+
 def render(meta, table, tasks, en):
     header = '# L1 example baseline' if en else '# L1 示例对照表'
     lines = [header, '', '[中文](l1-baseline.md) · [English](l1-baseline.en.md)', '',
@@ -153,6 +199,9 @@ def render(meta, table, tasks, en):
             totals.append(f"{values.count('passed')}/{len(values)}")
         totals.append(f'{sum(passed(c, role) for c in table.values())}/{len(table)}')
         lines.append('| ' + ' | '.join([label, *totals]) + ' |')
+    lines += [''] + by_component(table, en)
+    lines += gaps(table, tasks, en)
+    lines += ['## Task results' if en else '## 逐项结果']
     lines += ['', ('† The report flags an external framework. A pass covers the environment only. '
                    '[Jobs, sources and artifact digests](../support/l1_baseline.csv)' if en else
                    '† 表示报告明确标记为外部框架。这些任务仅证明对应环境能运行该路径。'
