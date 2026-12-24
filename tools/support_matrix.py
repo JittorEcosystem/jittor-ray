@@ -3,9 +3,19 @@
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
 import re
 from runtime import ROOT, verify_sources, measurement_hashes, payload_digest
+
+
+TUNE_SMOKE = 'python/ray/tune/examples/tune_basic_example.py'
+DATA_BASICS = 'doc/source/data/doc_code/key_concepts.py'
+DATA_PREPROCESSORS = 'doc/source/data/doc_code/preprocessors.py'
+PREPROCESS_CHECKS = {
+    'split_first', 'split_second', 'fit_transform', 'transform', 'transform_batch',
+    'chain', 'custom_stateful', 'simple_imputer', 'concatenate',
+}
 
 
 def tasks(config):
@@ -46,6 +56,55 @@ def validate(results,config):
     if comp:
         if comp['status']!='passed' or comp['device']!='cpu' or comp['upstream_commit']!=config['commit'] or comp['level']!='L3':raise ValueError('Invalid comparison')
         if set(comp['input_sha256'])!={'candidate','oracle'} or comp['scalar_observations']<=0:raise ValueError('Incomplete comparison')
+    for path, example in results.get('cpu_examples', {}).items():
+        validate_cpu_example(path, example, config)
+
+
+def example_source_digest(config, path):
+    return (config['runtime_payload_sha256'].get(path.removeprefix('python/ray/'))
+            or config.get('example_source_sha256', {}).get(path))
+
+
+def validate_cpu_example(path, example, config):
+    source = example_source_digest(config, path)
+    if (path not in {TUNE_SMOKE, DATA_BASICS, DATA_PREPROCESSORS}
+            or path not in config['examples'] or not source):
+        raise ValueError('Unknown CPU example source')
+    if set(example['runs']) != {'jittor', 'torch'}:
+        raise ValueError('Missing independent CPU example runs')
+    jobs = [run.get('job_id') for run in example['runs'].values()]
+    if any(type(job) is not int or job <= 0 for job in jobs):
+        raise ValueError('Expected a job ID for each CPU report')
+    for backend, run in example['runs'].items():
+        if (run['backend'], run['device'], run['level']) != (backend, 'cpu', 'L1'):
+            raise ValueError('Invalid CPU example role')
+        if run['upstream_commit'] != config['commit'] or run['source_sha256'] != source:
+            raise ValueError('CPU example source differs from the lock')
+        if backend == 'jittor' and (run['core_commit'] != config['core_commit']
+                                    or run['fallback_delta'] != 0):
+            raise ValueError('CPU example framework identity or fallback evidence differs')
+        if not re.fullmatch(r'[0-9a-f]{64}', run['raw_sha256']):
+            raise ValueError('Missing CPU example report digest')
+        if 'error' in run or run.get('source_path', path) != path or run['ray_cpu'] != 4:
+            raise ValueError('Invalid CPU example execution')
+        if path == DATA_BASICS:
+            rows = run['row_ids']
+            # Worker logs can be interleaved. Each integer ID must occur exactly once.
+            if (run['trials'] != 1 or not isinstance(rows, list)
+                    or not all(type(row) is int for row in rows) or sorted(rows) != list(range(10))):
+                raise ValueError('Incomplete Ray Data CPU row evidence')
+        elif path == DATA_PREPROCESSORS:
+            splits = run['split_ids']
+            ids = [row for part in splits for row in part]
+            if (sorted(run['checks_passed']) != sorted(PREPROCESS_CHECKS)
+                    or run['split_row_count'] != 8 or run['excluded_section'] != 'trainer'
+                    or len(splits) != 2 or not all(len(part) == 4 for part in splits)
+                    or not all(type(row) is int for row in ids) or sorted(ids) != list(range(8))):
+                raise ValueError('Incomplete CPU preprocessing evidence')
+        elif (run['script_args'] != ['--smoke-test'] or run['trials'] != 10
+                or run['reports_per_trial'] != [5] * 10
+                or not math.isfinite(run['best_mean_loss'])):
+            raise ValueError('Incomplete Tune CPU smoke evidence')
 
 
 def state(task,device,results):
@@ -54,6 +113,8 @@ def state(task,device,results):
         candidates=[r for r in results['runs'] if r['backend']=='jittor' and r['kind']=='official-tests']
         if any(passed_nodes(r) for r in candidates):return 'partial'
         if candidates:return 'blocked'
+    if task.get('directory') in results.get('cpu_examples', {}):
+        return 'partial'
     return 'unverified'
 
 
@@ -62,12 +123,31 @@ def render(config,results,en):
     support=[('# Function and device support' if en else '# 功能与芯片支持'),'','[中文](support.md) · [English](support.en.md)','',('Click a device status for tested configurations and results. Ordered by recommended implementation priority; complete the tasks above first.' if en else '点击芯片状态查看已测配置与结果。按建议实施优先级排序，优先完成上方任务。'),'',(f'[Testing](testing{suffix}.md) · [Validation](validation{suffix}.md) · [Official examples](upstream-guide{suffix}.md)' if en else '[测试验收](testing.md) · [验证记录](validation.md) · [官方示例](upstream-guide.md)'),'',('| Task | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |' if en else '| 任务 | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |'),'|---|---|---|---|---|']
     validation=[('# Validation records' if en else '# 验证记录'),'','[中文](validation.md) · [English](validation.en.md)','',('Ordered by recommended implementation priority; complete the tasks above first.' if en else '按建议实施优先级排序，优先完成上方任务。'),'',(f'[Support](support{suffix}.md) · [Acceptance criteria](testing{suffix}.md#acceptance-criteria)' if en else '[功能支持](support.md) · [验收标准](testing.md#acceptance-criteria)'),'']
     for task in items:
+        cpu_example = results.get("cpu_examples", {}).get(task.get("directory"))
         title=task['en' if en else 'zh'];url=f'testing{suffix}.md' if task['url']=='testing' else task['url'];support.append('| ['+title+']('+url+') | '+' | '.join('['+states[state(task,d,results)]+'](validation'+suffix+'.md#'+task['id']+')' for d in ['CPU','CUDA','ROCm','Ascend'])+' |')
         validation += ['<a id="'+task['id']+'"></a>','',f'## {title}','',('| Device | Selected scope | Result | Evidence | Not covered |' if en else '| 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |'),'|---|---|---|---|---|']
         for d in ['CPU','CUDA','ROCm','Ascend']:
             status=state(task,d,results);scope='—';evidence='—';uncovered='Other configurations' if en else '其他配置'
             if d=='CPU' and task['id']=='unit-tests':
                 runs=[r for r in results['runs'] if r['kind']=='official-tests'];scope=f"{len(config['official_nodes'])} selected official nodes" if en else f"{len(config['official_nodes'])} 个官方节点";evidence='; '.join(r['backend']+': '+str(len(passed_nodes(r)))+'/'+str(len(r['collected']))+(' passed' if en else ' 通过') for r in runs) or '—';uncovered='Remaining official tests and distributed workers' if en else '其余官方测试及分布式 worker'
+            elif d == 'CPU' and cpu_example:
+                runs = cpu_example['runs']
+                jobs = dict.fromkeys(item['job_id'] for item in runs.values())
+                job = ', '.join(str(job_id) for job_id in jobs)
+                if task['directory'] == DATA_BASICS:
+                    scope = '4 CPUs, 1 Tune trial over `ray.data.range(10)`' if en else '4 个 CPU 槽位，1 次 Tune 试验读取 `ray.data.range(10)`'
+                    evidence = ('L1 · both environments read each row 0–9 exactly once' if en else 'L1 · 两套环境均完整读取 0–9 共 10 行，每行一次') + f' · Slurm `{job}`'
+                elif task['directory'] == DATA_PREPROCESSORS:
+                    scope = ('Official split, scaling, imputation, custom transform and concatenation examples' if en else
+                             '官方分片、缩放、缺失值填补、自定义变换和列拼接片段')
+                    evidence = ('L1 · 9/9 checks in both environments' if en else 'L1 · 两套环境各通过 9/9 项检查') + f' · Slurm `{job}`'
+                    uncovered = 'XGBoost trainer section and other configurations' if en else 'XGBoost 训练段及其他配置'
+                else:
+                    scope = '`--smoke-test`, 10 trials, 5 reports each' if en else '`--smoke-test`，10 次试验，每次 5 条报告'
+                    evidence = 'L1 · ' + ' · '.join(f"{name} best `mean_loss={item['best_mean_loss']:.8f}`" if en else
+                                                    f"{name} 最优 `mean_loss={item['best_mean_loss']:.8f}`"
+                                                    for name, item in runs.items()) + f' · Slurm `{job}`'
+                    uncovered = 'Model training and other configurations' if en else '模型训练及其他配置'
             elif d!='CPU':uncovered='Hardware execution pending' if en else '待目标硬件执行'
             validation.append(f'| {d} | {scope} | {states[status]} | {evidence} | {uncovered} |')
         if task['id']=='unit-tests':
@@ -98,8 +178,8 @@ def main():
     for en in [False,True]:
         for kind,text in zip(['support','validation'],render(config,results,en)):
             path=ROOT/('docs/'+kind+('.en' if en else '')+'.md')
-            if a.update:path.write_text(text)
-            elif not path.exists() or path.read_text()!=text:raise ValueError('Generated document is stale: '+str(path))
+            if a.update:path.write_bytes(text.encode('utf-8'))
+            elif not path.exists() or path.read_text(encoding='utf-8')!=text:raise ValueError('Generated document is stale: '+str(path))
     print('Official source hashes, evidence and bilingual pages verified')
 
 

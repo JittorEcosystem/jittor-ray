@@ -139,7 +139,10 @@ def test_template_four_links_and_preserved_local_comparison():
             assert item['node'] in ledger
         for node in config['official_nodes']:
             assert node in ledger
-        assert all(state(row,'CPU',results)=='unverified' for row in tasks(config)[1:])
+        for row in tasks(config)[1:]:
+            expected = 'partial' if row['directory'] in results['cpu_examples'] else 'unverified'
+            assert state(row, 'CPU', results) == expected
+            assert state(row, 'CUDA', results) == 'unverified'
 
 
 def test_missing_or_invented_task_names_fail(monkeypatch):
@@ -178,3 +181,72 @@ def test_inventory_includes_module_level_training_and_serving():
             'doc/source/serve/doc_code/tutorial_pytorch.py',
             'doc/source/serve/doc_code/streaming_tutorial.py',
             'rllib/examples/offline_rl/offline_rl_with_image_data.py'} <= examples
+
+
+def test_data_basics_accepts_interleaved_workers_without_reordering_evidence():
+    results = json.loads((ROOT/'support/results.json').read_text(encoding='utf-8'))
+    runs = results['cpu_examples']['doc/source/data/doc_code/key_concepts.py']['runs']
+    rows = [0, 1, 2, 3, 6, 7, 4, 5, 8, 9]
+    runs['torch']['row_ids'] = rows.copy()
+    validate(results, verify_sources())
+    assert runs['torch']['row_ids'] == rows
+
+
+@pytest.mark.parametrize('rows', [
+    list(range(9)), list(range(9)) + [8], list(range(11)),
+    list(range(9)) + [10], [False] + list(range(1, 10)),
+])
+def test_data_basics_rejects_invalid_rows(rows):
+    config = verify_sources()
+    results = json.loads((ROOT/'support/results.json').read_text(encoding='utf-8'))
+    results['cpu_examples']['doc/source/data/doc_code/key_concepts.py']['runs']['jittor']['row_ids'] = rows
+    with pytest.raises(ValueError, match='Incomplete Ray Data CPU row evidence'):
+        validate(results, config)
+
+
+@pytest.mark.parametrize('field,value', [
+    ('source_sha256', '0' * 64), ('core_commit', 'other'), ('fallback_delta', 1),
+    ('reports_per_trial', [5] * 9), ('best_mean_loss', float('nan')), ('device', 'cuda'),
+])
+def test_tune_requires_pinned_complete_cpu_runs(field, value):
+    results = json.loads((ROOT/'support/results.json').read_text(encoding='utf-8'))
+    results['cpu_examples']['python/ray/tune/examples/tune_basic_example.py']['runs']['jittor'][field] = value
+    with pytest.raises(ValueError):
+        validate(results, verify_sources())
+
+
+def test_preprocessing_rejects_overlapping_splits():
+    results = json.loads((ROOT/'support/results.json').read_text(encoding='utf-8'))
+    record = results['cpu_examples']['doc/source/data/doc_code/preprocessors.py']
+    first, second = record['runs']['torch']['split_ids']
+    second[0] = first[0]
+    with pytest.raises(ValueError, match='Incomplete CPU preprocessing'):
+        validate(results, verify_sources())
+
+
+def test_cpu_examples_need_both_backends():
+    results = json.loads((ROOT/'support/results.json').read_text(encoding='utf-8'))
+    del results['cpu_examples']['doc/source/data/doc_code/key_concepts.py']['runs']['torch']
+    with pytest.raises(ValueError, match='independent CPU example runs'):
+        validate(results, verify_sources())
+
+
+def test_import_keeps_cpu_examples(monkeypatch, tmp_path):
+    import record_results
+
+    original = json.loads((ROOT/'support/results.json').read_text(encoding='utf-8'))
+    output = tmp_path/'support/results.json'
+    output.parent.mkdir()
+    output.write_text(json.dumps(original), encoding='utf-8')
+    monkeypatch.setattr(record_results, 'ROOT', tmp_path)
+    args = ['record_results.py']
+    for run in original['runs']:
+        report = tmp_path/(run['backend'] + '.json')
+        report.write_text(json.dumps(run), encoding='utf-8')
+        flag = '--candidate-tests' if run['backend'] == 'jittor' else '--oracle-tests'
+        args.extend([flag, str(report)])
+    monkeypatch.setattr(sys, 'argv', args)
+    record_results.main()
+    updated = json.loads(output.read_text(encoding='utf-8'))
+    assert updated['cpu_examples'] == original['cpu_examples']
+    assert updated['comparison'] == original['comparison']

@@ -51,7 +51,7 @@ Selected nodes: `python/ray/air/tests/test_torch_tensor_utils.py::test_move_tens
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | — | Unverified | — | Other configurations |
+| CPU | `--smoke-test`, 10 trials, 5 reports each | Partially verified | L1 · jittor best `mean_loss=-7.08734297` · torch best `mean_loss=-7.08734297` · Slurm `237913` | Model training and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
@@ -103,7 +103,7 @@ Selected nodes: `python/ray/air/tests/test_torch_tensor_utils.py::test_move_tens
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | — | Unverified | — | Other configurations |
+| CPU | 4 CPUs, 1 Tune trial over `ray.data.range(10)` | Partially verified | L1 · both environments read each row 0–9 exactly once · Slurm `242046` | Other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
@@ -116,7 +116,7 @@ Selected nodes: `python/ray/air/tests/test_torch_tensor_utils.py::test_move_tens
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | — | Unverified | — | Other configurations |
+| CPU | Official split, scaling, imputation, custom transform and concatenation examples | Partially verified | L1 · 9/9 checks in both environments · Slurm `242148` | XGBoost trainer section and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
