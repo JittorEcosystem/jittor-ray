@@ -45,3 +45,16 @@ Unverified: matching execution evidence is missing. Partially verified: listed c
 [Current results](validation.en.md)
 
 The nightly CPU workflow reruns the 11 selected official nodes and the three-step numerical example. The default runner selection matches this regression scope.
+
+## Ray worker device check
+
+Use separate Jittor and native PyTorch environments. Run the CUDA checks inside a job with one GPU allocated. Omit `--device` to check CPU placement.
+
+For CUDA, start a fresh job shell with a working CUDA build and keep the scheduler’s GPU assignment. The quickstart exports CPU-only settings that hide GPUs and disable NVCC. Set `JITTOR_SOURCE_ROOT` to the clean pinned checkout in the Jittor environment.
+
+```bash
+python tools/run_ray_worker.py --backend jittor --device cuda --output "$STATE/worker-jittor.json"
+python tools/run_ray_worker.py --backend torch --device cuda --output "$STATE/worker-torch.json"
+```
+
+The script starts a local Ray node and runs a float32 forward and backward pass in a separate worker process. The JSON records the Ray GPU assignment, visible device, interpreter, framework import path, tensor placement, loss and gradient. The Jittor check also requires zero backend fallbacks. This check covers Ray worker placement and basic computation. Official tests, `TorchTrainer` and multi-device communication have separate acceptance criteria.

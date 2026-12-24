@@ -45,3 +45,16 @@ Ray wheel 未分发官方 `ray.tests` fixture 包；运行器加载其原始快�
 [当前结果](validation.md)
 
 CPU nightly 重跑选定的 11 个官方节点及三步数值示例。默认运行器使用同一回归范围。
+
+## Ray worker 设备检查
+
+在独立的 Jittor 和原生 PyTorch 环境中分别运行。CUDA 检查在已分配一张 GPU 的作业中执行。CPU 检查可以省略 `--device`。
+
+使用 CUDA 时，在具备 CUDA 编译环境的新作业终端中保留调度器分配的 GPU。快速入门中的 CPU 环境变量会隐藏 GPU 并禁用 NVCC。Jittor 环境的 `JITTOR_SOURCE_ROOT` 应指向锁定提交的干净源码目录。
+
+```bash
+python tools/run_ray_worker.py --backend jittor --device cuda --output "$STATE/worker-jittor.json"
+python tools/run_ray_worker.py --backend torch --device cuda --output "$STATE/worker-torch.json"
+```
+
+脚本启动本地 Ray 节点并在独立 worker 进程里执行 float32 前向和反向。JSON 记录 Ray 分配的 GPU ID、worker 的可见设备、解释器、框架导入路径、张量设备、loss 和梯度。Jittor 检查额外要求零后端 fallback。这项检查覆盖 Ray worker 的设备分配和基本计算。官方测试、`TorchTrainer` 和多卡通信各有独立的验收范围。
