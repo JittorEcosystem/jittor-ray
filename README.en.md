@@ -6,6 +6,21 @@ Ray 2.48.0 integration, official tests and reproducible CPU examples for the Jit
 
 The offline example saves and restores a three-step model through Ray Train TorchCheckpoint, comparing gradients and parameters. Official tests cover AIR tensors, DataFrame conversion and checkpoints.
 
+## Validation progress
+
+The [L1 results for 142 official examples](docs/l1-baseline.en.md) cover Train, Tune, Data, Serve, RLlib, AIR and Util. A task counts once and must pass on every selected device.
+
+| Environment | CPU | CUDA | Distinct tasks |
+|---|---:|---:|---:|
+| Jittor | 93/129 | 42/63 | 97/142 |
+| Native PyTorch | 113/129 | 57/63 | 120/142 |
+
+Both environments passed 97 tasks. Only PyTorch passed another 23. Neither completed the remaining 22, including two that required unavailable hardware. Excluding 11 external framework environment checks gives 86/131 for Jittor and 109/131 for PyTorch.
+
+The example runs used the same source tree as upstream `307663f9`. A separate [official test run](docs/validation.en.md#unit-retest) on `f722430a` passed all 11 CPU tests under Jittor. CUDA had 20 passes, two skips and one transfer timing failure. The [three-step CPU comparison](docs/validation.en.md#offline-training) reached L3 on that revision. The [support matrix](docs/support.en.md) distinguishes the pinned build.
+
+[Pinned CPU run](https://github.com/JittorEcosystem/jittor-ray/actions/runs/51608236613) · Both backends passed 11/11 official tests. The three-step comparison matched across all 60 scalar observations.
+
 ## What is included
 
 - Pinned official source, tests and licenses
