@@ -19,7 +19,7 @@ Both environments passed 97 tasks. Only PyTorch passed another 23. Neither compl
 
 The example runs used the same source tree as upstream `307663f9`. A separate [official test run](docs/validation.en.md#unit-retest) on `f722430a` passed all 11 CPU tests under Jittor. CUDA had 20 passes, two skips and one transfer timing failure. The [three-step CPU comparison](docs/validation.en.md#offline-training) reached L3 on that revision. The [support matrix](docs/support.en.md) distinguishes the pinned build.
 
-[Pinned CPU run](https://github.com/JittorEcosystem/jittor-ray/actions/runs/51608236613) · Both backends passed 11/11 official tests. The three-step comparison matched across all 60 scalar observations.
+[Previous CPU run on `0a23c241`](https://github.com/JittorEcosystem/jittor-ray/actions/runs/51608236613) · Both backends passed 11/11 official tests. The three-step comparison matched across all 60 scalar observations.
 
 ## What is included
 
@@ -42,7 +42,7 @@ The example runs used the same source tree as upstream `307663f9`. A separate [o
 | Component | Version |
 |---|---|
 | Ray | `2.48.0` / [`03491225d59a`](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd) |
-| Jittor / jittor-compat | `2.0.2` / [`0a23c2410cf3`](https://github.com/Jittor/jittor/tree/0a23c2410cf3571e15200466b4caf4019f90d8cf) |
+| Jittor / jittor-compat | `2.0.0` / [`92efde5bfc62`](https://github.com/Jittor/jittor/tree/92efde5bfc62848c13f9512ad85567c223f8bb7d) |
 | Native reference | PyTorch `2.11.0+cpu` |
 | Python | 3.11 |
 
