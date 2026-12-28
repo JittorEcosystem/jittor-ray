@@ -1052,7 +1052,7 @@
       "raw_sha256": "20e910e9fa40760444f4be7ec344fc8b4603824edef17acac62d95a7d94d6a50",
       "timing_node": "python/ray/train/tests/test_gpu_auto_transfer.py::test_auto_transfer_data_from_host_to_device[cuda-True]"
     },
-    "pinned_hardware": "NVIDIA GeForce RTX 4090 (2 GPUs) \u00b7 Driver 580.178.04 \u00b7 Slurm 312910.1 (Jittor), 313010 (PyTorch)"
+    "pinned_hardware": "NVIDIA GeForce RTX 4090 (2 GPUs) \u00b7 Driver 580.178.04"
   },
   "unit_retest": {
     "ray_commit": "03491225d59a1ffde99c3628969ccf456be13efd",

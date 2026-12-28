@@ -79,7 +79,7 @@ Only the pinned run determines support. The follow-up runs use the same selectio
 - `python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[True-cuda:0-default-arrow]` · `Collate function not found for (arrow, default)`
 - `python/ray/train/tests/test_iter_torch_batches_gpu.py::test_custom_batch_collate_fn[False-cuda:0-default-arrow]` · `Collate function not found for (arrow, default)`
 
-NVIDIA GeForce RTX 4090 (2 GPUs) · Driver 580.178.04 · Slurm 312910.1 (Jittor), 313010 (PyTorch)
+NVIDIA GeForce RTX 4090 (2 GPUs) · Driver 580.178.04
 
 NVIDIA GeForce RTX 4090 (2 GPUs) · Driver 580.178.04 · Slurm 263590
 
