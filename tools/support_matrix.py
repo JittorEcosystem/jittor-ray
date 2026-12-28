@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 
 import l1_baseline
+import l1_retest
 import unit_retest
 from runtime import ROOT, verify_sources, measurement_hashes, payload_digest
 
@@ -140,6 +141,16 @@ def render(config,results,en):
         legend = l1_baseline.legend(meta, config, en)
         support[4:4] = [l1_baseline.summary(table, en), '', legend, '']
         validation += [legend, '']
+    retests = {}
+    notes = []
+    for batch in results.get('l1_retests', []):
+        revision = batch['core_commit']
+        if revision in retests:
+            raise ValueError('Duplicate L1 retest revision')
+        retests[revision] = l1_retest.index(batch, config, table)
+        notes += [l1_retest.summary(retests[revision], table, revision, en), '']
+    support[8:8] = notes
+    validation += notes
     for task in items:
         cpu_example = results.get("cpu_examples", {}).get(task.get("directory"))
         title = task['en' if en else 'zh']
@@ -196,6 +207,15 @@ def render(config,results,en):
                 pin_label = 'Pinned ' if en else '锁定版'
                 retest_label = 'retest' if en else '复测'
                 label = f"{pin_label}{label}<br>{data['core_commit'][:8]} {retest_label} {outcomes.count('passed')}/{len(outcomes)}"
+            reruns = [(revision, run) for revision, index in retests.items()
+                      for run in index.get((task['id'], d.lower()), {}).values()]
+            if reruns and trial:
+                label = label.replace('L1 ', 'Baseline L1 ' if en else '基线 L1 ', 1)
+            for revision, run in reruns:
+                name, selection, result = l1_retest.details(run, revision, en)
+                label += '<br>' + name
+                scope += '<br>' + selection
+                evidence += '<br>' + result
             links.append(f"[{label}](validation{suffix}.md#{task['id']})")
             validation.append(f'| {d} | {scope} | {label} | {evidence} | {uncovered} |')
         support.append(f'| [{title}]({url}) | ' + ' | '.join(links) + ' |')
