@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import l1_baseline
 import l1_retest
 from runtime import verify_sources
-from support_matrix import render, tasks
+from support_matrix import readme_with_coverage, render, render_l1_page, tasks
 
 
 @pytest.fixture
@@ -37,7 +37,9 @@ def test_retests_link_the_selected_devices_only(evidence, en):
                 for record in records.values():
                     label, _, evidence_text = l1_retest.details(record, batch["core_commit"], en)
                     assert label in cell and evidence_text in section
-    assert l1_baseline.summary(table, en) in support
+    revisions = l1_retest.index_revisions(results, config, table).values()
+    totals = l1_retest.coverage_table(table, revisions, en)
+    assert totals in support and totals in ledger
 
 
 @pytest.mark.parametrize("error", [
@@ -145,3 +147,57 @@ def test_pinned_retest_identifies_only_the_measured_device(evidence, en):
                 line, = [line for line in section.splitlines() if line.startswith(f"| {device} |")]
                 assert label in line
                 assert ("Pinned build and other configurations" if en else "锁定版及其他配置") not in line
+
+
+@pytest.mark.parametrize("en", [False, True])
+def test_readme_tracks_baseline_and_paired_retests(evidence, en):
+    config, results, table = evidence
+    name = "README.en.md" if en else "README.md"
+    text = (ROOT / name).read_text(encoding="utf-8")
+    assert readme_with_coverage(text, table, results, config, en) == text
+    assert "| Jittor | 105/129 | 54/63 | 111/142 |" in text
+    assert "| Jittor | 93/129 | 42/63 | 97/142 |" in text
+    assert "Jittor 100/131" in text and "109/131" in text
+    stale = text.replace("111/142", "97/142")
+    assert readme_with_coverage(stale, table, results, config, en) == text
+    original = readme_with_coverage(text, table, dict(results, l1_retests=[]), config, en)
+    assert original.count("| Jittor | 93/129 | 42/63 | 97/142 |") == 2
+
+
+def test_device_passes_do_not_combine_revisions_or_configurations():
+    baseline = {"task": {(dev, role): {"status": "failed", "external": ""}
+                         for dev in ("cpu", "cuda") for role in ("jittor", "torch")}}
+    ok = {"outcomes": {"jittor": {"status": "passed"}, "torch": {"status": "passed"}}}
+    cpu = {("task", "cpu"): {"small": ok}}
+    cuda = {("task", "cuda"): {"small": ok}}
+    mixed = {**cpu, ("task", "cuda"): {"large": ok}}
+    for batches in ([cpu, cuda], [mixed]):
+        assert "| Jittor | 1/1 | 1/1 | 0/1 |" in l1_retest.coverage_table(baseline, batches, True)
+    both = {**cpu, **cuda}
+    assert "| Jittor | 1/1 | 1/1 | 1/1 |" in l1_retest.coverage_table(baseline, [both, both], True)
+    failed = {"outcomes": {"jittor": {"status": "passed"}, "torch": {"status": "failed"}}}
+    unpaired = {**cpu, ("task", "cuda"): {"small": failed}}
+    assert "| Jittor | 1/1 | 0/1 | 0/1 |" in l1_retest.coverage_table(baseline, [unpaired], True)
+
+
+@pytest.mark.parametrize("en", [False, True])
+def test_all_l1_pages_share_totals_and_gaps(evidence, en):
+    config, results, table = evidence
+    examples = tasks(config)[1:]
+    page = render_l1_page(config, results, table, examples, en)
+    readme = (ROOT / ("README.en.md" if en else "README.md")).read_text(encoding="utf-8")
+    summary = readme.split("<!-- l1-coverage:start -->")[1].split("<!-- l1-coverage:end -->")[0].strip()
+    for document in (page, *render(config, results, en)):
+        assert document.count(summary) == 1
+        assert document.index("111/142") < document.index("97/142")
+
+    sections = page.split("\n## ")
+    rows = [line.split("|")[2:-1] for line in sections[1].splitlines() if line.startswith("| ")][1:]
+    assert len(rows) == 7
+    assert [sum(map(int, col)) for col in zip(*rows)] == [142, 111, 120, 9, 22]
+    gaps = [line.split("#")[1].split(")")[0] for line in sections[2].splitlines() if line.startswith("| [")]
+    revisions = l1_retest.index_revisions(results, config, table).values()
+    completed, _ = l1_retest.paired_passes(table, revisions)
+    expected = [key for key, cells in table.items() if l1_baseline.passed(cells, "torch")
+                and not l1_baseline.passed(cells, "jittor") and key not in completed]
+    assert gaps == expected and len(gaps) == 9

@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 import l1_baseline as baseline
 from runtime import verify_sources
-from support_matrix import state, tasks
+from support_matrix import render_l1_page, state, tasks
 
 
 @pytest.fixture
@@ -31,7 +31,7 @@ def test_example_totals_and_pages(data):
     assert sum(any(r['external'] for r in c.values()) for c in table.values()) == 11
     for en in (True, False):
         name = 'l1-baseline.en.md' if en else 'l1-baseline.md'
-        page = baseline.render(meta, table, examples, en)
+        page = render_l1_page(config, results, table, examples, en)
         assert page == (ROOT / 'docs' / name).read_text(encoding='utf-8')
         assert meta['upstream_merge'] in page and meta['source_tree'] in page
         assert meta['core_commit'] in page

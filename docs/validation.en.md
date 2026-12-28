@@ -2,11 +2,18 @@
 
 [中文](validation.md) · [English](validation.en.md)
 
-Ordered by recommended implementation priority; complete the tasks above first.
+[L1 example results](l1-baseline.en.md) · Cumulative totals include paired retests across revisions. The baseline is the original full run.
 
-[Support](support.en.md) · [Acceptance criteria](testing.en.md#acceptance-criteria)
+| Scope | Environment | CPU | CUDA | All selected devices |
+|---|---|---:|---:|---:|
+| Cumulative | Jittor | 105/129 | 54/63 | 111/142 |
+| Cumulative | Native PyTorch | 113/129 | 57/63 | 120/142 |
+| Baseline | Jittor | 93/129 | 42/63 | 97/142 |
+| Baseline | Native PyTorch | 113/129 | 57/63 | 120/142 |
 
-L1 results use `e05f8d44`, whose source tree matches upstream [`307663f9`](https://github.com/Jittor/jittor/commit/307663f936ac0fbaad7082e2b486276901fd4a87). An L1 result alone does not verify the pinned build `92efde5b`. † External framework, environment check only.
+Excluding 11 external framework environment checks, cumulative passes are Jittor 100/131 · Native PyTorch 109/131.
+
+The L1 baseline uses `e05f8d44`, whose source tree matches upstream [`307663f9`](https://github.com/Jittor/jittor/commit/307663f936ac0fbaad7082e2b486276901fd4a87). A baseline result alone does not verify the pinned build `92efde5b`. † External framework, environment check only.
 
 Retest on `92efde5b` · 14/18 tasks passed with both backends using the same configuration on all selected devices. Includes explicit settings and offline inference. The historical L1 totals are unchanged.
 
@@ -15,6 +22,10 @@ Retest on `5683a577` · 1/5 tasks passed with both backends using the same confi
 Retest on `90c501d0` · 4/4 tasks passed with both backends using the same configuration on all selected devices. The historical L1 totals are unchanged.
 
 Retest on `2f78cfaa` · 9/18 tasks passed with both backends using the same configuration on all selected devices. Includes explicit settings and offline inference. The historical L1 totals are unchanged.
+
+Ordered by recommended implementation priority; complete the tasks above first.
+
+[Support](support.en.md) · [Acceptance criteria](testing.en.md#acceptance-criteria)
 
 <a id="unit-tests"></a>
 

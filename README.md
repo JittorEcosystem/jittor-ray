@@ -8,16 +8,22 @@ Ray 2.48.0 的 Jittor Torch 前端集成、官方测试与可复现 CPU 示例�
 
 ## 验收进展
 
-[142 项官方示例的 L1 对照表](docs/l1-baseline.md)按 Train、Tune、Data、Serve、RLlib、AIR 和 Util 汇总。每个任务在所选设备上全部跑通才计为通过。
+[官方示例的 L1 验收记录](docs/validation.md)按任务和设备列出实测结果。下表汇总[历史基线](docs/l1-baseline.md)和后续复测，每项任务只计一次。复测要求两个框架在同一版本组合、同一配置下通过全部所选设备。单个设备的通过数独立统计。
 
-| 环境 | CPU | CUDA | 按任务去重 |
-|---|---:|---:|---:|
-| Jittor | 93/129 | 42/63 | 97/142 |
-| 原生 PyTorch | 113/129 | 57/63 | 120/142 |
+<!-- l1-coverage:start -->
 
-两端均通过 97 项，仅 PyTorch 通过 23 项，另有 22 项两端均未完整通过，其中 2 项缺专用硬件。总数包含 11 项外部框架环境检查。扣除后 Jittor 通过 86/131，PyTorch 通过 109/131。
+| 范围 | 环境 | CPU | CUDA | 所选设备均通过 |
+|---|---|---:|---:|---:|
+| 跨版本累计 | Jittor | 105/129 | 54/63 | 111/142 |
+| 跨版本累计 | 原生 PyTorch | 113/129 | 57/63 | 120/142 |
+| 历史基线 | Jittor | 93/129 | 42/63 | 97/142 |
+| 历史基线 | 原生 PyTorch | 113/129 | 57/63 | 120/142 |
 
-示例实测源码与上游 `307663f9` 相同。[官方单测复测](docs/validation.md#unit-retest)另用 `f722430a`，Jittor 在 CPU 上 11 项全部通过，在 CUDA 上 20 项通过、2 项跳过、1 项搬运计时失败。该版本的 [CPU 三步训练对照](docs/validation.md#offline-training)达到 L3。仓库锁定版的状态单列在[支持表](docs/support.md)中。
+扣除 11 项外部框架环境检查后，累计通过数为 Jittor 100/131 · 原生 PyTorch 109/131。
+
+<!-- l1-coverage:end -->
+
+累计结果包含显式模型配置和离线推理。当前锁定版本仅复测了部分示例，具体范围见[支持表](docs/support.md)。[官方单测](docs/validation.md#unit-tests)和[三步训练对照](docs/validation.md#offline-training)单独验收。
 
 [历史版本 `0a23c241` 的 CPU 运行记录](https://github.com/JittorEcosystem/jittor-ray/actions/runs/51608236613) · 两端均通过 11/11 项官方单测，三步训练的 60 个观测值最大绝对差为 0。
 

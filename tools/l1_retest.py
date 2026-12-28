@@ -1,7 +1,7 @@
 """Render paired example retests without replacing the original L1 totals."""
 import re
 
-from l1_baseline import BACKENDS, DEVICES, LABELS
+from l1_baseline import BACKENDS, DEVICES, LABELS, passed
 
 SCOPES = {
     "representative": ("代表配置", "Representative"),
@@ -61,21 +61,70 @@ def index(meta, config, baseline):
     return by_device
 
 
-def counts(retests, baseline):
-    """Count a task once, requiring the same paired scope on all selected devices."""
-    selected = {task for task, _ in retests}
-    passed = 0
-    for task in selected:
-        modes = []
-        for device in DEVICES:
-            if (device, "jittor") not in baseline[task]:
-                continue
-            runs = retests.get((task, device), {})
-            modes.append({name for name, run in runs.items()
-                          if all(r["status"] == "passed" for r in run["outcomes"].values())})
+def paired_modes(runs):
+    return {name for name, run in runs.items()
+            if all(run["outcomes"][role]["status"] == "passed" for role in BACKENDS)}
+
+
+def passed_tasks(retests, baseline):
+    """Require one paired configuration across all selected devices in this revision."""
+    completed = set()
+    for task in {task for task, _ in retests}:
+        modes = [paired_modes(retests.get((task, device), {}))
+                 for device in DEVICES if (device, "jittor") in baseline[task]]
         if modes and set.intersection(*modes):
-            passed += 1
-    return passed, len(selected)
+            completed.add(task)
+    return completed
+
+
+def counts(retests, baseline):
+    return len(passed_tasks(retests, baseline)), len({task for task, _ in retests})
+
+
+def index_revisions(results, config, baseline):
+    revisions = {}
+    for batch in results.get("l1_retests", []):
+        revision = batch["core_commit"]
+        if revision in revisions:
+            raise ValueError("Duplicate L1 retest revision")
+        revisions[revision] = index(batch, config, baseline)
+    return revisions
+
+
+def paired_passes(baseline, revisions):
+    tasks, devices = set(), set()
+    for revision in revisions:
+        tasks.update(passed_tasks(revision, baseline))
+        devices.update(key for key, runs in revision.items() if paired_modes(runs))
+    return tasks, devices
+
+
+def coverage_table(baseline, revisions, en):
+    """Accumulate device results independently, but never assemble a pass across revisions."""
+    extra_tasks, extra_devices = paired_passes(baseline, revisions)
+    rows = [("| Scope | Environment | CPU | CUDA | All selected devices |" if en else
+             "| 范围 | 环境 | CPU | CUDA | 所选设备均通过 |"), "|---|---|---:|---:|---:|"]
+    external = {task for task, cells in baseline.items() if any(r["external"] for r in cells.values())}
+    internal = []
+    for cumulative, scope in [(True, ("跨版本累计", "Cumulative")), (False, ("历史基线", "Baseline"))]:
+        for role, label in [("jittor", "Jittor"), ("torch", "Native PyTorch" if en else "原生 PyTorch")]:
+            completed = {task for task, cells in baseline.items() if passed(cells, role)}
+            if cumulative:
+                completed.update(extra_tasks)
+                internal.append(f"{label} {len(completed - external)}/{len(baseline) - len(external)}")
+            totals = []
+            for device in DEVICES:
+                selected = {task for task, cells in baseline.items() if (device, role) in cells}
+                successes = sum(baseline[t][device, role]["status"] == "passed" or
+                                (cumulative and (t, device) in extra_devices) for t in selected)
+                totals.append(f"{successes}/{len(selected)}")
+            totals.append(f"{len(completed)}/{len(baseline)}")
+            rows.append("| " + " | ".join([scope[en], label, *totals]) + " |")
+    if external:
+        note = (f"Excluding {len(external)} external framework environment checks, cumulative passes are "
+                if en else f"扣除 {len(external)} 项外部框架环境检查后，累计通过数为 ")
+        rows += ["", note + " · ".join(internal) + ("." if en else "。")]
+    return "\n".join(rows)
 
 
 def summary(retests, baseline, revision, en):
