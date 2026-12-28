@@ -81,13 +81,27 @@ def counts(retests, baseline):
     return len(passed_tasks(retests, baseline)), len({task for task, _ in retests})
 
 
+def index_revisions(results, config, baseline):
+    revisions = {}
+    for batch in results.get("l1_retests", []):
+        revision = batch["core_commit"]
+        if revision in revisions:
+            raise ValueError("Duplicate L1 retest revision")
+        revisions[revision] = index(batch, config, baseline)
+    return revisions
+
+
+def paired_passes(baseline, revisions):
+    tasks, devices = set(), set()
+    for revision in revisions:
+        tasks.update(passed_tasks(revision, baseline))
+        devices.update(key for key, runs in revision.items() if paired_modes(runs))
+    return tasks, devices
+
+
 def coverage_table(baseline, revisions, en):
     """Accumulate device results independently, but never assemble a pass across revisions."""
-    extra_tasks, extra_devices = set(), set()
-    for revision in revisions:
-        extra_tasks.update(passed_tasks(revision, baseline))
-        extra_devices.update(key for key, runs in revision.items() if paired_modes(runs))
-
+    extra_tasks, extra_devices = paired_passes(baseline, revisions)
     rows = [("| Scope | Environment | CPU | CUDA | All selected devices |" if en else
              "| 范围 | 环境 | CPU | CUDA | 所选设备均通过 |"), "|---|---|---:|---:|---:|"]
     external = {task for task, cells in baseline.items() if any(r["external"] for r in cells.values())}

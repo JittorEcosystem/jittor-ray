@@ -69,11 +69,11 @@ def legend(meta, config, en):
     merge = meta['upstream_merge']
     link = f"[`{merge[:8]}`](https://github.com/Jittor/jittor/commit/{merge})"
     if en:
-        return (f'L1 results use `{revision}`, whose source tree matches upstream {link}. '
-                f'An L1 result alone does not verify the pinned build `{pin}`. '
+        return (f'The L1 baseline uses `{revision}`, whose source tree matches upstream {link}. '
+                f'A baseline result alone does not verify the pinned build `{pin}`. '
                 '† External framework, environment check only.')
-    return (f'L1 结果来自实测提交 `{revision}`，源码与上游 {link} 一致。'
-            f'仅列 L1 结果时，仓库锁定版 `{pin}` 在该设备上仍未验证。'
+    return (f'历史基线来自实测提交 `{revision}`，源码与上游 {link} 一致。'
+            f'仅列基线结果时，仓库锁定版 `{pin}` 在该设备上仍未验证。'
             '† 使用外部框架，仅验证环境。')
 
 
@@ -118,24 +118,24 @@ def summary(table, en):
     return f'[L1 示例对照表](l1-baseline.md) · {counts}'
 
 
-def by_component(table, en):
+def by_component(table, en, retested=()):
     """Group representative source paths without changing task order or IDs."""
     groups = {}
-    for cells in table.values():
+    for task, cells in table.items():
         source = next(iter(cells.values()))['source']
         component = 'rllib' if source.startswith('rllib/') else source.split('/')[2]
-        groups.setdefault(component, []).append(cells)
+        groups.setdefault(component, []).append(
+            (task in retested or passed(cells, 'jittor'), task in retested or passed(cells, 'torch')))
     header = ('| Component | Tasks | Jittor passes | PyTorch passes | PyTorch only | Neither completed |'
               if en else '| 模块 | 任务数 | Jittor 通过 | PyTorch 通过 | 仅 PyTorch 通过 | 两端均未完整通过 |')
     lines = ['## Results by component' if en else '## 分模块结果', '',
              header, '|---|---:|---:|---:|---:|---:|']
     names = {'train': 'Train', 'tune': 'Tune', 'data': 'Data', 'serve': 'Serve',
              'rllib': 'RLlib', 'air': 'AIR', 'util': 'Util'}
-    for component, entries in groups.items():
-        pairs = [(passed(c, 'jittor'), passed(c, 'torch')) for c in entries]
+    for component, pairs in groups.items():
         jt = sum(j for j, _ in pairs)
         torch = sum(t for _, t in pairs)
-        lines.append(f'| {names[component]} | {len(entries)} | {jt} | {torch} | '
+        lines.append(f'| {names[component]} | {len(pairs)} | {jt} | {torch} | '
                      f'{pairs.count((False, True))} | {pairs.count((False, False))} |')
     lines += ['', ('The two Serve hardware checks count in the last column. A gap alone does not '
                    'identify which project needs a fix.' if en else
@@ -143,13 +143,13 @@ def by_component(table, en):
     return lines
 
 
-def gaps(table, tasks, en):
+def gaps(table, tasks, en, retested=()):
     """Show where the reference completed the entire selection and Jittor did not."""
     rows = []
     page = 'validation.en.md' if en else 'validation.md'
     for task in tasks:
         cells = table[task['id']]
-        if not passed(cells, 'torch') or passed(cells, 'jittor'):
+        if task['id'] in retested or not passed(cells, 'torch') or passed(cells, 'jittor'):
             continue
         title = task['en' if en else 'zh']
         issues = []
@@ -160,14 +160,21 @@ def gaps(table, tasks, en):
         rows.append(f"| [{title}]({page}#{task['id']}) | {' / '.join(issues)} |")
     heading = ('Tasks passed only by PyTorch' if en else '仅 PyTorch 完整通过的任务')
     return [f'## {heading} ({len(rows)})', '',
-            ('| Task and evidence | Jittor outcome by affected device |' if en else
-             '| 任务与证据 | Jittor 未通过的设备及结果 |'), '|---|---|', *rows, '']
+            ('| Task and evidence | Jittor baseline by affected device |' if en else
+             '| 任务与证据 | Jittor 基线未通过的设备及结果 |'), '|---|---|', *rows, '']
 
 
-def render(meta, table, tasks, en):
-    header = '# L1 example baseline' if en else '# L1 示例对照表'
+def render(meta, table, tasks, en, coverage=None, retested=()):
+    header = '# L1 example results' if en else '# L1 示例对照表'
     lines = [header, '', '[中文](l1-baseline.md) · [English](l1-baseline.en.md)', '',
-             overall_counts(table), '', external_counts(table, en), '',
+             coverage or (overall_counts(table) + '\n\n' + external_counts(table, en)), '',
+             ('Cumulative results count a retest only if both frameworks passed the same configuration '
+              'on all selected devices at one revision. See the [validation records](validation.en.md).'
+              if en else '累计结果按任务去重。复测要求两个框架在同一版本组合、同一配置下通过全部所选设备。'
+              '各设备的结果见[验收记录](validation.md)。'), '']
+    lines += by_component(table, en, retested)
+    lines += gaps(table, tasks, en, retested)
+    lines += ['## Historical baseline by task' if en else '## 历史基线逐项结果', '',
              f"Ray `{meta['ray_commit']}` · Jittor `{meta['core_commit']}`", '',
              (f"The tested build includes the DDP placement, NCCL timeout and serialization fixes. "
               f"It matches the source tree of [upstream merge `{meta['upstream_merge'][:8]}`]"
@@ -190,18 +197,6 @@ def render(meta, table, tasks, en):
                "The 2.2.5 retry failed in both environments." if en else
                "Torch 模型导出单独计分，TensorFlow 入口的结果不计入该项。Lightning 调参示例在原生环境"
                "配合 Lightning 1.9.5 通过，换用 2.2.5 后两端均失败。"), '']
-    lines += [('| Environment | CPU | CUDA | All selected devices |' if en else
-               '| 环境 | CPU | CUDA | 所选设备均通过 |'), '|---|---:|---:|---:|']
-    for role, label in zip(BACKENDS, ('PyTorch', 'Jittor')):
-        totals = []
-        for device in DEVICES:
-            values = [c[device, role]['status'] for c in table.values() if (device, role) in c]
-            totals.append(f"{values.count('passed')}/{len(values)}")
-        totals.append(f'{sum(passed(c, role) for c in table.values())}/{len(table)}')
-        lines.append('| ' + ' | '.join([label, *totals]) + ' |')
-    lines += [''] + by_component(table, en)
-    lines += gaps(table, tasks, en)
-    lines += ['## Task results' if en else '## 逐项结果']
     lines += ['', ('† The report flags an external framework. A pass covers the environment only. '
                    '[Jobs, sources and artifact digests](../support/l1_baseline.csv)' if en else
                    '† 表示报告明确标记为外部框架。这些任务仅证明对应环境能运行该路径。'

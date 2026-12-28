@@ -138,19 +138,18 @@ def render(config,results,en):
     meta = results.get('l1_baseline')
     if meta:
         table = l1_baseline.load(meta, config, items[1:])
-        legend = l1_baseline.legend(meta, config, en)
-        support[4:4] = [l1_baseline.summary(table, en), '', legend, '']
-        validation += [legend, '']
-    retests = {}
-    notes = []
-    for batch in results.get('l1_retests', []):
-        revision = batch['core_commit']
-        if revision in retests:
-            raise ValueError('Duplicate L1 retest revision')
-        retests[revision] = l1_retest.index(batch, config, table)
-        notes += [l1_retest.summary(retests[revision], table, revision, en), '']
-    support[8:8] = notes
-    validation += notes
+    retests = l1_retest.index_revisions(results, config, table)
+    if meta:
+        title = 'L1 example results' if en else 'L1 示例对照表'
+        link = f'[{title}](l1-baseline{suffix}.md)'
+        note = ('Cumulative totals include paired retests across revisions. The baseline is the original full run.'
+                if en else '累计结果包含不同版本的配对复测。历史基线记录首次全量测试。')
+        intro = [link + ' · ' + note, '', l1_retest.coverage_table(table, retests.values(), en), '',
+                 l1_baseline.legend(meta, config, en), '']
+        for revision, batch in retests.items():
+            intro += [l1_retest.summary(batch, table, revision, en), '']
+        support[4:4] = intro
+        validation[4:4] = intro
     for task in items:
         cpu_example = results.get("cpu_examples", {}).get(task.get("directory"))
         title = task['en' if en else 'zh']
@@ -261,9 +260,16 @@ def readme_with_coverage(text, table, results, config, en):
     start, end = "<!-- l1-coverage:start -->", "<!-- l1-coverage:end -->"
     if text.count(start) != 1 or text.count(end) != 1 or text.index(start) >= text.index(end):
         raise ValueError("Expected one L1 coverage section in the README")
-    revisions = [l1_retest.index(batch, config, table) for batch in results.get("l1_retests", [])]
+    revisions = l1_retest.index_revisions(results, config, table).values()
     block = l1_retest.coverage_table(table, revisions, en)
     return text.split(start)[0] + start + "\n\n" + block + "\n\n" + end + text.split(end)[1]
+
+
+def render_l1_page(config, results, table, examples, en):
+    revisions = l1_retest.index_revisions(results, config, table).values()
+    completed, _ = l1_retest.paired_passes(table, revisions)
+    coverage = l1_retest.coverage_table(table, revisions, en)
+    return l1_baseline.render(results['l1_baseline'], table, examples, en, coverage, completed)
 
 
 def main():
@@ -274,7 +280,7 @@ def main():
             examples = tasks(config)[1:]
             meta = results['l1_baseline']
             table = l1_baseline.load(meta, config, examples)
-            pages['l1-baseline'] = l1_baseline.render(meta, table, examples, en)
+            pages['l1-baseline'] = render_l1_page(config, results, table, examples, en)
             readme = ROOT / ('README.en.md' if en else 'README.md')
             original = readme.read_text(encoding='utf-8')
             updated = readme_with_coverage(original, table, results, config, en)
