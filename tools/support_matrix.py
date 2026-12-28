@@ -257,6 +257,15 @@ def render(config,results,en):
     return '\n'.join(support)+'\n','\n'.join(validation)+'\n'
 
 
+def readme_with_coverage(text, table, results, config, en):
+    start, end = "<!-- l1-coverage:start -->", "<!-- l1-coverage:end -->"
+    if text.count(start) != 1 or text.count(end) != 1 or text.index(start) >= text.index(end):
+        raise ValueError("Expected one L1 coverage section in the README")
+    revisions = [l1_retest.index(batch, config, table) for batch in results.get("l1_retests", [])]
+    block = l1_retest.coverage_table(table, revisions, en)
+    return text.split(start)[0] + start + "\n\n" + block + "\n\n" + end + text.split(end)[1]
+
+
 def main():
     p=argparse.ArgumentParser();p.add_argument('--update',action='store_true');a=p.parse_args();config=verify_sources();results=json.loads((ROOT/'support/results.json').read_text(encoding='utf-8'))
     for en in [False,True]:
@@ -266,6 +275,13 @@ def main():
             meta = results['l1_baseline']
             table = l1_baseline.load(meta, config, examples)
             pages['l1-baseline'] = l1_baseline.render(meta, table, examples, en)
+            readme = ROOT / ('README.en.md' if en else 'README.md')
+            original = readme.read_text(encoding='utf-8')
+            updated = readme_with_coverage(original, table, results, config, en)
+            if updated != original:
+                if not a.update:
+                    raise ValueError('Stale L1 coverage in ' + readme.name)
+                readme.write_bytes(updated.encode('utf-8'))
         for kind,text in pages.items():
             path=ROOT/('docs/'+kind+('.en' if en else '')+'.md')
             if a.update:path.write_bytes(text.encode('utf-8'))

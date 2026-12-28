@@ -8,16 +8,22 @@ The offline example saves and restores a three-step model through Ray Train Torc
 
 ## Validation progress
 
-The [L1 results for 142 official examples](docs/l1-baseline.en.md) cover Train, Tune, Data, Serve, RLlib, AIR and Util. A task counts once and must pass on every selected device.
+[L1 validation records](docs/validation.en.md) list each official example by device. The cumulative totals combine the [historical baseline](docs/l1-baseline.en.md) and retests, counting each task once. A retest counts toward the last column only when both frameworks pass the same configuration on all selected devices in one revision. Device columns count passes independently.
 
-| Environment | CPU | CUDA | Distinct tasks |
-|---|---:|---:|---:|
-| Jittor | 93/129 | 42/63 | 97/142 |
-| Native PyTorch | 113/129 | 57/63 | 120/142 |
+<!-- l1-coverage:start -->
 
-Both environments passed 97 tasks. Only PyTorch passed another 23. Neither completed the remaining 22, including two that required unavailable hardware. Excluding 11 external framework environment checks gives 86/131 for Jittor and 109/131 for PyTorch.
+| Scope | Environment | CPU | CUDA | All selected devices |
+|---|---|---:|---:|---:|
+| Cumulative | Jittor | 105/129 | 54/63 | 111/142 |
+| Cumulative | Native PyTorch | 113/129 | 57/63 | 120/142 |
+| Baseline | Jittor | 93/129 | 42/63 | 97/142 |
+| Baseline | Native PyTorch | 113/129 | 57/63 | 120/142 |
 
-The example runs used the same source tree as upstream `307663f9`. A separate [official test run](docs/validation.en.md#unit-retest) on `f722430a` passed all 11 CPU tests under Jittor. CUDA had 20 passes, two skips and one transfer timing failure. The [three-step CPU comparison](docs/validation.en.md#offline-training) reached L3 on that revision. The [support matrix](docs/support.en.md) distinguishes the pinned build.
+Excluding 11 external framework environment checks, cumulative passes are Jittor 100/131 · Native PyTorch 109/131.
+
+<!-- l1-coverage:end -->
+
+Cumulative results include explicit model configurations and offline inference. The [support matrix](docs/support.en.md) identifies the subset retested on the pinned build. [Official unit tests](docs/validation.en.md#unit-tests) and the [three-step training comparison](docs/validation.en.md#offline-training) are evaluated separately.
 
 [Previous CPU run on `0a23c241`](https://github.com/JittorEcosystem/jittor-ray/actions/runs/51608236613) · Both backends passed 11/11 official tests. The three-step comparison matched across all 60 scalar observations.
 

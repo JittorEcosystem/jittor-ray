@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import l1_baseline
 import l1_retest
 from runtime import verify_sources
-from support_matrix import render, tasks
+from support_matrix import readme_with_coverage, render, tasks
 
 
 @pytest.fixture
@@ -145,3 +145,34 @@ def test_pinned_retest_identifies_only_the_measured_device(evidence, en):
                 line, = [line for line in section.splitlines() if line.startswith(f"| {device} |")]
                 assert label in line
                 assert ("Pinned build and other configurations" if en else "锁定版及其他配置") not in line
+
+
+@pytest.mark.parametrize("en", [False, True])
+def test_readme_tracks_baseline_and_paired_retests(evidence, en):
+    config, results, table = evidence
+    name = "README.en.md" if en else "README.md"
+    text = (ROOT / name).read_text(encoding="utf-8")
+    assert readme_with_coverage(text, table, results, config, en) == text
+    assert "| Jittor | 105/129 | 54/63 | 111/142 |" in text
+    assert "| Jittor | 93/129 | 42/63 | 97/142 |" in text
+    assert "Jittor 100/131" in text and "109/131" in text
+    stale = text.replace("111/142", "97/142")
+    assert readme_with_coverage(stale, table, results, config, en) == text
+    original = readme_with_coverage(text, table, dict(results, l1_retests=[]), config, en)
+    assert original.count("| Jittor | 93/129 | 42/63 | 97/142 |") == 2
+
+
+def test_device_passes_do_not_combine_revisions_or_configurations():
+    baseline = {"task": {(dev, role): {"status": "failed", "external": ""}
+                         for dev in ("cpu", "cuda") for role in ("jittor", "torch")}}
+    ok = {"outcomes": {"jittor": {"status": "passed"}, "torch": {"status": "passed"}}}
+    cpu = {("task", "cpu"): {"small": ok}}
+    cuda = {("task", "cuda"): {"small": ok}}
+    mixed = {**cpu, ("task", "cuda"): {"large": ok}}
+    for batches in ([cpu, cuda], [mixed]):
+        assert "| Jittor | 1/1 | 1/1 | 0/1 |" in l1_retest.coverage_table(baseline, batches, True)
+    both = {**cpu, **cuda}
+    assert "| Jittor | 1/1 | 1/1 | 1/1 |" in l1_retest.coverage_table(baseline, [both, both], True)
+    failed = {"outcomes": {"jittor": {"status": "passed"}, "torch": {"status": "failed"}}}
+    unpaired = {**cpu, ("task", "cuda"): {"small": failed}}
+    assert "| Jittor | 1/1 | 0/1 | 0/1 |" in l1_retest.coverage_table(baseline, [unpaired], True)
