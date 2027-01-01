@@ -2,6 +2,8 @@
 
 [中文](quickstart.md)
 
+[Ray Data image roundtrip and classification](ray-data-images.en.md)
+
 Use separate Jittor and native PyTorch environments. Jittor needs a C++ compiler and complete Python development headers.
 
 ```bash
@@ -39,6 +41,24 @@ python tools/compare.py --candidate "$STATE/candidate.json" --oracle "$STATE/ora
 
 The included task uses CPU and fixed float32 weights/inputs. Raw observations, caches and reports live under `$STATE`; use a new output filename for each run. GPU tasks require their platform SDK and separate validation.
 
+## Run the two FashionMNIST training examples
+
+The [launcher](../examples/train_fashion_mnist.py) selects the source tree below on the first torchvision import in each Jittor worker. On CPU the quickstart runs the original script with four workers. Classification runs the upstream training function for one epoch with two workers and a batch size of 64 per worker. The quickstart reads `/tmp/data` and classification reads `~/data`. The first download requires network access. Offline, place the extracted files under `FashionMNIST/raw/` in the respective directories.
+
+Run these commands in the dedicated CPU environment with the shim enabled. For a reference run install a matching torchvision in a separate PyTorch environment and pass `--backend torch`. With CUDA configured, `--device cuda` runs both training functions with two workers and one GPU per worker.
+
+```bash
+python -m pip install pillow tqdm filelock
+export VISION_SOURCE="$STATE/vision"
+if [ ! -d "$VISION_SOURCE" ]; then
+    git clone --no-checkout https://github.com/pytorch/vision.git "$VISION_SOURCE"
+    git -C "$VISION_SOURCE" checkout 4260301135e34180d865426765487113f84e7707
+fi
+test "$(git -C "$VISION_SOURCE" rev-parse HEAD)" = 4260301135e34180d865426765487113f84e7707 || exit 1
+python examples/train_fashion_mnist.py --backend jittor --example quickstart --device cpu
+python examples/train_fashion_mnist.py --backend jittor --example classification --device cpu
+```
+
 ## Use FashionMNIST in Ray training workers
 
 The distributed training and image classification retests used Jittor `2f78cfaa`. Set `VISION_SOURCE` to the [torchvision source root](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707) on storage accessible to each worker. It should contain the `torchvision/` directory. The retest used a Windows checkout with CRLF line endings.
@@ -70,7 +90,28 @@ select_vision()
 
 For examples that create workers, register the setup function with `ray.init(runtime_env={"worker_process_setup_hook": select_vision})` before running the example. Retests used local FashionMNIST data with training shuffling enabled. This setup covers dataset imports only. Offline object detection also used explicit bindings for Jittor NMS, batched NMS and RoIAlign.
 
+## Offline Ray Data object detection
+
+The [example](../examples/ray_data_detection.py) reads the preprocessing and inference cells of the pinned Ray notebook. It uses four synthetic images, random weights, a 64-pixel resize and batches of two. It checks image preservation, label counts and box shapes. Empty detections are valid. This exercise does not measure accuracy.
+
+Activate the Jittor environment above, set `VISION_SOURCE` and keep `JITTOR_HOME` set. Each inference actor routes torchvision NMS, batched NMS and RoIAlign to Jittor for one batch and restores the bindings on exit. For a native reference use a separate environment with matching PyTorch and torchvision and pass `--backend torch`. For `--device cuda`, configure CUDA with a separate compilation cache and one visible GPU. Preprocessing always runs on CPU.
+
+```bash
+python -m pip install 'ray[data]==2.48.0' pillow
+mkdir -p "$STATE"
+export VISION_SOURCE="$STATE/vision"
+if [ ! -d "$VISION_SOURCE" ]; then
+    git clone --no-checkout https://github.com/pytorch/vision.git "$VISION_SOURCE"
+    git -C "$VISION_SOURCE" checkout 4260301135e34180d865426765487113f84e7707
+fi
+test "$(git -C "$VISION_SOURCE" rev-parse HEAD)" = 4260301135e34180d865426765487113f84e7707 || exit 1
+curl -fL https://raw.githubusercontent.com/ray-project/ray/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/data/examples/batch_inference_object_detection.ipynb -o "$STATE/detection.ipynb"
+python examples/ray_data_detection.py --backend jittor --device cpu --notebook "$STATE/detection.ipynb"
+```
+
 ## Torch activation settings for RLlib
+
+[RLlib example configurations](rllib-config.en.md)
 
 Some Ray 2.48 models expect an activation layer that can be constructed without arguments. If `relu` resolves to a function requiring a tensor, specify the layer name before building the module. Run this from the repository root with RLlib installed.
 
@@ -85,5 +126,22 @@ assert spec.model_config["fcnet_activation"] == "ReLU"
 ```
 
 `torch_model_config` takes a mapping or a `DefaultModelConfig` instance and returns a shallow dictionary copy. It translates `relu`, `elu` and `silu` to `ReLU`, `ELU` and `SiLU` only for the top-level `fcnet_activation`, `conv_activation`, `head_fcnet_activation`, `hidden_layer_activation`, `feature_net_activation`, `inverse_net_activation` and `forward_net_activation` fields. Custom objects and the original settings are preserved. Record explicit and default configurations separately.
+
+## Lightning and TensorBoard
+
+The [launcher](../examples/lightning_tensorboard.py) runs Ray's original script for five epochs on two CPU workers. The script cleans up its temporary logs when it finishes.
+
+Run from the repository root in a dedicated CPU environment with Torch dependencies installed and the shim configured above. Before importing Lightning, the launcher calls `torch.compat_report_torch_api_version(True)` in the Jittor driver and workers so Lightning can select the appropriate Torch API. This setting is process-local. For a reference run, use a separate native environment and pass `--backend torch`. The native run skips the compatibility call.
+
+```bash
+python -m pip install pytorch-lightning==2.2.5 torchmetrics==0.11.4 tensorboard==2.19.0
+export CUDA_VISIBLE_DEVICES="" RAY_TRAIN_V2_ENABLED=0
+tracking="$STATE/ray-examples/experiment_tracking"
+mkdir -p "$tracking"
+for name in lightning_exp_tracking_tensorboard.py lightning_exp_tracking_model_dl.py; do
+    curl -fL "https://raw.githubusercontent.com/ray-project/ray/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/experiment_tracking/$name" -o "$tracking/$name"
+done
+python examples/lightning_tensorboard.py --backend jittor --directory "$tracking"
+```
 
 [Official examples](upstream-guide.en.md) · [Testing](testing.en.md)

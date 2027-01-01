@@ -2,6 +2,8 @@
 
 [English](quickstart.en.md)
 
+[Ray Data 图片读写与分类](ray-data-images.md)
+
 分别准备 Jittor 与原生 PyTorch 环境。Jittor 需要 C++ 编译器和完整的 Python 开发头文件。
 
 ```bash
@@ -39,6 +41,24 @@ python tools/compare.py --candidate "$STATE/candidate.json" --oracle "$STATE/ora
 
 内置任务使用 CPU 及固定 float32 权重/输入。原始观测、缓存与报告放在 `$STATE`，每次运行使用新的输出文件。GPU 任务需要相应平台 SDK 和独立验收。
 
+## 运行两个 FashionMNIST 训练示例
+
+[启动器](../examples/train_fashion_mnist.py)在每个 Jittor 训练进程首次导入 torchvision 时选择下方指定的源码。CPU 入门示例运行原脚本，使用 4 个训练进程。图像分类示例调用原训练函数，使用 2 个进程，每个进程的批大小为 64，训练 1 轮。使用各自默认的缓存目录，入门示例读取 `/tmp/data`，分类示例读取 `~/data`。首次下载需要联网。离线时先将解压后的 FashionMNIST 文件放在对应目录的 `FashionMNIST/raw/` 下。
+
+在已配置兼容层的独立 CPU 环境运行以下命令。原生对照请在单独的 PyTorch 环境安装匹配的 torchvision，改用 `--backend torch`。在已配置 CUDA 的环境中可传入 `--device cuda`，两个示例均使用原训练函数和两个单卡进程。
+
+```bash
+python -m pip install pillow tqdm filelock
+export VISION_SOURCE="$STATE/vision"
+if [ ! -d "$VISION_SOURCE" ]; then
+    git clone --no-checkout https://github.com/pytorch/vision.git "$VISION_SOURCE"
+    git -C "$VISION_SOURCE" checkout 4260301135e34180d865426765487113f84e7707
+fi
+test "$(git -C "$VISION_SOURCE" rev-parse HEAD)" = 4260301135e34180d865426765487113f84e7707 || exit 1
+python examples/train_fashion_mnist.py --backend jittor --example quickstart --device cpu
+python examples/train_fashion_mnist.py --backend jittor --example classification --device cpu
+```
+
 ## 在 Ray 训练进程中使用 FashionMNIST
 
 分布式训练入门和图像分类复测使用 Jittor `2f78cfaa`。将 `VISION_SOURCE` 设为各训练进程均可读取的 [torchvision 源码根目录](https://github.com/pytorch/vision/tree/4260301135e34180d865426765487113f84e7707)，其下应有 `torchvision/`。复测使用该提交的 Windows 检出副本，换行符为 CRLF。
@@ -70,7 +90,28 @@ select_vision()
 
 若示例自行创建训练进程，可在调用示例之前用 `ray.init(runtime_env={"worker_process_setup_hook": select_vision})` 注册初始化函数。复测从本地 FashionMNIST 文件读取数据，保留了训练集的随机打乱。该设置只处理数据集导入。离线目标检测另行绑定了 Jittor 的 NMS、分组 NMS 和 RoIAlign 算子。
 
+## Ray Data 离线目标检测
+
+[运行示例](../examples/ray_data_detection.py)读取固定版 Ray 笔记本的预处理和推理单元。使用 4 张合成图片、随机权重、64 像素缩放和每批 2 张图片，检查返回的图片、标签数量及检测框形状。空检测结果是允许的。这个流程不评估检测精度。
+
+先激活上文的 Jittor 环境，设置 `VISION_SOURCE` 并保留 `JITTOR_HOME`。每个推理进程只在执行单个批次时将 torchvision 的 NMS、分组 NMS 和 RoIAlign 调用转给 Jittor，退出时恢复绑定。原生对照请另用匹配的 PyTorch 和 torchvision 环境，将 `--backend` 改为 `torch`。CUDA 需要可用的单卡环境、独立编译缓存和可见的 GPU，使用 `--device cuda`。预处理始终使用 CPU。
+
+```bash
+python -m pip install 'ray[data]==2.48.0' pillow
+mkdir -p "$STATE"
+export VISION_SOURCE="$STATE/vision"
+if [ ! -d "$VISION_SOURCE" ]; then
+    git clone --no-checkout https://github.com/pytorch/vision.git "$VISION_SOURCE"
+    git -C "$VISION_SOURCE" checkout 4260301135e34180d865426765487113f84e7707
+fi
+test "$(git -C "$VISION_SOURCE" rev-parse HEAD)" = 4260301135e34180d865426765487113f84e7707 || exit 1
+curl -fL https://raw.githubusercontent.com/ray-project/ray/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/data/examples/batch_inference_object_detection.ipynb -o "$STATE/detection.ipynb"
+python examples/ray_data_detection.py --backend jittor --device cpu --notebook "$STATE/detection.ipynb"
+```
+
 ## RLlib 的 Torch 激活层配置
+
+[RLlib 示例配置](rllib-config.md)
 
 Ray 2.48 的部分模型需要一个可无参构造的激活层。当 `relu` 解析到需要输入张量的函数时，可在创建模块前显式选择层名。在已安装 RLlib 的环境中，从仓库根目录运行以下代码。
 
@@ -85,5 +126,22 @@ assert spec.model_config["fcnet_activation"] == "ReLU"
 ```
 
 `torch_model_config` 接受字典或 `DefaultModelConfig` 实例，返回浅拷贝的字典。只在顶层的 `fcnet_activation`、`conv_activation`、`head_fcnet_activation`、`hidden_layer_activation`、`feature_net_activation`、`inverse_net_activation` 和 `forward_net_activation` 中将 `relu`、`elu`、`silu` 转成 `ReLU`、`ELU`、`SiLU`。保留自定义对象和原配置。验收时单独记录显式配置与默认配置。
+
+## Lightning 与 TensorBoard
+
+[运行示例](../examples/lightning_tensorboard.py)在两个 CPU 训练进程中执行 Ray 的原始训练脚本，共 5 个 epoch。脚本使用临时目录，结束后清理日志。
+
+从仓库根目录在单独的 CPU 环境中执行。确保已安装 Torch 依赖并完成上文的兼容层设置。启动器在主进程和 Ray 训练进程导入 Lightning 前调用 `torch.compat_report_torch_api_version(True)`，供 Lightning 选择对应的 Torch API。设置仅用于本次运行的 Jittor 进程。使用独立原生环境对照时改为 `--backend torch`，原生环境不会调用该接口。
+
+```bash
+python -m pip install pytorch-lightning==2.2.5 torchmetrics==0.11.4 tensorboard==2.19.0
+export CUDA_VISIBLE_DEVICES="" RAY_TRAIN_V2_ENABLED=0
+tracking="$STATE/ray-examples/experiment_tracking"
+mkdir -p "$tracking"
+for name in lightning_exp_tracking_tensorboard.py lightning_exp_tracking_model_dl.py; do
+    curl -fL "https://raw.githubusercontent.com/ray-project/ray/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/experiment_tracking/$name" -o "$tracking/$name"
+done
+python examples/lightning_tensorboard.py --backend jittor --directory "$tracking"
+```
 
 [官方示例](upstream-guide.md) · [测试](testing.md)
