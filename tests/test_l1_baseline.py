@@ -113,7 +113,8 @@ def test_support_and_validation_show_each_record_on_its_device(data, en):
             label = prefix + baseline.LABELS[run['status']][en]
             assert label in column and label in section
             assert ('†' in column) == bool(run['external'])
-            assert run['job'] in section and cells[device, 'torch']['job'] in section
+            assert run['artifact_sha256'][:12] in section
+            assert cells[device, 'torch']['artifact_sha256'][:12] in section
             if state(task, device.upper(), results) != 'unverified':
                 assert ('Pinned ' if en else '锁定版') in column
             seen += 1

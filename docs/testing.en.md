@@ -58,3 +58,12 @@ python tools/run_ray_worker.py --backend torch --device cuda --output "$STATE/wo
 ```
 
 The script starts a local Ray node and runs a float32 forward and backward pass in a separate worker process. The JSON records the Ray GPU assignment, visible device, interpreter, framework import path, tensor placement, loss and gradient. The Jittor check also requires zero backend fallbacks. This check covers Ray worker placement and basic computation. Official tests, `TorchTrainer` and multi-device communication have separate acceptance criteria.
+
+## RLlib activation resolver
+
+Install the integration package and Ray RLlib 2.48.0. In an isolated Jittor CPU environment, run each check in a fresh process. With the switch off, the check temporarily installs the resolver and restores the original. With the switch on, the driver and a Ray worker check the three layer constructors. In a separate native CPU environment without the shim, repeat the second command with `--backend torch`. The native resolver must remain unchanged.
+
+```bash
+CUDA_VISIBLE_DEVICES="" JITTOR_RAY_RLLIB_ACTIVATIONS=0 python tools/check_rllib_activation.py --backend jittor
+CUDA_VISIBLE_DEVICES="" JITTOR_RAY_RLLIB_ACTIVATIONS=1 python tools/check_rllib_activation.py --backend jittor
+```

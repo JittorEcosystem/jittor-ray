@@ -2744,6 +2744,93 @@
           }
         }
       ]
+    },
+    {
+      "core_commit": "c4d276d954fcfa76fbaa3e608c10d6eb65566e64",
+      "ray_commit": "03491225d59a1ffde99c3628969ccf456be13efd",
+      "runs": [
+        {
+          "task_id": "task-a924e3d86df8",
+          "device": "cpu",
+          "mode": "ax_search",
+          "source_sha256": "8f9b163e6df30928765323b2d809709cf481fdbc5f869fe77ac99be35817afaf",
+          "outcomes": {
+            "torch": {
+              "status": "passed",
+              "artifact_sha256": "016ebaab145a439604c4d95db881346490404d5b7b27f9d7add50ebc48528c32"
+            },
+            "jittor": {
+              "status": "passed",
+              "artifact_sha256": "016ca7667131a83c990f36a9442cb9006f232d895b9929cf4c7bde523a90f22d"
+            }
+          },
+          "measurement_sha256": "4e102c4847a53ecf821fa7db85839f7c6f82b94df9c2f08c0691366c0186fa1b"
+        },
+        {
+          "task_id": "task-42257cdb709f",
+          "device": "cpu",
+          "mode": "migration",
+          "source_sha256": "76c22406e63f5b094f2684f2d8088d2844a861b4d030149827b5ecc5ef7de29f",
+          "outcomes": {
+            "torch": {
+              "status": "passed",
+              "artifact_sha256": "a81e8a3b23109e8be0b3ab856550873ee39d4c4c68045f89dc04092a76fc7480"
+            },
+            "jittor": {
+              "status": "passed",
+              "artifact_sha256": "3a9e031efb8f4e63ea16672260460045de0dce7d4fb237e9267171faa2cc3b64"
+            }
+          },
+          "measurement_sha256": "4e102c4847a53ecf821fa7db85839f7c6f82b94df9c2f08c0691366c0186fa1b"
+        },
+        {
+          "task_id": "task-70417023bb7c",
+          "device": "cpu",
+          "mode": "explicit_activation",
+          "source_sha256": "6bf96db21cc193aed4f3e806226b6e7b71cbe2b3a5094a42d554c59ca14b1db9",
+          "outcomes": {
+            "torch": {
+              "status": "passed",
+              "artifact_sha256": "63835a0541d3d752d0fb3740de0f5442bf57e4d3a26ce9c64c4e0c33ea4e235f"
+            },
+            "jittor": {
+              "status": "passed",
+              "artifact_sha256": "6ca9903c3f5f5fcdc98b337727719df66274e32a243ca13e72d13a3a29ed1398"
+            }
+          },
+          "measurement_sha256": "4e102c4847a53ecf821fa7db85839f7c6f82b94df9c2f08c0691366c0186fa1b",
+          "return_thresholds": [
+            200,
+            250
+          ]
+        },
+        {
+          "task_id": "task-ebf3b19687c6",
+          "device": "cpu",
+          "mode": "synthetic_mnist",
+          "source_sha256": "210bef7330986b9b9dba482cbb023fb8ee9121f1f6cc74558b15d58bc12232b8",
+          "outcomes": {
+            "torch": {
+              "status": "passed",
+              "artifact_sha256": "dab6d87bb364ab9dbc3b0434fe1118c53225e7eedb2416106783cd6761497641"
+            },
+            "jittor": {
+              "status": "passed",
+              "artifact_sha256": "8bc8bff732ea62c41832c14d95a089b60721230f1f860b34b9ffd4cf33ce5304"
+            }
+          },
+          "measurement_sha256": "4e102c4847a53ecf821fa7db85839f7c6f82b94df9c2f08c0691366c0186fa1b",
+          "trial_config": {
+            "layer_1": 32,
+            "layer_2": 64,
+            "lr": 0.001,
+            "batch_size": 32
+          },
+          "launcher_sha256": "9e48791df4713ccb9c4a2a9fb0b82966e1a4b38db01f38a14fd69a2ed37274c8"
+        }
+      ],
+      "native_torch": "2.11.0+cu128",
+      "hardware": "x86_64 CPU"
     }
   ]
 }

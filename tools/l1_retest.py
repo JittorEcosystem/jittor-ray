@@ -47,7 +47,22 @@ def index(meta, config, baseline):
             raise ValueError("Expected an RLlib source")
         if mode in SOURCE_FILES and original["source"].rsplit("/", 1)[-1] not in SOURCE_FILES[mode]:
             raise ValueError("Incompatible retest scope and source")
-        if not run["job"].isdigit() or set(run["outcomes"]) != set(BACKENDS):
+        if "trial_config" in run:
+            settings = run["trial_config"]
+            if (mode != "synthetic_mnist" or set(settings) != {"layer_1", "layer_2", "lr", "batch_size"}
+                    or not all(isinstance(v, (int, float)) and v > 0 for v in settings.values())
+                    or not re.fullmatch("[0-9a-f]{64}", run.get("launcher_sha256", ""))):
+                raise ValueError("Invalid Lightning trial configuration")
+        if "return_thresholds" in run and (
+                mode != "explicit_activation" or run["return_thresholds"] != [200, 250]
+                or not original["source"].endswith("/train_w_bc_finetune_w_ppo.py")):
+            raise ValueError("Invalid BC and PPO return thresholds")
+        if "measurement_sha256" in run:
+            if "job" in run or not re.fullmatch("[0-9a-f]{64}", run["measurement_sha256"]):
+                raise ValueError("Invalid L1 measurement identity")
+        elif not run.get("job", "").isdigit():
+            raise ValueError("Missing L1 run identity")
+        if set(run["outcomes"]) != set(BACKENDS):
             raise ValueError("Missing paired L1 results")
         for record in run["outcomes"].values():
             if record["status"] not in ("passed", "failed", "incomplete"):
@@ -173,5 +188,10 @@ def details(run, revision, en):
                 "4 张合成图、随机权重、缩放至 64、显式绑定 Jittor 视觉算子")
     else:
         note = scope
-    return (f"{revision[:8]} {scope} {jt}", f"`{revision[:8]}` · {note}",
-            f"Jittor {jt} · PyTorch {torch} · Slurm `{run['job']}`")
+    if "trial_config" in run:
+        note += " · " + ", ".join(f"{k}={v}" for k, v in run["trial_config"].items())
+    if "return_thresholds" in run:
+        note += " · " + ("return ≥ 200 before PPO, ≥ 250 after" if en else "PPO 微调前回报 ≥ 200，微调后 ≥ 250")
+    evidence = (f"Jittor {jt} (`{outcomes['jittor']['artifact_sha256'][:12]}`) · "
+                f"PyTorch {torch} (`{outcomes['torch']['artifact_sha256'][:12]}`)")
+    return f"{revision[:8]} {scope} {jt}", f"`{revision[:8]}` · {note}", evidence

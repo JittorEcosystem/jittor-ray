@@ -80,9 +80,20 @@ def run(source, backend):
         ),
         scope,
     )
+    # Fix one representative point from the upstream search space on both backends.
+    trial_config = dict(layer_1=32, layer_2=64, lr=0.001, batch_size=32)
     scope["load_dataset"] = offline
+    from ray import tune
+    from types import SimpleNamespace
+
+    def fixed_trial(*args, **kwargs):
+        assert set(kwargs["param_space"]) == set(trial_config)
+        return tune.Tuner(*args, **dict(kwargs, param_space=trial_config))
+
+    scope["tune"] = SimpleNamespace(**dict(vars(tune), Tuner=fixed_trial))
     grid = scope["tune_mnist"](num_samples=1, num_epochs=1, gpus_per_trial=0)
     assert len(grid) == 1 and not grid.errors
+    assert grid[0].config == trial_config
     metrics = grid[0].metrics
     assert metrics["training_iteration"] == 1 and 0 <= metrics["acc"] <= 1
-    return {"loss": float(metrics["loss"]), "accuracy": float(metrics["acc"])}
+    return {"config": trial_config, "loss": float(metrics["loss"]), "accuracy": float(metrics["acc"])}

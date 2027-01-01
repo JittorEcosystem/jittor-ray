@@ -37,7 +37,7 @@ Replace `redeploy` with a workflow below. Use `--backend torch` in the separate 
 |`gradio`|CPU|Gradio interface and local summarization request|
 |`policy`|CPU|Train CartPole and serve a saved policy for one episode on loopback|
 |`appo`|CPU / CUDA|Wait for shared reward writes and check batch lengths, devices and an actual parameter change|
-|`lightning`|CPU|Lightning tuning with synthetic grayscale images, one epoch and trial checks|
+|`lightning`|CPU|One Lightning trial on synthetic grayscale images, widths 32 and 64, learning rate 0.001, batch size 32, one epoch|
 |`whisper`|CUDA|External framework. CTranslate2 tiny response for one second of silence|
 |`nccl`|CUDA|External framework. NCCL transfer between two CuPy actors with two GPUs each|
 |`tensorflow`|CPU|External framework. One epoch of Keras MNIST, save, reload and HTTP inference|

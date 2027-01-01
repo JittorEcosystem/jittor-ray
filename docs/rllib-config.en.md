@@ -18,6 +18,19 @@ export EX="$(mktemp -d "$PWD/explicit-examples.XXXXXX")"
 cp -R examples/. "$EX/"
 ```
 
+## Optional RLlib activation lookup
+
+For the pinned Ray 2.48.0 wheel, enable this in the Jittor environment **before starting Python or Ray workers**. Use it when RLlib expects a layer constructor but a lowercase lookup finds a function taking an input tensor.
+
+```bash
+export JITTOR_RAY_RLLIB_ACTIVATIONS=1
+jittor-ray doctor --runtime
+```
+
+The plugin checks the Ray version, commit and resolver source. Only Torch lookups for `relu`, `elu` or `silu` that resolve to a callable other than a class are retried with the layer name. Existing callables, other frameworks and native Torch keep their original behavior. Make the installed package and environment available to each worker. To disable it, unset the variable and start fresh processes. An explicit configuration remains available below. Earlier explicit-configuration results do not cover this plugin.
+
+<a id="activations"></a>
+
 ## Select activation classes
 
 In the files under `$EX`, set each field below to the string `"ReLU"`. Add missing fields explicitly for `DefaultModelConfig`, since omitted fields can default to `"relu"`. Keep other parameters unchanged. In your own code, pass the relevant configuration through `torch_model_config` before constructing the module. The helper does not intercept Ray calls.
@@ -55,6 +68,8 @@ BC followed by PPO needs `tests/data/cartpole/cartpole-v1_large` under `rllib`. 
 python "$EX/offline_rl/train_w_bc_finetune_w_ppo.py" --num-cpus=8 --num-env-runners=0 \
   --num-learners=0 --num-gpus-per-learner=0 --framework=torch
 ```
+
+<a id="legacy"></a>
 
 ## Legacy connectors
 

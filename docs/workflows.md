@@ -37,7 +37,7 @@ cat "$run/redeploy/report.json"
 |`gradio`|CPU|Gradio 界面和本地摘要请求|
 |`policy`|CPU|训练 CartPole，使用保存的策略提供一个回合的本地服务|
 |`appo`|CPU / CUDA|等待共享奖励写入完成，检查批次长度、设备和参数实际变化|
-|`lightning`|CPU|Lightning 调参，合成灰度图，训练一轮并检查试验结果|
+|`lightning`|CPU|Lightning 调参，合成灰度图，固定隐藏层宽度 32 和 64、学习率 0.001、批量 32，训练一轮|
 |`whisper`|CUDA|外部框架。CTranslate2 tiny 识别一秒静音，检查返回结构|
 |`nccl`|CUDA|外部框架。两个 CuPy Actor 各占两张卡，检查 NCCL 发送和接收|
 |`tensorflow`|CPU|外部框架。Keras MNIST 训练一轮、保存、加载和 HTTP 推理|

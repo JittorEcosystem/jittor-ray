@@ -78,7 +78,7 @@ def legend(meta, config, en):
 
 
 def device_result(cells, device, revision, en):
-    """Return the integration label, scope and jobs for one selected device."""
+    """Return the integration label, scope and artifact identifiers for one selected device."""
     key = device.lower()
     run = cells.get((key, 'jittor'))
     if run is None:
@@ -91,7 +91,7 @@ def device_result(cells, device, revision, en):
     filename = run['source'].rsplit('/', 1)[-1]
     scope = f'L1 · `{revision[:8]}` · `{filename}`'
     oracle = LABELS[ref['status']][en]
-    evidence = f"Jittor {result} (`{run['job']}`) · PyTorch {oracle} (`{ref['job']}`)"
+    evidence = f"Jittor {result} (`{run['artifact_sha256'][:12]}`) · PyTorch {oracle} (`{ref['artifact_sha256'][:12]}`)"
     return label, scope, evidence
 
 

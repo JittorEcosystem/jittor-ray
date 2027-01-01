@@ -15,6 +15,7 @@ export JITTOR_SOURCE_ROOT="$STATE/jittor-source"
 git clone https://github.com/Jittor/jittor.git "$JITTOR_SOURCE_ROOT"
 git -C "$JITTOR_SOURCE_ROOT" checkout 92efde5bfc62848c13f9512ad85567c223f8bb7d
 python -m pip install "$JITTOR_SOURCE_ROOT" "$JITTOR_SOURCE_ROOT/compat"
+python -m pip install --no-deps .
 export JITTOR_HOME="$STATE/cache/candidate"
 export JT_BACKEND=cpu JT_USE_CUDA=0 use_cuda=0 CUDA_VISIBLE_DEVICES=""
 export JT_BUILD_USE_MPI=0 JT_BUILD_USE_NCCL=0 JT_BUILD_USE_MKL=0 JT_BUILD_USE_CUTT=0
@@ -40,6 +41,23 @@ python tools/compare.py --candidate "$STATE/candidate.json" --oracle "$STATE/ora
 ```
 
 The included task uses CPU and fixed float32 weights/inputs. Raw observations, caches and reports live under `$STATE`; use a new output filename for each run. GPU tasks require their platform SDK and separate validation.
+
+## Check installation and locate a task
+
+Run the installation block from the repository root. It installs the pinned dependencies first and uses `--no-deps` for the integration package to keep that environment intact. In a fresh environment, `python -m pip install .` installs the pinned packages, but you still need the frontend deployment and activation steps above. Keep the native reference environment separate.
+
+```bash
+jittor-ray doctor
+jittor-ray doctor --runtime
+jittor-ray find action_masking_rl_module.py --en
+jittor-ray find streaming_tutorial.py --device cuda --en
+```
+
+The metadata check does not compile Jittor. The runtime check imports Torch, verifies the Ray wheel and frontend, and checks the optional RLlib integration when enabled. It does not verify a device or a training run. Run it inside the target job. For a worker check, follow [testing](testing.en.md).
+
+`find` searches recorded paths and task names. Run the suggested commands from the checkout, after following the linked setup instructions. The wheel contains the lookup index and integration code. Examples, fixtures and datasets remain outside it. To search without installing, use `python -m jittor_ray.cli find` with the same arguments.
+
+<a id="fashion"></a>
 
 ## Run the two FashionMNIST training examples
 
@@ -90,6 +108,8 @@ select_vision()
 
 For examples that create workers, register the setup function with `ray.init(runtime_env={"worker_process_setup_hook": select_vision})` before running the example. Retests used local FashionMNIST data with training shuffling enabled. This setup covers dataset imports only. Offline object detection also used explicit bindings for Jittor NMS, batched NMS and RoIAlign.
 
+<a id="detection"></a>
+
 ## Offline Ray Data object detection
 
 The [example](../examples/ray_data_detection.py) reads the preprocessing and inference cells of the pinned Ray notebook. It uses four synthetic images, random weights, a 64-pixel resize and batches of two. It checks image preservation, label counts and box shapes. Empty detections are valid. This exercise does not measure accuracy.
@@ -118,7 +138,7 @@ Some Ray 2.48 models expect an activation layer that can be constructed without 
 ```python
 from ray.rllib.core.rl_module.default_model_config import DefaultModelConfig
 from ray.rllib.core.rl_module.rl_module import RLModuleSpec
-from tools.rllib_config import torch_model_config
+from jittor_ray.rllib import torch_model_config
 
 settings = DefaultModelConfig(fcnet_activation="relu")
 spec = RLModuleSpec(model_config=torch_model_config(settings))
@@ -126,6 +146,8 @@ assert spec.model_config["fcnet_activation"] == "ReLU"
 ```
 
 `torch_model_config` takes a mapping or a `DefaultModelConfig` instance and returns a shallow dictionary copy. It translates `relu`, `elu` and `silu` to `ReLU`, `ELU` and `SiLU` only for the top-level `fcnet_activation`, `conv_activation`, `head_fcnet_activation`, `hidden_layer_activation`, `feature_net_activation`, `inverse_net_activation` and `forward_net_activation` fields. Custom objects and the original settings are preserved. Record explicit and default configurations separately.
+
+<a id="lightning"></a>
 
 ## Lightning and TensorBoard
 

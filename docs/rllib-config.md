@@ -18,6 +18,19 @@ export EX="$(mktemp -d "$PWD/explicit-examples.XXXXXX")"
 cp -R examples/. "$EX/"
 ```
 
+## 可选的 RLlib 激活层解析
+
+当 RLlib 需要无参构造的层，却把小写名称解析为需要输入张量的函数时，可以在固定的 Ray 2.48.0 环境中使用这个开关。先安装集成包并启用 Jittor 前端，**在启动 Python 和 Ray 工作进程之前**设置。
+
+```bash
+export JITTOR_RAY_RLLIB_ACTIVATIONS=1
+jittor-ray doctor --runtime
+```
+
+插件检查 Ray 版本、提交及解析函数所在文件的摘要。仅当 Torch 路径下的 `relu`、`elu`、`silu` 被解析成可调用的非类对象时，才改用对应的层名再次查找。用户传入的函数、其他框架和原生 PyTorch 保持原行为。每个工作进程都需要能访问集成包和同一环境设置。关闭时取消变量并重新启动进程。也可按下文直接配置。此前的显式配置验收结果只覆盖显式配置。
+
+<a id="activations"></a>
+
 ## 指定激活层
 
 在 `$EX` 下的示例副本中，将表内字段设为字符串 `"ReLU"`。`DefaultModelConfig` 有些字段默认是 `"relu"`，即使原文没写也要显式补上。其余设置不变。自己的代码可以在构造模块前调用 `torch_model_config` 转换相应配置。该函数不会自动拦截 Ray 调用。
@@ -55,6 +68,8 @@ python "$EX/offline_rl/offline_rl.py" --stop-iters=1
 python "$EX/offline_rl/train_w_bc_finetune_w_ppo.py" --num-cpus=8 --num-env-runners=0 \
   --num-learners=0 --num-gpus-per-learner=0 --framework=torch
 ```
+
+<a id="legacy"></a>
 
 ## 旧版连接器
 

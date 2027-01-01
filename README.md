@@ -6,6 +6,18 @@ Ray 2.48.0 的 Jittor Torch 前端集成、官方测试与可复现 CPU 示例�
 
 离线示例通过 Ray Train TorchCheckpoint 保存并恢复三步训练模型，对比梯度与参数。官方测试覆盖 AIR 张量、DataFrame 转换和 checkpoint。
 
+## 查找 Ray 示例
+
+按[安装说明](docs/quickstart.md)安装集成包并启用 Torch 前端。可以输入中文任务名或 Ray 官方文件名，查询命令不会启动 Ray。
+
+```bash
+jittor-ray find 策略动作掩码
+jittor-ray find streaming_tutorial.py --device cuda
+jittor-ray doctor --runtime
+```
+
+在[支持表](docs/support.md)中，点击任务名旁的**运行**查看用法，点击设备状态查看实测配置。部分任务需要其他 Jittor 版本、本地数据或显式模型配置。[RLlib 配置](docs/rllib-config.md)说明了可选的激活层处理方式。
+
 ## 验收进展
 
 [官方示例的 L1 验收记录](docs/validation.md)按任务和设备列出实测结果。下表汇总[历史基线](docs/l1-baseline.md)和后续复测，每项任务只计一次。复测要求两个框架在同一版本组合、同一配置下通过全部所选设备。单个设备的通过数独立统计。
@@ -14,12 +26,12 @@ Ray 2.48.0 的 Jittor Torch 前端集成、官方测试与可复现 CPU 示例�
 
 | 范围 | 环境 | CPU | CUDA | 所选设备均通过 |
 |---|---|---:|---:|---:|
-| 跨版本累计 | Jittor | 105/129 | 54/63 | 111/142 |
+| 跨版本累计 | Jittor | 109/129 | 54/63 | 115/142 |
 | 跨版本累计 | 原生 PyTorch | 113/129 | 57/63 | 120/142 |
 | 历史基线 | Jittor | 93/129 | 42/63 | 97/142 |
 | 历史基线 | 原生 PyTorch | 113/129 | 57/63 | 120/142 |
 
-扣除 11 项外部框架环境检查后，累计通过数为 Jittor 100/131 · 原生 PyTorch 109/131。
+扣除 11 项外部框架环境检查后，累计通过数为 Jittor 104/131 · 原生 PyTorch 109/131。
 
 <!-- l1-coverage:end -->
 

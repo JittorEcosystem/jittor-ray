@@ -58,3 +58,12 @@ python tools/run_ray_worker.py --backend torch --device cuda --output "$STATE/wo
 ```
 
 脚本启动本地 Ray 节点并在独立 worker 进程里执行 float32 前向和反向。JSON 记录 Ray 分配的 GPU ID、worker 的可见设备、解释器、框架导入路径、张量设备、loss 和梯度。Jittor 检查额外要求零后端 fallback。这项检查覆盖 Ray worker 的设备分配和基本计算。官方测试、`TorchTrainer` 和多卡通信各有独立的验收范围。
+
+## RLlib 激活层解析
+
+安装集成包及 Ray RLlib 2.48.0，在独立 Jittor CPU 环境中用两个新进程分别验证。开关关闭时检查临时注册及原函数恢复。开关开启时检查主进程和 Ray 工作进程中的三种激活层构造器。在未启用兼容前端的原生 CPU 环境中，将第二条命令改为 `--backend torch` 复测，原生解析函数应保持不变。
+
+```bash
+CUDA_VISIBLE_DEVICES="" JITTOR_RAY_RLLIB_ACTIVATIONS=0 python tools/check_rllib_activation.py --backend jittor
+CUDA_VISIBLE_DEVICES="" JITTOR_RAY_RLLIB_ACTIVATIONS=1 python tools/check_rllib_activation.py --backend jittor
+```
