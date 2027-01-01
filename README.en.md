@@ -6,6 +6,18 @@ Ray 2.48.0 integration, official tests and reproducible CPU examples for the Jit
 
 The offline example saves and restores a three-step model through Ray Train TorchCheckpoint, comparing gradients and parameters. Official tests cover AIR tensors, DataFrame conversion and checkpoints.
 
+## Find a Ray example
+
+Use the [setup guide](docs/quickstart.en.md) to install the package and activate the Torch frontend. Look up a Ray filename or a task name from the checkout. The lookup does not start Ray.
+
+```bash
+jittor-ray find action_masking_rl_module.py --en
+jittor-ray find streaming_tutorial.py --device cuda --en
+jittor-ray doctor --runtime
+```
+
+The [support table](docs/support.en.md) links each documented task to its instructions through **Run**. Device links open the measured configuration. Some entries require a different Jittor revision, a local dataset or explicit model settings. See [RLlib configuration](docs/rllib-config.en.md) for the opt-in activation resolver.
+
 ## Validation progress
 
 [L1 validation records](docs/validation.en.md) list each official example by device. The cumulative totals combine the [historical baseline](docs/l1-baseline.en.md) and retests, counting each task once. A retest counts toward the last column only when both frameworks pass the same configuration on all selected devices in one revision. Device columns count passes independently.
@@ -14,12 +26,12 @@ The offline example saves and restores a three-step model through Ray Train Torc
 
 | Scope | Environment | CPU | CUDA | All selected devices |
 |---|---|---:|---:|---:|
-| Cumulative | Jittor | 105/129 | 54/63 | 111/142 |
+| Cumulative | Jittor | 109/129 | 54/63 | 115/142 |
 | Cumulative | Native PyTorch | 113/129 | 57/63 | 120/142 |
 | Baseline | Jittor | 93/129 | 42/63 | 97/142 |
 | Baseline | Native PyTorch | 113/129 | 57/63 | 120/142 |
 
-Excluding 11 external framework environment checks, cumulative passes are Jittor 100/131 · Native PyTorch 109/131.
+Excluding 11 external framework environment checks, cumulative passes are Jittor 104/131 · Native PyTorch 109/131.
 
 <!-- l1-coverage:end -->
 

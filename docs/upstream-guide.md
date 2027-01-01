@@ -4,6 +4,8 @@
 
 [离线训练与调参](offline-train.md)
 
+[运行独立的 Ray 示例](workflows.md)
+
 使用固定上游提交的教程与命令：
 
 - [Ray 2.48.0](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd)
@@ -11,6 +13,8 @@
 - [任务目录](support.md)
 
 按教程准备模型、数据集与分布式服务。支持页按具体场景组织任务：独立功能分别列项，同场景的模型与启动变体合并；平铺脚本链接实际代表文件。任务按常用核心功能、扩展、规模化和专项场景排序。离线集成示例见 [examples/offline_training.py](../examples/offline_training.py)。
+
+<a id="arguments"></a>
 
 ## 查询示例运行参数
 
@@ -21,3 +25,5 @@ python tools/example_command.py --ray-root "$RAY_ROOT" --device cpu python/ray/t
 ```
 
 `--device` 仅选择参数。需另行准备运行环境、可见设备、数据及可选依赖，并在示例所需的工作目录中执行打印出的命令。请先查看表中 `setup` 列。标记 `serve` 的示例使用本地 Ray Serve，监听 127.0.0.1 的 8000 端口。`external` 涉及外部框架，`cupy-2gpu` 需要 CuPy 和两张 GPU。参数表不代表新环境的验收结果，也不确认实际执行设备。
+
+CPU 上的 Ax 搜索和 RLlib 模块迁移示例使用 Jittor `c4d276d954fcfa76fbaa3e608c10d6eb65566e64`，请单独准备环境、兼容层目录和编译缓存。Ax 使用 `ax-platform==0.3.2` 和 `botorch==0.8.5` 进行 10 次短试验。模块迁移需安装 `ray[rllib]==2.48.0`，保留默认回报阈值 350。

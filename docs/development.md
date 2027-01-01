@@ -36,3 +36,7 @@ python -m pytest -q tests/test_l1_baseline.py tests/test_unit_retest.py
 [单测复测](validation.md#unit-retest)读取 `unit_retest`，分别记录 CPU、单卡和双卡两端的节点结果。按节点名核对原始报告中的 setup、call、teardown 和回退次数。保留跳过原因和失败断言。独立的正确性检查不能覆盖计时失败。离线训练结果只进入本地示例记录。
 
 更新证据后运行 `python tools/support_matrix.py --update`，同步核对两个 README 的摘要，再运行全部主机测试。上述检查核对记录和页面，重跑实验仍需对应提交、依赖和硬件。
+
+支持页生成器从官方源码路径、`examples/arguments.csv`、`examples/workflows.json` 和 `tools/example_routes.py` 的特殊入口生成安装包查询索引。更新这些输入后执行 `python tools/support_matrix.py --update`。使用 `python tools/check_package.py` 检查安装包、命令行与源码分发包。配对复测可用测量脚本的 SHA-256 及两端独立的报告摘要定位，原始报告保留在 Git 外。
+
+L1 示例表按后端显示报告 SHA-256 的前 12 位，完整摘要保留在证据记录中。

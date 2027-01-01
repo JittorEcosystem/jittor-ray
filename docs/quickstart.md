@@ -15,6 +15,7 @@ export JITTOR_SOURCE_ROOT="$STATE/jittor-source"
 git clone https://github.com/Jittor/jittor.git "$JITTOR_SOURCE_ROOT"
 git -C "$JITTOR_SOURCE_ROOT" checkout 92efde5bfc62848c13f9512ad85567c223f8bb7d
 python -m pip install "$JITTOR_SOURCE_ROOT" "$JITTOR_SOURCE_ROOT/compat"
+python -m pip install --no-deps .
 export JITTOR_HOME="$STATE/cache/candidate"
 export JT_BACKEND=cpu JT_USE_CUDA=0 use_cuda=0 CUDA_VISIBLE_DEVICES=""
 export JT_BUILD_USE_MPI=0 JT_BUILD_USE_NCCL=0 JT_BUILD_USE_MKL=0 JT_BUILD_USE_CUTT=0
@@ -40,6 +41,23 @@ python tools/compare.py --candidate "$STATE/candidate.json" --oracle "$STATE/ora
 ```
 
 内置任务使用 CPU 及固定 float32 权重/输入。原始观测、缓存与报告放在 `$STATE`，每次运行使用新的输出文件。GPU 任务需要相应平台 SDK 和独立验收。
+
+## 环境检查与任务查询
+
+在仓库根目录执行上面的安装命令。它先安装固定依赖，再用 `--no-deps` 安装集成包，保留已准备好的环境。在新环境中也可用 `python -m pip install .` 安装固定依赖，随后仍需按上面的步骤部署并启用兼容前端。原生 PyTorch 对照使用独立环境。
+
+```bash
+jittor-ray doctor
+jittor-ray doctor --runtime
+jittor-ray find action_masking_rl_module.py
+jittor-ray find 生成结果流式服务 --device cuda
+```
+
+第一条检查安装元数据，不编译 Jittor。第二条导入 Torch，核对 Ray 版本、提交及当前前端。如果启用了 RLlib 适配，还会检查其是否生效。请在目标作业内执行，设备和实际训练情况另按[测试说明](testing.md)检查。
+
+`find` 按任务名和源码路径查询。先阅读返回的依赖和配置说明，再从仓库根目录执行对应命令。安装包包含查询索引及适配代码，示例、测试原件与数据集在包外。未安装时也可在仓库根目录用 `python -m jittor_ray.cli find` 加相同参数查询。
+
+<a id="fashion"></a>
 
 ## 运行两个 FashionMNIST 训练示例
 
@@ -90,6 +108,8 @@ select_vision()
 
 若示例自行创建训练进程，可在调用示例之前用 `ray.init(runtime_env={"worker_process_setup_hook": select_vision})` 注册初始化函数。复测从本地 FashionMNIST 文件读取数据，保留了训练集的随机打乱。该设置只处理数据集导入。离线目标检测另行绑定了 Jittor 的 NMS、分组 NMS 和 RoIAlign 算子。
 
+<a id="detection"></a>
+
 ## Ray Data 离线目标检测
 
 [运行示例](../examples/ray_data_detection.py)读取固定版 Ray 笔记本的预处理和推理单元。使用 4 张合成图片、随机权重、64 像素缩放和每批 2 张图片，检查返回的图片、标签数量及检测框形状。空检测结果是允许的。这个流程不评估检测精度。
@@ -118,7 +138,7 @@ Ray 2.48 的部分模型需要一个可无参构造的激活层。当 `relu` 解
 ```python
 from ray.rllib.core.rl_module.default_model_config import DefaultModelConfig
 from ray.rllib.core.rl_module.rl_module import RLModuleSpec
-from tools.rllib_config import torch_model_config
+from jittor_ray.rllib import torch_model_config
 
 settings = DefaultModelConfig(fcnet_activation="relu")
 spec = RLModuleSpec(model_config=torch_model_config(settings))
@@ -126,6 +146,8 @@ assert spec.model_config["fcnet_activation"] == "ReLU"
 ```
 
 `torch_model_config` 接受字典或 `DefaultModelConfig` 实例，返回浅拷贝的字典。只在顶层的 `fcnet_activation`、`conv_activation`、`head_fcnet_activation`、`hidden_layer_activation`、`feature_net_activation`、`inverse_net_activation` 和 `forward_net_activation` 中将 `relu`、`elu`、`silu` 转成 `ReLU`、`ELU`、`SiLU`。保留自定义对象和原配置。验收时单独记录显式配置与默认配置。
+
+<a id="lightning"></a>
 
 ## Lightning 与 TensorBoard
 

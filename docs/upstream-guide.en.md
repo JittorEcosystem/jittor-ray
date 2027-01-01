@@ -4,6 +4,8 @@
 
 [Offline training and tuning](offline-train.en.md)
 
+[Run individual Ray workflows](workflows.en.md)
+
 Use the tutorials and commands from the pinned upstream revision:
 
 - [Ray 2.48.0](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd)
@@ -11,6 +13,8 @@ Use the tutorials and commands from the pinned upstream revision:
 - [Task index](support.en.md)
 
 Prepare the model, datasets and distributed services required by each tutorial. The support page groups examples by concrete workflow: independent features stay separate, while model and launch variants share a task. Flat layouts link a real representative file. Priority runs from everyday core workflows through extensions and scaling to specialized scenarios. The offline integration example is [examples/offline_training.py](../examples/offline_training.py).
+
+<a id="arguments"></a>
 
 ## Look up an example command
 
@@ -21,3 +25,5 @@ python tools/example_command.py --ray-root "$RAY_ROOT" --device cpu python/ray/t
 ```
 
 Use `--device` to select arguments. Prepare the runtime, visible devices, data and optional packages separately. Run the printed command from a working directory suitable for the example. Check the `setup` column first. `serve` denotes local Ray Serve on 127.0.0.1 port 8000, `external` denotes an external framework, and `cupy-2gpu` needs CuPy with two GPUs. The index does not establish support for a new runtime or verify device execution.
+
+For the CPU Ax search and RLlib module migration examples, use Jittor `c4d276d954fcfa76fbaa3e608c10d6eb65566e64` in a separate environment with its own shim and cache. Ax uses `ax-platform==0.3.2` and `botorch==0.8.5` for ten smoke trials. For migration, install `ray[rllib]==2.48.0` and retain the default return threshold of 350.

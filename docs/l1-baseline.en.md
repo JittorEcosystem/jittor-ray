@@ -4,12 +4,12 @@
 
 | Scope | Environment | CPU | CUDA | All selected devices |
 |---|---|---:|---:|---:|
-| Cumulative | Jittor | 105/129 | 54/63 | 111/142 |
+| Cumulative | Jittor | 109/129 | 54/63 | 115/142 |
 | Cumulative | Native PyTorch | 113/129 | 57/63 | 120/142 |
 | Baseline | Jittor | 93/129 | 42/63 | 97/142 |
 | Baseline | Native PyTorch | 113/129 | 57/63 | 120/142 |
 
-Excluding 11 external framework environment checks, cumulative passes are Jittor 100/131 · Native PyTorch 109/131.
+Excluding 11 external framework environment checks, cumulative passes are Jittor 104/131 · Native PyTorch 109/131.
 
 Cumulative results count a retest only if both frameworks passed the same configuration on all selected devices at one revision. See the [validation records](validation.en.md).
 
@@ -18,26 +18,22 @@ Cumulative results count a retest only if both frameworks passed the same config
 | Component | Tasks | Jittor passes | PyTorch passes | PyTorch only | Neither completed |
 |---|---:|---:|---:|---:|---:|
 | Train | 17 | 9 | 13 | 4 | 4 |
-| Tune | 21 | 17 | 19 | 2 | 2 |
+| Tune | 21 | 19 | 19 | 0 | 2 |
 | Data | 5 | 5 | 5 | 0 | 0 |
 | Serve | 32 | 27 | 27 | 0 | 5 |
-| RLlib | 63 | 50 | 53 | 3 | 10 |
+| RLlib | 63 | 52 | 53 | 1 | 10 |
 | AIR | 1 | 1 | 1 | 0 | 0 |
 | Util | 3 | 2 | 2 | 0 | 1 |
 
 The two Serve hardware checks count in the last column. A gap alone does not identify which project needs a fix.
 
-## Tasks passed only by PyTorch (9)
+## Tasks passed only by PyTorch (5)
 
 | Task and evidence | Jittor baseline by affected device |
 |---|---|
-| [Ax search](validation.en.md#task-a924e3d86df8) | CPU · Fail |
 | [Distributed training with DeepSpeed](validation.en.md#task-745ebfae204a) | CUDA · Blocked |
-| [Policy module API migration](validation.en.md#task-42257cdb709f) | CPU · Fail |
 | [Deterministic sampling and debugging](validation.en.md#task-626eb7bffacd) | CPU · Fail |
-| [Behavior cloning and PPO fine-tuning](validation.en.md#task-70417023bb7c) | CPU · Fail |
 | [Distributed graph neural network training](validation.en.md#task-0788cd878e68) | CPU · Fail |
-| [Lightning model tuning](validation.en.md#task-ebf3b19687c6) | CPU · Fail |
 | [Horovod distributed training](validation.en.md#task-d610dc6e5fd9) | CPU · Blocked / CUDA · Blocked |
 | [Horovod tuning](validation.en.md#task-0cb51454076f) | CPU · Blocked / CUDA · Blocked |
 

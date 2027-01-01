@@ -69,6 +69,7 @@ def test_reject_invalid_retests(evidence, error):
     elif error == "wrong_scope":
         run["mode"] = "tiny_gpt2" if run["mode"] != "tiny_gpt2" else "offline_detection"
     elif error == "missing_job":
+        run.pop("measurement_sha256", None)
         run["job"] = ""
     with pytest.raises(ValueError):
         l1_retest.index(batch, config, table)
@@ -155,10 +156,10 @@ def test_readme_tracks_baseline_and_paired_retests(evidence, en):
     name = "README.en.md" if en else "README.md"
     text = (ROOT / name).read_text(encoding="utf-8")
     assert readme_with_coverage(text, table, results, config, en) == text
-    assert "| Jittor | 105/129 | 54/63 | 111/142 |" in text
+    assert "| Jittor | 109/129 | 54/63 | 115/142 |" in text
     assert "| Jittor | 93/129 | 42/63 | 97/142 |" in text
-    assert "Jittor 100/131" in text and "109/131" in text
-    stale = text.replace("111/142", "97/142")
+    assert "Jittor 104/131" in text and "109/131" in text
+    stale = text.replace("115/142", "97/142")
     assert readme_with_coverage(stale, table, results, config, en) == text
     original = readme_with_coverage(text, table, dict(results, l1_retests=[]), config, en)
     assert original.count("| Jittor | 93/129 | 42/63 | 97/142 |") == 2
@@ -189,15 +190,55 @@ def test_all_l1_pages_share_totals_and_gaps(evidence, en):
     summary = readme.split("<!-- l1-coverage:start -->")[1].split("<!-- l1-coverage:end -->")[0].strip()
     for document in (page, *render(config, results, en)):
         assert document.count(summary) == 1
-        assert document.index("111/142") < document.index("97/142")
+        assert document.index("115/142") < document.index("97/142")
 
     sections = page.split("\n## ")
     rows = [line.split("|")[2:-1] for line in sections[1].splitlines() if line.startswith("| ")][1:]
     assert len(rows) == 7
-    assert [sum(map(int, col)) for col in zip(*rows)] == [142, 111, 120, 9, 22]
+    assert [sum(map(int, col)) for col in zip(*rows)] == [142, 115, 120, 5, 22]
     gaps = [line.split("#")[1].split(")")[0] for line in sections[2].splitlines() if line.startswith("| [")]
     revisions = l1_retest.index_revisions(results, config, table).values()
     completed, _ = l1_retest.paired_passes(table, revisions)
     expected = [key for key, cells in table.items() if l1_baseline.passed(cells, "torch")
                 and not l1_baseline.passed(cells, "jittor") and key not in completed]
-    assert gaps == expected and len(gaps) == 9
+    assert gaps == expected and len(gaps) == 5
+
+def test_measurement_identity_does_not_replace_paired_results(evidence):
+    config, results, table = evidence
+    batch = results["l1_retests"][0]
+    run = batch["runs"][0]
+    run.pop("job")
+    run["measurement_sha256"] = "a" * 64
+    l1_retest.index(batch, config, table)
+    for en in [False, True]:
+        detail = l1_retest.details(run, batch["core_commit"], en)[2]
+        assert "Slurm" not in detail
+        for outcome in run["outcomes"].values():
+            assert outcome["artifact_sha256"][:12] in detail
+    run["measurement_sha256"] = "bad"
+    with pytest.raises(ValueError, match="measurement"):
+        l1_retest.index(batch, config, table)
+
+def test_every_cumulative_pass_has_a_source_matched_entry(evidence):
+    from jittor_ray._examples import EXAMPLES
+
+    config, results, table = evidence
+    retests = l1_retest.index_revisions(results, config, table).values()
+    completed, _ = l1_retest.paired_passes(table, retests)
+    completed.update(task for task, cells in table.items() if l1_baseline.passed(cells, "jittor"))
+    assert len(completed) == 115
+    for task in completed:
+        assert {r["source"] for r in table[task].values()} == {EXAMPLES[task][2]}
+
+
+def test_final_cpu_retests_preserve_settings(evidence):
+    config, results, table = evidence
+    batch, = [batch for batch in results["l1_retests"] if batch["core_commit"].startswith("c4d276d9")]
+    assert l1_retest.counts(l1_retest.index(batch, config, table), table) == (4, 4)
+    modes = {run["mode"]: run for run in batch["runs"]}
+    assert modes["explicit_activation"]["return_thresholds"] == [200, 250]
+    trial = modes["synthetic_mnist"]["trial_config"]
+    assert trial == dict(layer_1=32, layer_2=64, lr=0.001, batch_size=32)
+    trial["lr"] = -1
+    with pytest.raises(ValueError, match="Lightning"):
+        l1_retest.index(batch, config, table)

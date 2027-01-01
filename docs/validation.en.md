@@ -6,12 +6,12 @@
 
 | Scope | Environment | CPU | CUDA | All selected devices |
 |---|---|---:|---:|---:|
-| Cumulative | Jittor | 105/129 | 54/63 | 111/142 |
+| Cumulative | Jittor | 109/129 | 54/63 | 115/142 |
 | Cumulative | Native PyTorch | 113/129 | 57/63 | 120/142 |
 | Baseline | Jittor | 93/129 | 42/63 | 97/142 |
 | Baseline | Native PyTorch | 113/129 | 57/63 | 120/142 |
 
-Excluding 11 external framework environment checks, cumulative passes are Jittor 100/131 · Native PyTorch 109/131.
+Excluding 11 external framework environment checks, cumulative passes are Jittor 104/131 · Native PyTorch 109/131.
 
 The L1 baseline uses `e05f8d44`, whose source tree matches upstream [`307663f9`](https://github.com/Jittor/jittor/commit/307663f936ac0fbaad7082e2b486276901fd4a87). A baseline result alone does not verify the pinned build `92efde5b`. † External framework, environment check only.
 
@@ -22,6 +22,8 @@ Retest on `5683a577` · 1/5 tasks passed with both backends using the same confi
 Retest on `90c501d0` · 4/4 tasks passed with both backends using the same configuration on all selected devices. The historical L1 totals are unchanged.
 
 Retest on `2f78cfaa` · 9/18 tasks passed with both backends using the same configuration on all selected devices. Includes explicit settings and offline inference. The historical L1 totals are unchanged.
+
+Retest on `c4d276d9` · 4/4 tasks passed with both backends using the same configuration on all selected devices. The historical L1 totals are unchanged.
 
 Ordered by recommended implementation priority; complete the tasks above first.
 
@@ -104,10 +106,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `torch_quick_start.py`<br>`92efde5b` · torchvision `42603011` · local FashionMNIST<br>`2f78cfaa` · Representative<br>`2f78cfaa` · torchvision `42603011` · local FashionMNIST | Baseline L1 Fail<br>Pinned 92efde5b Pinned torchvision Pass<br>2f78cfaa Representative Fail<br>2f78cfaa Pinned torchvision Pass | Jittor Fail (`258702`) · PyTorch Pass (`258702`)<br>Jittor Pass · PyTorch Pass · Slurm `312910`<br>Jittor Fail · PyTorch Pass · Slurm `304831`<br>Jittor Pass · PyTorch Pass · Slurm `304922` | Other configurations |
-| CUDA | L1 · `e05f8d44` · `torch_quick_start.py`<br>`92efde5b` · torchvision `42603011` · local FashionMNIST<br>`2f78cfaa` · Representative<br>`2f78cfaa` · torchvision `42603011` · local FashionMNIST | Baseline L1 Fail<br>Pinned 92efde5b Pinned torchvision Pass<br>2f78cfaa Representative Fail<br>2f78cfaa Pinned torchvision Pass | Jittor Fail (`258703`) · PyTorch Pass (`258703`)<br>Jittor Pass · PyTorch Pass · Slurm `312910`<br>Jittor Fail · PyTorch Pass · Slurm `304830`<br>Jittor Pass · PyTorch Pass · Slurm `304963` | Other configurations |
+| CPU | L1 · `e05f8d44` · `torch_quick_start.py`<br>`92efde5b` · torchvision `42603011` · local FashionMNIST<br>`2f78cfaa` · Representative<br>`2f78cfaa` · torchvision `42603011` · local FashionMNIST | Baseline L1 Fail<br>Pinned 92efde5b Pinned torchvision Pass<br>2f78cfaa Representative Fail<br>2f78cfaa Pinned torchvision Pass | Jittor Fail (`032296d6ea57`) · PyTorch Pass (`b200f068fe97`)<br>Jittor Pass (`abdb6cff0ef1`) · PyTorch Pass (`16d11fb7f09f`)<br>Jittor Fail (`1f21967df3e2`) · PyTorch Pass (`c95078b863f0`)<br>Jittor Pass (`7edb31a6890b`) · PyTorch Pass (`60e740f7d6dc`) | Other configurations |
+| CUDA | L1 · `e05f8d44` · `torch_quick_start.py`<br>`92efde5b` · torchvision `42603011` · local FashionMNIST<br>`2f78cfaa` · Representative<br>`2f78cfaa` · torchvision `42603011` · local FashionMNIST | Baseline L1 Fail<br>Pinned 92efde5b Pinned torchvision Pass<br>2f78cfaa Representative Fail<br>2f78cfaa Pinned torchvision Pass | Jittor Fail (`64287757e186`) · PyTorch Pass (`453c7b67e57c`)<br>Jittor Pass (`819ff86cae3c`) · PyTorch Pass (`30c91db33542`)<br>Jittor Fail (`8b8ceebc85be`) · PyTorch Pass (`5973f4cf1a52`)<br>Jittor Pass (`bba7e5cdb111`) · PyTorch Pass (`f82ae9ff2df5`) | Other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](quickstart.en.md#fashion) · `examples/train_fashion_mnist.py --example quickstart`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/pytorch/torch_quick_start.py)
 
@@ -117,10 +122,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `torch_fashion_mnist_example.py`<br>`92efde5b` · torchvision `42603011` · local FashionMNIST<br>`2f78cfaa` · Representative<br>`2f78cfaa` · torchvision `42603011` · local FashionMNIST | Baseline L1 Fail<br>Pinned 92efde5b Pinned torchvision Pass<br>2f78cfaa Representative Fail<br>2f78cfaa Pinned torchvision Pass | Jittor Fail (`258702`) · PyTorch Pass (`258702`)<br>Jittor Pass · PyTorch Pass · Slurm `312910`<br>Jittor Fail · PyTorch Pass · Slurm `304831`<br>Jittor Pass · PyTorch Pass · Slurm `304922` | Other configurations |
-| CUDA | L1 · `e05f8d44` · `torch_fashion_mnist_example.py`<br>`92efde5b` · torchvision `42603011` · local FashionMNIST<br>`2f78cfaa` · Representative<br>`2f78cfaa` · torchvision `42603011` · local FashionMNIST | Baseline L1 Fail<br>Pinned 92efde5b Pinned torchvision Pass<br>2f78cfaa Representative Fail<br>2f78cfaa Pinned torchvision Pass | Jittor Fail (`258703`) · PyTorch Pass (`258703`)<br>Jittor Pass · PyTorch Pass · Slurm `312910`<br>Jittor Fail · PyTorch Pass · Slurm `304830`<br>Jittor Pass · PyTorch Pass · Slurm `304963` | Other configurations |
+| CPU | L1 · `e05f8d44` · `torch_fashion_mnist_example.py`<br>`92efde5b` · torchvision `42603011` · local FashionMNIST<br>`2f78cfaa` · Representative<br>`2f78cfaa` · torchvision `42603011` · local FashionMNIST | Baseline L1 Fail<br>Pinned 92efde5b Pinned torchvision Pass<br>2f78cfaa Representative Fail<br>2f78cfaa Pinned torchvision Pass | Jittor Fail (`76da2a00ce7f`) · PyTorch Pass (`db9bac6ae165`)<br>Jittor Pass (`6199744d1ea6`) · PyTorch Pass (`89fb1a1336be`)<br>Jittor Fail (`fcc5ab84b978`) · PyTorch Pass (`30d6bed53a02`)<br>Jittor Pass (`e771cbc93b8f`) · PyTorch Pass (`db42409139ca`) | Other configurations |
+| CUDA | L1 · `e05f8d44` · `torch_fashion_mnist_example.py`<br>`92efde5b` · torchvision `42603011` · local FashionMNIST<br>`2f78cfaa` · Representative<br>`2f78cfaa` · torchvision `42603011` · local FashionMNIST | Baseline L1 Fail<br>Pinned 92efde5b Pinned torchvision Pass<br>2f78cfaa Representative Fail<br>2f78cfaa Pinned torchvision Pass | Jittor Fail (`0ef0c3082f70`) · PyTorch Pass (`f44ce027a027`)<br>Jittor Pass (`ef7eccbcbf48`) · PyTorch Pass (`9163e69ff69a`)<br>Jittor Fail (`3fff2e14bdb2`) · PyTorch Pass (`dbbd368a5608`)<br>Jittor Pass (`34a56cd86bb5`) · PyTorch Pass (`1173116be12a`) | Other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](quickstart.en.md#fashion) · `examples/train_fashion_mnist.py --example classification`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/pytorch/torch_fashion_mnist_example.py)
 
@@ -130,10 +138,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | `--smoke-test`, 10 trials, 5 reports each<br>L1 · `e05f8d44` · `tune_basic_example.py` | Pinned Partially verified<br>L1 Pass | L1 · jittor best `mean_loss=-7.08734297` · torch best `mean_loss=-7.08734297` · Slurm `312910`<br>Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Model training and other configurations |
+| CPU | `--smoke-test`, 10 trials, 5 reports each<br>L1 · `e05f8d44` · `tune_basic_example.py` | Pinned Partially verified<br>L1 Pass | L1 · jittor best `mean_loss=-7.08734297` · torch best `mean_loss=-7.08734297` · jittor `2d058f1933cc` · torch `8f2166c17140`<br>Jittor Pass (`12c096f46880`) · PyTorch Pass (`98579dbf4213`) | Model training and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/tune_basic_example.py)
 
@@ -143,10 +154,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `mnist_pytorch.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `mnist_pytorch.py` | L1 Pass | Jittor Pass (`258703`) · PyTorch Pass (`258703`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `mnist_pytorch.py` | L1 Pass | Jittor Pass (`9576aba61e76`) · PyTorch Pass (`d4375742f627`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `mnist_pytorch.py` | L1 Pass | Jittor Pass (`3f00ad28e9c0`) · PyTorch Pass (`fd84ea760aeb`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](offline-train.en.md) · `examples/tune_mnist.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/mnist_pytorch.py)
 
@@ -156,10 +170,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `tune_torch_regression_example.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `tune_torch_regression_example.py` | L1 Pass | Jittor Pass (`258703`) · PyTorch Pass (`258703`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `tune_torch_regression_example.py` | L1 Pass | Jittor Pass (`3aab0514ab08`) · PyTorch Pass (`62536b442d58`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `tune_torch_regression_example.py` | L1 Pass | Jittor Pass (`e04b4b60a286`) · PyTorch Pass (`f126d6881ece`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](offline-train.en.md) · `examples/tune_regression.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/pytorch/tune_torch_regression_example.py)
 
@@ -169,10 +186,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `transformers_torch_trainer_basic.py`<br>`92efde5b` · Tiny BERT, synthetic text, two workers, three steps and a checkpoint<br>`2f78cfaa` · Tiny BERT, synthetic text, two workers, three steps and a checkpoint | Baseline L1 Fail<br>Pinned 92efde5b Tiny BERT Pass<br>2f78cfaa Tiny BERT Pass | Jittor Fail (`258702`) · PyTorch Pass (`258702`)<br>Jittor Pass · PyTorch Pass · Slurm `312910`<br>Jittor Pass · PyTorch Pass · Slurm `304831` | Other configurations |
-| CUDA | L1 · `e05f8d44` · `transformers_torch_trainer_basic.py`<br>`92efde5b` · Tiny BERT, synthetic text, two workers, three steps and a checkpoint<br>`2f78cfaa` · Tiny BERT, synthetic text, two workers, three steps and a checkpoint | Baseline L1 Fail<br>Pinned 92efde5b Tiny BERT Pass<br>2f78cfaa Tiny BERT Pass | Jittor Fail (`258703`) · PyTorch Pass (`258703`)<br>Jittor Pass · PyTorch Pass · Slurm `312910`<br>Jittor Pass · PyTorch Pass · Slurm `304830` | Other configurations |
+| CPU | L1 · `e05f8d44` · `transformers_torch_trainer_basic.py`<br>`92efde5b` · Tiny BERT, synthetic text, two workers, three steps and a checkpoint<br>`2f78cfaa` · Tiny BERT, synthetic text, two workers, three steps and a checkpoint | Baseline L1 Fail<br>Pinned 92efde5b Tiny BERT Pass<br>2f78cfaa Tiny BERT Pass | Jittor Fail (`f453450f8a72`) · PyTorch Pass (`8b8334fce235`)<br>Jittor Pass (`add5fc0ba160`) · PyTorch Pass (`8b8334fce235`)<br>Jittor Pass (`844a53f970b4`) · PyTorch Pass (`8b8334fce235`) | Other configurations |
+| CUDA | L1 · `e05f8d44` · `transformers_torch_trainer_basic.py`<br>`92efde5b` · Tiny BERT, synthetic text, two workers, three steps and a checkpoint<br>`2f78cfaa` · Tiny BERT, synthetic text, two workers, three steps and a checkpoint | Baseline L1 Fail<br>Pinned 92efde5b Tiny BERT Pass<br>2f78cfaa Tiny BERT Pass | Jittor Fail (`83167f4b0789`) · PyTorch Pass (`9e5c9ce6f516`)<br>Jittor Pass (`8132f04b2fe7`) · PyTorch Pass (`9e5c9ce6f516`)<br>Jittor Pass (`7733f2bcb5c7`) · PyTorch Pass (`9e5c9ce6f516`) | Other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](offline-train.en.md) · `examples/train_transformers.py`
+
 
 [Official example](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/transformers)
 
@@ -182,10 +202,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | 4 CPUs, 1 Tune trial over `ray.data.range(10)`<br>L1 · `e05f8d44` · `key_concepts.py` | Pinned Partially verified<br>L1 Pass | L1 · both environments read each row 0–9 exactly once · Slurm `312910`<br>Jittor Pass (`259692`) · PyTorch Pass (`259692`) | Other configurations |
+| CPU | 4 CPUs, 1 Tune trial over `ray.data.range(10)`<br>L1 · `e05f8d44` · `key_concepts.py` | Pinned Partially verified<br>L1 Pass | L1 · both environments read each row 0–9 exactly once · jittor `3c84e86cda0c` · torch `a7937f354a09`<br>Jittor Pass (`578432308172`) · PyTorch Pass (`a56419ce246c`) | Other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/data/doc_code/key_concepts.py)
 
@@ -195,10 +218,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | Official split, scaling, imputation, custom transform and concatenation examples<br>L1 · `e05f8d44` · `preprocessors.py` | Pinned Partially verified<br>L1 Pass | L1 · 9/9 checks in both environments · Slurm `312910`<br>Jittor Pass (`258702`) · PyTorch Pass (`258702`) | XGBoost trainer section and other configurations |
+| CPU | Official split, scaling, imputation, custom transform and concatenation examples<br>L1 · `e05f8d44` · `preprocessors.py` | Pinned Partially verified<br>L1 Pass | L1 · 9/9 checks in both environments · jittor `c5aecb9ebb0e` · torch `842b528c51a2`<br>Jittor Pass (`2d1800362db6`) · PyTorch Pass (`18936994bb44`) | XGBoost trainer section and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/data/doc_code/preprocessors.py)
 
@@ -208,10 +234,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `quickstart.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `quickstart.py` | L1 Pass | Jittor Pass (`d07427fe2c7d`) · PyTorch Pass (`f04d90b1f836`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/quickstart.py)
 
@@ -221,10 +250,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `translator_example.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `translator_example.py` | L1 Pass | Jittor Pass (`258704`) · PyTorch Pass (`258704`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `translator_example.py` | L1 Pass | Jittor Pass (`cb3dca3e2ecb`) · PyTorch Pass (`78fc2ffad829`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `translator_example.py` | L1 Pass | Jittor Pass (`983f884a9fec`) · PyTorch Pass (`81811bc0dd9c`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](workflows.en.md) · `examples/run_workflow.py translate`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/transformers_example.py)
 
@@ -235,9 +267,12 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | — | Unverified | — | Other configurations |
-| CUDA | L1 · `e05f8d44` · `whisper_example.py` | L1 Pass† | Jittor Pass (`258704`) · PyTorch Pass (`261506`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `whisper_example.py` | L1 Pass† | Jittor Pass (`66b64fc93d76`) · PyTorch Pass (`d9dee123be13`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](workflows.en.md) · `examples/run_workflow.py whisper`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/whisper_example.py)
 
@@ -247,10 +282,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `batching_guide.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `batching_guide.py` | L1 Pass | Jittor Pass (`8bddd304a9ae`) · PyTorch Pass (`d7ea430cbe25`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/batching_guide.py)
 
@@ -260,10 +298,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `streaming_tutorial.py`<br>`92efde5b` · Tiny GPT-2, offline random weights, HTTP 200 and streamed response chunks, no quality check<br>`90c501d0` · Tiny GPT-2, offline random weights, HTTP 200 and streamed response chunks, no quality check<br>`2f78cfaa` · Tiny GPT-2, offline random weights, HTTP 200 and streamed response chunks, no quality check | Baseline L1 Pass<br>Pinned 92efde5b Tiny GPT-2 Pass<br>90c501d0 Tiny GPT-2 Pass<br>2f78cfaa Tiny GPT-2 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`)<br>Jittor Pass · PyTorch Pass · Slurm `312910`<br>Jittor Pass · PyTorch Pass · Slurm `305258`<br>Jittor Pass · PyTorch Pass · Slurm `304831` | Other configurations |
-| CUDA | L1 · `e05f8d44` · `streaming_tutorial.py`<br>`92efde5b` · Tiny GPT-2, offline random weights, HTTP 200 and streamed response chunks, no quality check<br>`90c501d0` · Tiny GPT-2, offline random weights, HTTP 200 and streamed response chunks, no quality check<br>`2f78cfaa` · Tiny GPT-2, offline random weights, HTTP 200 and streamed response chunks, no quality check | Baseline L1 Fail<br>Pinned 92efde5b Tiny GPT-2 Pass<br>90c501d0 Tiny GPT-2 Pass<br>2f78cfaa Tiny GPT-2 Fail | Jittor Fail (`258704`) · PyTorch Pass (`258704`)<br>Jittor Pass · PyTorch Pass · Slurm `312910`<br>Jittor Pass · PyTorch Pass · Slurm `305295`<br>Jittor Fail · PyTorch Pass · Slurm `304830` | Other configurations |
+| CPU | L1 · `e05f8d44` · `streaming_tutorial.py`<br>`92efde5b` · Tiny GPT-2, offline random weights, HTTP 200 and streamed response chunks, no quality check<br>`90c501d0` · Tiny GPT-2, offline random weights, HTTP 200 and streamed response chunks, no quality check<br>`2f78cfaa` · Tiny GPT-2, offline random weights, HTTP 200 and streamed response chunks, no quality check | Baseline L1 Pass<br>Pinned 92efde5b Tiny GPT-2 Pass<br>90c501d0 Tiny GPT-2 Pass<br>2f78cfaa Tiny GPT-2 Pass | Jittor Pass (`e9cd4f2b3c40`) · PyTorch Pass (`263e20e93217`)<br>Jittor Pass (`458fa9338e99`) · PyTorch Pass (`bebd12a322c7`)<br>Jittor Pass (`b067a27add8c`) · PyTorch Pass (`852d2d2ecc49`)<br>Jittor Pass (`14fa329c08c8`) · PyTorch Pass (`fa4d4cf3f8a9`) | Other configurations |
+| CUDA | L1 · `e05f8d44` · `streaming_tutorial.py`<br>`92efde5b` · Tiny GPT-2, offline random weights, HTTP 200 and streamed response chunks, no quality check<br>`90c501d0` · Tiny GPT-2, offline random weights, HTTP 200 and streamed response chunks, no quality check<br>`2f78cfaa` · Tiny GPT-2, offline random weights, HTTP 200 and streamed response chunks, no quality check | Baseline L1 Fail<br>Pinned 92efde5b Tiny GPT-2 Pass<br>90c501d0 Tiny GPT-2 Pass<br>2f78cfaa Tiny GPT-2 Fail | Jittor Fail (`3b383c9006c3`) · PyTorch Pass (`f0b9a930e430`)<br>Jittor Pass (`05c9e0479e3f`) · PyTorch Pass (`652f636ce7c1`)<br>Jittor Pass (`6e74d15f56e6`) · PyTorch Pass (`0ba148be6600`)<br>Jittor Fail (`f65809b97395`) · PyTorch Pass (`a51731712d85`) | Other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](workflows.en.md) · `examples/run_workflow.py stream`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/streaming_tutorial.py)
 
@@ -273,10 +314,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `huggingface_vit_batch_prediction.ipynb` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `huggingface_vit_batch_prediction.ipynb` | L1 Pass | Jittor Pass (`258704`) · PyTorch Pass (`258704`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `huggingface_vit_batch_prediction.ipynb` | L1 Pass | Jittor Pass (`bbd11efafc0a`) · PyTorch Pass (`767077ea19b8`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `huggingface_vit_batch_prediction.ipynb` | L1 Pass | Jittor Pass (`f13bd35f5ad4`) · PyTorch Pass (`de664fd3858f`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](ray-data-images.en.md) · `examples/ray_data_images.py classify`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/data/examples/pytorch_resnet_batch_prediction.ipynb)
 
@@ -286,10 +330,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `batch_inference_object_detection.ipynb`<br>`92efde5b` · 4 synthetic images, random weights, resize 64, Jittor vision ops<br>`2f78cfaa` · 4 synthetic images, random weights, resize 64, Jittor vision ops | Baseline L1 Fail<br>Pinned 92efde5b Offline detection Pass<br>2f78cfaa Offline detection Pass | Jittor Fail (`258702`) · PyTorch Pass (`258702`)<br>Jittor Pass · PyTorch Pass · Slurm `312910`<br>Jittor Pass · PyTorch Pass · Slurm `304831` | Other configurations |
-| CUDA | L1 · `e05f8d44` · `batch_inference_object_detection.ipynb`<br>`92efde5b` · 4 synthetic images, random weights, resize 64, Jittor vision ops<br>`2f78cfaa` · 4 synthetic images, random weights, resize 64, Jittor vision ops | Baseline L1 Fail<br>Pinned 92efde5b Offline detection Pass<br>2f78cfaa Offline detection Pass | Jittor Fail (`258704`) · PyTorch Pass (`258704`)<br>Jittor Pass · PyTorch Pass · Slurm `312910`<br>Jittor Pass · PyTorch Pass · Slurm `304830` | Other configurations |
+| CPU | L1 · `e05f8d44` · `batch_inference_object_detection.ipynb`<br>`92efde5b` · 4 synthetic images, random weights, resize 64, Jittor vision ops<br>`2f78cfaa` · 4 synthetic images, random weights, resize 64, Jittor vision ops | Baseline L1 Fail<br>Pinned 92efde5b Offline detection Pass<br>2f78cfaa Offline detection Pass | Jittor Fail (`1e77171ec52a`) · PyTorch Pass (`32c999dd4402`)<br>Jittor Pass (`1775a266d190`) · PyTorch Pass (`5d3c203a3a02`)<br>Jittor Pass (`12a022cdf800`) · PyTorch Pass (`15b21d0c3feb`) | Other configurations |
+| CUDA | L1 · `e05f8d44` · `batch_inference_object_detection.ipynb`<br>`92efde5b` · 4 synthetic images, random weights, resize 64, Jittor vision ops<br>`2f78cfaa` · 4 synthetic images, random weights, resize 64, Jittor vision ops | Baseline L1 Fail<br>Pinned 92efde5b Offline detection Pass<br>2f78cfaa Offline detection Pass | Jittor Fail (`2d7ad01281d0`) · PyTorch Pass (`656c2518449b`)<br>Jittor Pass (`46618987707d`) · PyTorch Pass (`28f7decb2368`)<br>Jittor Pass (`75ee899758bb`) · PyTorch Pass (`101596a8d5ba`) | Other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](quickstart.en.md#detection) · `examples/ray_data_detection.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/data/examples/batch_inference_object_detection.ipynb)
 
@@ -300,7 +347,7 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | — | Unverified | — | Other configurations |
-| CUDA | L1 · `e05f8d44` · `vllm_example.py` | L1 Blocked | Jittor Blocked (`258704`) · PyTorch Blocked (`258704`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `vllm_example.py` | L1 Blocked | Jittor Blocked (`27bf97ee03f3`) · PyTorch Blocked (`5b6bf1d0af8d`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -312,10 +359,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `distilbert.py`<br>`92efde5b` · Tiny DistilBERT, offline random weights, HTTP 200 and class label and score range, no quality check<br>`90c501d0` · Tiny DistilBERT, offline random weights, HTTP 200 and class label and score range, no quality check<br>`2f78cfaa` · Tiny DistilBERT, offline random weights, HTTP 200 and class label and score range, no quality check | Baseline L1 Pass<br>Pinned 92efde5b Tiny DistilBERT Pass<br>90c501d0 Tiny DistilBERT Pass<br>2f78cfaa Tiny DistilBERT Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`)<br>Jittor Pass · PyTorch Pass · Slurm `312910`<br>Jittor Pass · PyTorch Pass · Slurm `305258`<br>Jittor Pass · PyTorch Pass · Slurm `304831` | Other configurations |
-| CUDA | L1 · `e05f8d44` · `distilbert.py`<br>`92efde5b` · Tiny DistilBERT, offline random weights, HTTP 200 and class label and score range, no quality check<br>`90c501d0` · Tiny DistilBERT, offline random weights, HTTP 200 and class label and score range, no quality check<br>`2f78cfaa` · Tiny DistilBERT, offline random weights, HTTP 200 and class label and score range, no quality check | Baseline L1 Fail<br>Pinned 92efde5b Tiny DistilBERT Pass<br>90c501d0 Tiny DistilBERT Pass<br>2f78cfaa Tiny DistilBERT Fail | Jittor Fail (`258704`) · PyTorch Pass (`258704`)<br>Jittor Pass · PyTorch Pass · Slurm `312910`<br>Jittor Pass · PyTorch Pass · Slurm `305295`<br>Jittor Fail · PyTorch Pass · Slurm `304830` | Other configurations |
+| CPU | L1 · `e05f8d44` · `distilbert.py`<br>`92efde5b` · Tiny DistilBERT, offline random weights, HTTP 200 and class label and score range, no quality check<br>`90c501d0` · Tiny DistilBERT, offline random weights, HTTP 200 and class label and score range, no quality check<br>`2f78cfaa` · Tiny DistilBERT, offline random weights, HTTP 200 and class label and score range, no quality check | Baseline L1 Pass<br>Pinned 92efde5b Tiny DistilBERT Pass<br>90c501d0 Tiny DistilBERT Pass<br>2f78cfaa Tiny DistilBERT Pass | Jittor Pass (`f6b78cefdffc`) · PyTorch Pass (`bd37f15b9228`)<br>Jittor Pass (`960e76084257`) · PyTorch Pass (`783594747bd2`)<br>Jittor Pass (`001e1173e4da`) · PyTorch Pass (`a458c666135a`)<br>Jittor Pass (`7d5385d311fb`) · PyTorch Pass (`2eb2582f8c4c`) | Other configurations |
+| CUDA | L1 · `e05f8d44` · `distilbert.py`<br>`92efde5b` · Tiny DistilBERT, offline random weights, HTTP 200 and class label and score range, no quality check<br>`90c501d0` · Tiny DistilBERT, offline random weights, HTTP 200 and class label and score range, no quality check<br>`2f78cfaa` · Tiny DistilBERT, offline random weights, HTTP 200 and class label and score range, no quality check | Baseline L1 Fail<br>Pinned 92efde5b Tiny DistilBERT Pass<br>90c501d0 Tiny DistilBERT Pass<br>2f78cfaa Tiny DistilBERT Fail | Jittor Fail (`630f5f11f9d6`) · PyTorch Pass (`03a97b3b734d`)<br>Jittor Pass (`72d776cea0cb`) · PyTorch Pass (`1ae1e443a61a`)<br>Jittor Pass (`9960877bcf8f`) · PyTorch Pass (`6cf069a48afa`)<br>Jittor Fail (`5a21a7ff8d1e`) · PyTorch Pass (`d4069f9e5606`) | Other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](workflows.en.md) · `examples/run_workflow.py sentiment`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/distilbert.py)
 
@@ -325,10 +375,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `image_classifier_example.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `image_classifier_example.py` | L1 Pass | Jittor Pass (`258704`) · PyTorch Pass (`258704`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `image_classifier_example.py` | L1 Pass | Jittor Pass (`40e4ab5f7122`) · PyTorch Pass (`b510cea6e2c7`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `image_classifier_example.py` | L1 Pass | Jittor Pass (`23b56c69260d`) · PyTorch Pass (`e4355c43d8eb`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](workflows.en.md) · `examples/run_workflow.py vision`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/resnet50_example.py)
 
@@ -339,7 +392,7 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | — | Unverified | — | Other configurations |
-| CUDA | L1 · `e05f8d44` · `object_detection.py` | L1 Blocked | Jittor Blocked (`258704`) · PyTorch Blocked (`258704`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `object_detection.py` | L1 Blocked | Jittor Blocked (`1d695a37f862`) · PyTorch Blocked (`bc8ecc0484df`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -352,7 +405,7 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | — | Unverified | — | Other configurations |
-| CUDA | L1 · `e05f8d44` · `stable_diffusion.py` | L1 Fail | Jittor Fail (`258704`) · PyTorch Fail (`258704`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `stable_diffusion.py` | L1 Fail | Jittor Fail (`d5f5cad89ebc`) · PyTorch Fail (`94367b6bd3d4`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -364,10 +417,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `policy_inference_after_training.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `policy_inference_after_training.py` | L1 Pass | Jittor Pass (`dbacbf8bb038`) · PyTorch Pass (`91c3af4118e0`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/inference)
 
@@ -377,10 +433,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `async_hyperband_example.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `async_hyperband_example.py` | L1 Pass | Jittor Pass (`f44aafb9d053`) · PyTorch Pass (`201a6d46d0c0`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/async_hyperband_example.py)
 
@@ -390,10 +449,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `hyperband_example.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `hyperband_example.py` | L1 Pass | Jittor Pass (`04db8baa747b`) · PyTorch Pass (`b7d9924d021e`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/hyperband_example.py)
 
@@ -403,10 +465,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `optuna_example.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `optuna_example.py` | L1 Pass | Jittor Pass (`c40c3c70962d`) · PyTorch Pass (`caebd33c57a7`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/optuna_example.py)
 
@@ -416,10 +481,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `hyperopt_conditional_search_space_example.py` | L1 Pass | Jittor Pass (`260942`) · PyTorch Pass (`260942`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `hyperopt_conditional_search_space_example.py` | L1 Pass | Jittor Pass (`adbb4ac254c3`) · PyTorch Pass (`7f3d54f1f183`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/hyperopt_conditional_search_space_example.py)
 
@@ -429,10 +497,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `bayesopt_example.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `bayesopt_example.py` | L1 Pass | Jittor Pass (`016795bbed65`) · PyTorch Pass (`d9b499d3154e`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/bayesopt_example.py)
 
@@ -442,10 +513,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `ax_example.py`<br>`92efde5b` · Ax search, 10 trials<br>`5683a577` · Ax search, 10 trials<br>`2f78cfaa` · Ax search, 10 trials | Baseline L1 Fail<br>Pinned 92efde5b Ax search Fail<br>5683a577 Ax search Fail<br>2f78cfaa Ax search Fail | Jittor Fail (`261706`) · PyTorch Pass (`261706`)<br>Jittor Fail · PyTorch Pass · Slurm `312910`<br>Jittor Fail · PyTorch Pass · Slurm `306576`<br>Jittor Fail · PyTorch Pass · Slurm `304831` | Other configurations |
+| CPU | L1 · `e05f8d44` · `ax_example.py`<br>`92efde5b` · Ax search, 10 trials<br>`5683a577` · Ax search, 10 trials<br>`2f78cfaa` · Ax search, 10 trials<br>`c4d276d9` · Ax search, 10 trials | Baseline L1 Fail<br>Pinned 92efde5b Ax search Fail<br>5683a577 Ax search Fail<br>2f78cfaa Ax search Fail<br>c4d276d9 Ax search Pass | Jittor Fail (`3afe92b1dd4b`) · PyTorch Pass (`69ce2fb0f25b`)<br>Jittor Fail (`5c22a63ed4bd`) · PyTorch Pass (`1446bd55d733`)<br>Jittor Fail (`2e5bd748c6ad`) · PyTorch Pass (`a58c9f31a91c`)<br>Jittor Fail (`46e03e401c70`) · PyTorch Pass (`9b75426ee5cf`)<br>Jittor Pass (`016ca7667131`) · PyTorch Pass (`016ebaab145a`) | Other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/ax_example.py)
 
@@ -455,10 +529,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `bohb_example.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `bohb_example.py` | L1 Pass | Jittor Pass (`92674092dcc9`) · PyTorch Pass (`7bc2a1541f9d`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/bohb_example.py)
 
@@ -468,10 +545,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `nevergrad_example.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `nevergrad_example.py` | L1 Pass | Jittor Pass (`516b4fd2c2a9`) · PyTorch Pass (`e922bb593041`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/nevergrad_example.py)
 
@@ -481,10 +561,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `pbt_example.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `pbt_example.py` | L1 Pass | Jittor Pass (`90adbcbef4f4`) · PyTorch Pass (`5e008af0cc55`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/pbt_example.py)
 
@@ -494,10 +577,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `pb2_example.py` | L1 Pass | Jittor Pass (`261506`) · PyTorch Pass (`261506`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `pb2_example.py` | L1 Pass | Jittor Pass (`b09af87e7597`) · PyTorch Pass (`e965fd77d8d8`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/pb2_example.py)
 
@@ -507,10 +593,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `custom_func_checkpointing.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `custom_func_checkpointing.py` | L1 Pass | Jittor Pass (`ebc6884c0910`) · PyTorch Pass (`535352431b54`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/custom_func_checkpointing.py)
 
@@ -520,10 +609,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `logging_example.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `logging_example.py` | L1 Pass | Jittor Pass (`66f3762bb812`) · PyTorch Pass (`0b33adec9da5`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/logging_example.py)
 
@@ -533,10 +625,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `mlflow_example.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `mlflow_example.py` | L1 Pass | Jittor Pass (`a048f89c52e6`) · PyTorch Pass (`9637ef7c44c5`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/mlflow_example.py)
 
@@ -546,10 +641,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `accelerate_torch_trainer.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `accelerate_torch_trainer.py` | L1 Pass | Jittor Pass (`258704`) · PyTorch Pass (`258704`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `accelerate_torch_trainer.py` | L1 Pass | Jittor Pass (`2e559692ab85`) · PyTorch Pass (`5b1c0272c45d`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `accelerate_torch_trainer.py` | L1 Pass | Jittor Pass (`d3c3ad34fb9a`) · PyTorch Pass (`78985ec385c7`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](workflows.en.md) · `examples/run_workflow.py accelerate`
+
 
 [Official example](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/accelerate)
 
@@ -560,7 +658,7 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | — | Unverified | — | Other configurations |
-| CUDA | L1 · `e05f8d44` · `deepspeed_torch_trainer.py` | L1 Blocked | Jittor Blocked (`259195`) · PyTorch Pass (`261594`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `deepspeed_torch_trainer.py` | L1 Blocked | Jittor Blocked (`6dba2fae67e8`) · PyTorch Pass (`4d5be021234c`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -572,10 +670,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `custom_datasource_example.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `custom_datasource_example.py` | L1 Pass | Jittor Pass (`a9205cd46a66`) · PyTorch Pass (`f3b6773bf0f3`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](ray-data-images.en.md) · `examples/ray_data_images.py roundtrip`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/data/doc_code/custom_datasource_example.py)
 
@@ -585,7 +686,7 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `lightning_exp_tracking_wandb.py` | L1 Blocked | Jittor Blocked (`258702`) · PyTorch Blocked (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `lightning_exp_tracking_wandb.py` | L1 Blocked | Jittor Blocked (`fa6affd85410`) · PyTorch Blocked (`b4db30594efb`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
@@ -598,10 +699,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `lightning_exp_tracking_tensorboard.py`<br>`92efde5b` · Lightning TensorBoard, two CPU workers, 5 epochs<br>`5683a577` · Lightning TensorBoard, two CPU workers, 5 epochs<br>`2f78cfaa` · Lightning TensorBoard, two CPU workers, 5 epochs | Baseline L1 Fail<br>Pinned 92efde5b Two-worker training Pass<br>5683a577 Two-worker training Pass<br>2f78cfaa Two-worker training Fail | Jittor Fail (`261061`) · PyTorch Pass (`261061`)<br>Jittor Pass · PyTorch Pass · Slurm `312910`<br>Jittor Pass · PyTorch Pass · Slurm `306576`<br>Jittor Fail · PyTorch Pass · Slurm `304831` | Other configurations |
+| CPU | L1 · `e05f8d44` · `lightning_exp_tracking_tensorboard.py`<br>`92efde5b` · Lightning TensorBoard, two CPU workers, 5 epochs<br>`5683a577` · Lightning TensorBoard, two CPU workers, 5 epochs<br>`2f78cfaa` · Lightning TensorBoard, two CPU workers, 5 epochs | Baseline L1 Fail<br>Pinned 92efde5b Two-worker training Pass<br>5683a577 Two-worker training Pass<br>2f78cfaa Two-worker training Fail | Jittor Fail (`7aa8f9edca9f`) · PyTorch Pass (`9a21eae802eb`)<br>Jittor Pass (`ba23c85bbdc3`) · PyTorch Pass (`631d39d564f6`)<br>Jittor Pass (`1d074b285332`) · PyTorch Pass (`37920425fb6a`)<br>Jittor Fail (`da7dbf84ee01`) · PyTorch Pass (`228afb89e416`) | Other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](quickstart.en.md#lightning) · `examples/lightning_tensorboard.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/experiment_tracking/lightning_exp_tracking_tensorboard.py)
 
@@ -611,7 +715,7 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `lightning_exp_tracking_comet.py` | L1 Blocked | Jittor Blocked (`258702`) · PyTorch Blocked (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `lightning_exp_tracking_comet.py` | L1 Blocked | Jittor Blocked (`2e504413bd3f`) · PyTorch Blocked (`bc07d12bbdf3`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
@@ -624,10 +728,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `custom_trainer.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `custom_trainer.py` | L1 Pass | Jittor Pass (`887751e76f3f`) · PyTorch Pass (`57efed85cf66`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/air/examples/custom_trainer.py)
 
@@ -637,10 +744,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `multiplexed.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `multiplexed.py` | L1 Pass | Jittor Pass (`6961373a70dc`) · PyTorch Pass (`0fa9b84762c1`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](workflows.en.md) · `examples/run_workflow.py multiplex`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/multiplexed.py)
 
@@ -650,10 +760,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `fastapi_example.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `fastapi_example.py` | L1 Pass | Jittor Pass (`baee1ee87fa0`) · PyTorch Pass (`a722728096c9`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/fastapi_example.py)
 
@@ -663,10 +776,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `gradio-integration.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `gradio-integration.py` | L1 Pass | Jittor Pass (`c5bf0e8e78e1`) · PyTorch Pass (`ef17a5db59ef`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](workflows.en.md) · `examples/run_workflow.py gradio`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/gradio-integration.py)
 
@@ -676,10 +792,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `http_guide.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `http_guide.py` | L1 Pass | Jittor Pass (`f7f2b84b141c`) · PyTorch Pass (`b0144361f81d`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/http_guide/http_guide.py)
 
@@ -689,10 +808,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `streaming_example.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `streaming_example.py` | L1 Pass | Jittor Pass (`f0c6ec1e26ea`) · PyTorch Pass (`05a6f19baeca`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/http_guide/streaming_example.py)
 
@@ -702,10 +824,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `websockets_example.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `websockets_example.py` | L1 Pass | Jittor Pass (`73b532777ef9`) · PyTorch Pass (`02d207b70560`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/http_guide/websockets_example.py)
 
@@ -715,10 +840,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `grpc_guide.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `grpc_guide.py` | L1 Pass | Jittor Pass (`e9dc100ccf3d`) · PyTorch Pass (`f9f720c95886`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](workflows.en.md) · `examples/run_workflow.py protobuf`
+
 
 [Official example](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/grpc_proxy)
 
@@ -728,10 +856,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `chaining_example.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `chaining_example.py` | L1 Pass | Jittor Pass (`1b6f170014e5`) · PyTorch Pass (`7b9850ec9e32`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/model_composition)
 
@@ -741,10 +872,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `app_builder.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `app_builder.py` | L1 Pass | Jittor Pass (`f4d46401e617`) · PyTorch Pass (`9fe52c853824`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/app_builder.py)
 
@@ -754,10 +888,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `model_deployment.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `model_deployment.py` | L1 Pass | Jittor Pass (`090db81d9399`) · PyTorch Pass (`f1d79c2dc65f`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/configure_serve_deployment)
 
@@ -767,10 +904,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `autoscale_model_comp_example.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `autoscale_model_comp_example.py` | L1 Pass | Jittor Pass (`8d57fb41c48c`) · PyTorch Pass (`9f3abc7a114f`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/autoscale_model_comp_example.py)
 
@@ -780,10 +920,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `custom_request_router_app.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `custom_request_router_app.py` | L1 Pass | Jittor Pass (`df35bc097779`) · PyTorch Pass (`b0336fdf1dc8`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/custom_request_router_app.py)
 
@@ -793,10 +936,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `load_shedding.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `load_shedding.py` | L1 Pass | Jittor Pass (`f43b31686590`) · PyTorch Pass (`c86d1e0a1f1b`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/load_shedding.py)
 
@@ -806,10 +952,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `requests_best_practices.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `requests_best_practices.py` | L1 Pass | Jittor Pass (`604b76840d81`) · PyTorch Pass (`6b3f6d25c60d`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/requests_best_practices.py)
 
@@ -819,10 +968,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `sleepy_pid.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `sleepy_pid.py` | L1 Pass | Jittor Pass (`97e5ba4f7d75`) · PyTorch Pass (`bbb88b9cdc55`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](workflows.en.md) · `examples/run_workflow.py redeploy`
+
 
 [Official example](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/fault_tolerance)
 
@@ -832,10 +984,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `custom_metric_snippet.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `custom_metric_snippet.py` | L1 Pass | Jittor Pass (`4e35d33638a6`) · PyTorch Pass (`184d066f359f`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/monitoring)
 
@@ -845,10 +1000,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `varying_deps.py` | L1 Pass | Jittor Pass (`260942`) · PyTorch Pass (`260942`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `varying_deps.py` | L1 Pass | Jittor Pass (`3b9085f35ee2`) · PyTorch Pass (`3b00df350178`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/varying_deps.py)
 
@@ -858,10 +1016,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `text_ml.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `text_ml.py` | L1 Pass | Jittor Pass (`258704`) · PyTorch Pass (`258704`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `text_ml.py` | L1 Pass | Jittor Pass (`abe94ce4557b`) · PyTorch Pass (`1b27a86ca077`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `text_ml.py` | L1 Pass | Jittor Pass (`6fd821ca7cca`) · PyTorch Pass (`44535c0487f9`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](workflows.en.md) · `examples/run_workflow.py summarize`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/production_guide/text_ml.py)
 
@@ -871,7 +1032,7 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `run_tune.py` | L1 Fail | Jittor Fail (`260942`) · PyTorch Fail (`260942`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `run_tune.py` | L1 Fail | Jittor Fail (`665125871f93`) · PyTorch Fail (`b484484f1ec8`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
@@ -884,10 +1045,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `custom_metrics_in_algorithm_training_step.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `custom_metrics_in_algorithm_training_step.py` | L1 Pass | Jittor Pass (`258704`) · PyTorch Pass (`258704`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `custom_metrics_in_algorithm_training_step.py` | L1 Pass | Jittor Pass (`df98df89dfeb`) · PyTorch Pass (`09e48f596fec`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `custom_metrics_in_algorithm_training_step.py` | L1 Pass | Jittor Pass (`87c08b407adf`) · PyTorch Pass (`46c5d2aa9823`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/metrics)
 
@@ -897,10 +1061,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `checkpoint_by_custom_criteria.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `checkpoint_by_custom_criteria.py` | L1 Pass | Jittor Pass (`dfaf847b72af`) · PyTorch Pass (`6f5bdd7064fa`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/checkpoints/continue_training_from_checkpoint.py)
 
@@ -910,7 +1077,7 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `onnx_torch_lstm.py` | L1 Fail | Jittor Fail (`258702`) · PyTorch Fail (`261506`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `onnx_torch_lstm.py` | L1 Fail | Jittor Fail (`69ddd018a97f`) · PyTorch Fail (`8f5de9be7e1d`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
@@ -923,10 +1090,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `custom_gym_env.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `custom_gym_env.py` | L1 Pass | Jittor Pass (`258704`) · PyTorch Pass (`258704`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `custom_gym_env.py` | L1 Pass | Jittor Pass (`c5b5abdbb272`) · PyTorch Pass (`61c2272bbe8a`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `custom_gym_env.py` | L1 Pass | Jittor Pass (`ddc3af96d069`) · PyTorch Pass (`4f9af2f6c02e`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/envs/custom_gym_env.py)
 
@@ -936,10 +1106,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `env_rendering_and_recording.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `env_rendering_and_recording.py` | L1 Pass | Jittor Pass (`258704`) · PyTorch Pass (`258704`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `env_rendering_and_recording.py` | L1 Pass | Jittor Pass (`7a2e94bf6f49`) · PyTorch Pass (`5525594040ec`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `env_rendering_and_recording.py` | L1 Pass | Jittor Pass (`d036b73732ae`) · PyTorch Pass (`73cf292d2eea`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/envs/env_rendering_and_recording.py)
 
@@ -949,10 +1122,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `async_gym_env_vectorization.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `async_gym_env_vectorization.py` | L1 Pass | Jittor Pass (`258704`) · PyTorch Pass (`258704`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `async_gym_env_vectorization.py` | L1 Pass | Jittor Pass (`02454b6613ce`) · PyTorch Pass (`ec20275ed7db`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `async_gym_env_vectorization.py` | L1 Pass | Jittor Pass (`9a3b816714cf`) · PyTorch Pass (`2e6e075a5c60`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/envs/async_gym_env_vectorization.py)
 
@@ -962,10 +1138,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `agents_act_in_sequence.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `agents_act_in_sequence.py` | L1 Pass | Jittor Pass (`258704`) · PyTorch Pass (`258704`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `agents_act_in_sequence.py` | L1 Pass | Jittor Pass (`5b9400c5da9e`) · PyTorch Pass (`6ffcb1f03061`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `agents_act_in_sequence.py` | L1 Pass | Jittor Pass (`f254aa4a130a`) · PyTorch Pass (`910da7acad47`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/envs/agents_act_in_sequence.py)
 
@@ -975,10 +1154,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `env_w_protobuf_observations.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `env_w_protobuf_observations.py` | L1 Pass | Jittor Pass (`258704`) · PyTorch Pass (`258704`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `env_w_protobuf_observations.py` | L1 Pass | Jittor Pass (`3ca4abb9a996`) · PyTorch Pass (`f2d6aa0e6933`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `env_w_protobuf_observations.py` | L1 Pass | Jittor Pass (`948dedcbbc5b`) · PyTorch Pass (`038360ab4da0`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/envs/env_w_protobuf_observations.py)
 
@@ -988,8 +1170,8 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `env_connecting_to_rllib_w_tcp_client.py` | L1 Incomplete | Jittor Incomplete (`258702`) · PyTorch Incomplete (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `env_connecting_to_rllib_w_tcp_client.py` | L1 Incomplete | Jittor Incomplete (`258704`) · PyTorch Incomplete (`258704`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `env_connecting_to_rllib_w_tcp_client.py` | L1 Incomplete | Jittor Incomplete (`39cbebe25235`) · PyTorch Incomplete (`3e73756b6107`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `env_connecting_to_rllib_w_tcp_client.py` | L1 Incomplete | Jittor Incomplete (`03bf7776400c`) · PyTorch Incomplete (`1e9f34b17670`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -1001,7 +1183,7 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `unity3d_env_local.py` | L1 Blocked | Jittor Blocked (`258702`) · PyTorch Blocked (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `unity3d_env_local.py` | L1 Blocked | Jittor Blocked (`6409a1e91015`) · PyTorch Blocked (`013a502d83f6`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
@@ -1014,10 +1196,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `bandit_envs_recommender_system.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `bandit_envs_recommender_system.py` | L1 Pass | Jittor Pass (`a378356338f2`) · PyTorch Pass (`3ec28178856c`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/envs/classes/multi_agent/bandit_envs_recommender_system.py)
 
@@ -1027,10 +1212,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `custom_lstm_rl_module.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `custom_lstm_rl_module.py` | L1 Pass | Jittor Pass (`258704`) · PyTorch Pass (`258704`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `custom_lstm_rl_module.py` | L1 Pass | Jittor Pass (`9bca3e660e05`) · PyTorch Pass (`ebe27e7063b7`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `custom_lstm_rl_module.py` | L1 Pass | Jittor Pass (`a1b87dbd6bc9`) · PyTorch Pass (`b3ad159ca1ce`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/rl_modules/custom_cnn_rl_module.py)
 
@@ -1040,10 +1228,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `action_masking_rl_module.py`<br>`92efde5b` · Explicit ReLU in Torch model settings<br>`2f78cfaa` · Representative<br>`2f78cfaa` · Explicit ReLU in Torch model settings | Baseline L1 Fail<br>Pinned 92efde5b Explicit activation Pass<br>2f78cfaa Representative Fail<br>2f78cfaa Explicit activation Pass | Jittor Fail (`258702`) · PyTorch Pass (`258702`)<br>Jittor Pass · PyTorch Pass · Slurm `312910`<br>Jittor Fail · PyTorch Pass · Slurm `304831`<br>Jittor Pass · PyTorch Pass · Slurm `304845` | Other configurations |
-| CUDA | L1 · `e05f8d44` · `action_masking_rl_module.py`<br>`92efde5b` · Explicit ReLU in Torch model settings<br>`2f78cfaa` · Representative<br>`2f78cfaa` · Explicit ReLU in Torch model settings | Baseline L1 Fail<br>Pinned 92efde5b Explicit activation Pass<br>2f78cfaa Representative Fail<br>2f78cfaa Explicit activation Pass | Jittor Fail (`258704`) · PyTorch Pass (`258704`)<br>Jittor Pass · PyTorch Pass · Slurm `312910`<br>Jittor Fail · PyTorch Pass · Slurm `304830`<br>Jittor Pass · PyTorch Pass · Slurm `304963` | Other configurations |
+| CPU | L1 · `e05f8d44` · `action_masking_rl_module.py`<br>`92efde5b` · Explicit ReLU in Torch model settings<br>`2f78cfaa` · Representative<br>`2f78cfaa` · Explicit ReLU in Torch model settings | Baseline L1 Fail<br>Pinned 92efde5b Explicit activation Pass<br>2f78cfaa Representative Fail<br>2f78cfaa Explicit activation Pass | Jittor Fail (`e523fc2947fe`) · PyTorch Pass (`e57f8704b271`)<br>Jittor Pass (`f2e190da6653`) · PyTorch Pass (`1fa1b3c901ed`)<br>Jittor Fail (`c6afa07fdfc1`) · PyTorch Pass (`bed537d53983`)<br>Jittor Pass (`b6a499096503`) · PyTorch Pass (`db8bf3fd5c58`) | Other configurations |
+| CUDA | L1 · `e05f8d44` · `action_masking_rl_module.py`<br>`92efde5b` · Explicit ReLU in Torch model settings<br>`2f78cfaa` · Representative<br>`2f78cfaa` · Explicit ReLU in Torch model settings | Baseline L1 Fail<br>Pinned 92efde5b Explicit activation Pass<br>2f78cfaa Representative Fail<br>2f78cfaa Explicit activation Pass | Jittor Fail (`70c2b947084e`) · PyTorch Pass (`cdcd8fcd811d`)<br>Jittor Pass (`ed4235f3f083`) · PyTorch Pass (`e13547465941`)<br>Jittor Fail (`622284f9b3c5`) · PyTorch Pass (`c5d2356a6c39`)<br>Jittor Pass (`84b6e755df63`) · PyTorch Pass (`e949eb01934d`) | Other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](rllib-config.en.md#activations) · `action_masking_rl_module.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/rl_modules/action_masking_rl_module.py)
 
@@ -1053,10 +1244,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `migrate_modelv2_to_new_api_stack_by_config.py`<br>`92efde5b` · Policy migration, return threshold 350<br>`5683a577` · Policy migration, return threshold 350<br>`2f78cfaa` · Policy migration, return threshold 350 | Baseline L1 Fail<br>Pinned 92efde5b Policy migration Fail<br>5683a577 Policy migration Fail<br>2f78cfaa Policy migration Fail | Jittor Fail (`258702`) · PyTorch Pass (`258702`)<br>Jittor Fail · PyTorch Pass · Slurm `312910`<br>Jittor Fail · PyTorch Pass · Slurm `306733`<br>Jittor Fail · PyTorch Pass · Slurm `304831` | Other configurations |
+| CPU | L1 · `e05f8d44` · `migrate_modelv2_to_new_api_stack_by_config.py`<br>`92efde5b` · Policy migration, return threshold 350<br>`5683a577` · Policy migration, return threshold 350<br>`2f78cfaa` · Policy migration, return threshold 350<br>`c4d276d9` · Policy migration, return threshold 350 | Baseline L1 Fail<br>Pinned 92efde5b Policy migration Fail<br>5683a577 Policy migration Fail<br>2f78cfaa Policy migration Fail<br>c4d276d9 Policy migration Pass | Jittor Fail (`9482ef856d99`) · PyTorch Pass (`08ea24a78083`)<br>Jittor Fail (`ae03408dd5fb`) · PyTorch Pass (`0d7873f1edb0`)<br>Jittor Fail (`efc5c71b333e`) · PyTorch Pass (`32d5bbade7d1`)<br>Jittor Fail (`db25d1512c13`) · PyTorch Pass (`f437ccb86875`)<br>Jittor Pass (`3a9e031efb8f`) · PyTorch Pass (`a81e8a3b2310`) | Other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/rl_modules/migrate_modelv2_to_new_api_stack_by_config.py)
 
@@ -1066,10 +1260,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `pretraining_single_agent_training_multi_agent.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `pretraining_single_agent_training_multi_agent.py` | L1 Pass | Jittor Pass (`89cb95a30a7f`) · PyTorch Pass (`df1617aee951`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/rl_modules/pretraining_single_agent_training_multi_agent.py)
 
@@ -1079,10 +1276,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `single_agent_observation_preprocessor.py`<br>`92efde5b` · Representative<br>`90c501d0` · Representative<br>`2f78cfaa` · Representative | Baseline L1 Fail<br>Pinned 92efde5b Representative Pass<br>90c501d0 Representative Pass<br>2f78cfaa Representative Fail | Jittor Fail (`258702`) · PyTorch Pass (`258702`)<br>Jittor Pass · PyTorch Pass · Slurm `312910`<br>Jittor Pass · PyTorch Pass · Slurm `305258`<br>Jittor Fail · PyTorch Pass · Slurm `304831` | Other configurations |
-| CUDA | L1 · `e05f8d44` · `single_agent_observation_preprocessor.py`<br>`92efde5b` · Representative<br>`90c501d0` · Representative<br>`2f78cfaa` · Representative | Baseline L1 Fail<br>Pinned 92efde5b Representative Pass<br>90c501d0 Representative Pass<br>2f78cfaa Representative Fail | Jittor Fail (`258704`) · PyTorch Pass (`258704`)<br>Jittor Pass · PyTorch Pass · Slurm `312910`<br>Jittor Pass · PyTorch Pass · Slurm `305295`<br>Jittor Fail · PyTorch Pass · Slurm `304830` | Other configurations |
+| CPU | L1 · `e05f8d44` · `single_agent_observation_preprocessor.py`<br>`92efde5b` · Representative<br>`90c501d0` · Representative<br>`2f78cfaa` · Representative | Baseline L1 Fail<br>Pinned 92efde5b Representative Pass<br>90c501d0 Representative Pass<br>2f78cfaa Representative Fail | Jittor Fail (`f8b9b9f7887c`) · PyTorch Pass (`313feb7fcdda`)<br>Jittor Pass (`67b5fdebabdf`) · PyTorch Pass (`e20c7aa4ac5a`)<br>Jittor Pass (`fc1d9574054e`) · PyTorch Pass (`6d3f9fa228cf`)<br>Jittor Fail (`3a6be50d3546`) · PyTorch Pass (`ddd77d5ab75c`) | Other configurations |
+| CUDA | L1 · `e05f8d44` · `single_agent_observation_preprocessor.py`<br>`92efde5b` · Representative<br>`90c501d0` · Representative<br>`2f78cfaa` · Representative | Baseline L1 Fail<br>Pinned 92efde5b Representative Pass<br>90c501d0 Representative Pass<br>2f78cfaa Representative Fail | Jittor Fail (`4b144e480c4f`) · PyTorch Pass (`74b2327c6992`)<br>Jittor Pass (`de2c42d32140`) · PyTorch Pass (`d4cb8f1a35df`)<br>Jittor Pass (`4a45163c9eaf`) · PyTorch Pass (`115ab7790113`)<br>Jittor Fail (`8512003a2957`) · PyTorch Pass (`1698623b231a`) | Other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/connectors/single_agent_observation_preprocessor.py)
 
@@ -1092,10 +1292,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `flatten_observations_dict_space.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `flatten_observations_dict_space.py` | L1 Pass | Jittor Pass (`258704`) · PyTorch Pass (`258704`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `flatten_observations_dict_space.py` | L1 Pass | Jittor Pass (`0048618998a9`) · PyTorch Pass (`eed3416285e4`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `flatten_observations_dict_space.py` | L1 Pass | Jittor Pass (`2d211df7eaea`) · PyTorch Pass (`13fb76247680`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/connectors/flatten_observations_dict_space.py)
 
@@ -1105,10 +1308,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `frame_stacking.py`<br>`92efde5b` · Explicit ReLU in Torch model settings<br>`2f78cfaa` · Representative<br>`2f78cfaa` · Explicit ReLU in Torch model settings | Baseline L1 Fail<br>Pinned 92efde5b Explicit activation Pass<br>2f78cfaa Representative Fail<br>2f78cfaa Explicit activation Pass | Jittor Fail (`258702`) · PyTorch Pass (`258702`)<br>Jittor Pass · PyTorch Pass · Slurm `312910`<br>Jittor Fail · PyTorch Pass · Slurm `304831`<br>Jittor Pass · PyTorch Pass · Slurm `304845` | Other configurations |
-| CUDA | L1 · `e05f8d44` · `frame_stacking.py`<br>`92efde5b` · Explicit ReLU in Torch model settings<br>`2f78cfaa` · Representative<br>`2f78cfaa` · Explicit ReLU in Torch model settings | Baseline L1 Fail<br>Pinned 92efde5b Explicit activation Pass<br>2f78cfaa Representative Fail<br>2f78cfaa Explicit activation Pass | Jittor Fail (`258704`) · PyTorch Pass (`258704`)<br>Jittor Pass · PyTorch Pass · Slurm `312910`<br>Jittor Fail · PyTorch Pass · Slurm `304830`<br>Jittor Pass · PyTorch Pass · Slurm `304963` | Other configurations |
+| CPU | L1 · `e05f8d44` · `frame_stacking.py`<br>`92efde5b` · Explicit ReLU in Torch model settings<br>`2f78cfaa` · Representative<br>`2f78cfaa` · Explicit ReLU in Torch model settings | Baseline L1 Fail<br>Pinned 92efde5b Explicit activation Pass<br>2f78cfaa Representative Fail<br>2f78cfaa Explicit activation Pass | Jittor Fail (`0d8d3d14b879`) · PyTorch Pass (`a83c740b9731`)<br>Jittor Pass (`25a383f4b67b`) · PyTorch Pass (`6c8bfaf308d7`)<br>Jittor Fail (`7aec72b443b9`) · PyTorch Pass (`9388b645316c`)<br>Jittor Pass (`76d305fac5ce`) · PyTorch Pass (`9df162b845fb`) | Other configurations |
+| CUDA | L1 · `e05f8d44` · `frame_stacking.py`<br>`92efde5b` · Explicit ReLU in Torch model settings<br>`2f78cfaa` · Representative<br>`2f78cfaa` · Explicit ReLU in Torch model settings | Baseline L1 Fail<br>Pinned 92efde5b Explicit activation Pass<br>2f78cfaa Representative Fail<br>2f78cfaa Explicit activation Pass | Jittor Fail (`d18d36507f04`) · PyTorch Pass (`785515d9d6ff`)<br>Jittor Pass (`ecad70c46331`) · PyTorch Pass (`dc6b49b64232`)<br>Jittor Fail (`5b78366e230e`) · PyTorch Pass (`ac09aa035edd`)<br>Jittor Pass (`b932f90a85d2`) · PyTorch Pass (`805f151f2fc9`) | Other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](rllib-config.en.md#activations) · `frame_stacking.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/connectors/frame_stacking.py)
 
@@ -1118,10 +1324,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `mean_std_filtering.py`<br>`92efde5b` · Explicit ReLU in Torch model settings<br>`2f78cfaa` · Representative<br>`2f78cfaa` · Explicit ReLU in Torch model settings | Baseline L1 Fail<br>Pinned 92efde5b Explicit activation Pass<br>2f78cfaa Representative Fail<br>2f78cfaa Explicit activation Pass | Jittor Fail (`258702`) · PyTorch Pass (`258702`)<br>Jittor Pass · PyTorch Pass · Slurm `312910`<br>Jittor Fail · PyTorch Pass · Slurm `304831`<br>Jittor Pass · PyTorch Pass · Slurm `304845` | Other configurations |
-| CUDA | L1 · `e05f8d44` · `mean_std_filtering.py`<br>`92efde5b` · Explicit ReLU in Torch model settings<br>`2f78cfaa` · Representative<br>`2f78cfaa` · Explicit ReLU in Torch model settings | Baseline L1 Fail<br>Pinned 92efde5b Explicit activation Pass<br>2f78cfaa Representative Fail<br>2f78cfaa Explicit activation Pass | Jittor Fail (`258704`) · PyTorch Pass (`258704`)<br>Jittor Pass · PyTorch Pass · Slurm `312910`<br>Jittor Fail · PyTorch Pass · Slurm `304830`<br>Jittor Pass · PyTorch Pass · Slurm `304963` | Other configurations |
+| CPU | L1 · `e05f8d44` · `mean_std_filtering.py`<br>`92efde5b` · Explicit ReLU in Torch model settings<br>`2f78cfaa` · Representative<br>`2f78cfaa` · Explicit ReLU in Torch model settings | Baseline L1 Fail<br>Pinned 92efde5b Explicit activation Pass<br>2f78cfaa Representative Fail<br>2f78cfaa Explicit activation Pass | Jittor Fail (`c5f66332a56e`) · PyTorch Pass (`5af8877e41f9`)<br>Jittor Pass (`9c60b0b1db1c`) · PyTorch Pass (`a9110a312c63`)<br>Jittor Fail (`f1ea6f926eea`) · PyTorch Pass (`1fabd4dc266e`)<br>Jittor Pass (`238a71c14fc5`) · PyTorch Pass (`1879efac3af0`) | Other configurations |
+| CUDA | L1 · `e05f8d44` · `mean_std_filtering.py`<br>`92efde5b` · Explicit ReLU in Torch model settings<br>`2f78cfaa` · Representative<br>`2f78cfaa` · Explicit ReLU in Torch model settings | Baseline L1 Fail<br>Pinned 92efde5b Explicit activation Pass<br>2f78cfaa Representative Fail<br>2f78cfaa Explicit activation Pass | Jittor Fail (`3dfd73a47dec`) · PyTorch Pass (`cf1fefcff2d5`)<br>Jittor Pass (`57e87ee14cc4`) · PyTorch Pass (`03cace0344dc`)<br>Jittor Fail (`98af2102050d`) · PyTorch Pass (`d666d2bab8e6`)<br>Jittor Pass (`c6a9e6750850`) · PyTorch Pass (`7f0268c1ab12`) | Other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](rllib-config.en.md#activations) · `mean_std_filtering.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/connectors/mean_std_filtering.py)
 
@@ -1131,10 +1340,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `prev_actions_prev_rewards.py`<br>`92efde5b` · Representative<br>`90c501d0` · Representative<br>`2f78cfaa` · Representative | Baseline L1 Fail<br>Pinned 92efde5b Representative Pass<br>90c501d0 Representative Pass<br>2f78cfaa Representative Fail | Jittor Fail (`258702`) · PyTorch Pass (`258702`)<br>Jittor Pass · PyTorch Pass · Slurm `312910`<br>Jittor Pass · PyTorch Pass · Slurm `305258`<br>Jittor Fail · PyTorch Pass · Slurm `304831` | Other configurations |
-| CUDA | L1 · `e05f8d44` · `prev_actions_prev_rewards.py`<br>`92efde5b` · Representative<br>`90c501d0` · Representative<br>`2f78cfaa` · Representative | Baseline L1 Fail<br>Pinned 92efde5b Representative Pass<br>90c501d0 Representative Pass<br>2f78cfaa Representative Fail | Jittor Fail (`258704`) · PyTorch Pass (`258704`)<br>Jittor Pass · PyTorch Pass · Slurm `312910`<br>Jittor Pass · PyTorch Pass · Slurm `305295`<br>Jittor Fail · PyTorch Pass · Slurm `304830` | Other configurations |
+| CPU | L1 · `e05f8d44` · `prev_actions_prev_rewards.py`<br>`92efde5b` · Representative<br>`90c501d0` · Representative<br>`2f78cfaa` · Representative | Baseline L1 Fail<br>Pinned 92efde5b Representative Pass<br>90c501d0 Representative Pass<br>2f78cfaa Representative Fail | Jittor Fail (`2feddcdb8121`) · PyTorch Pass (`2e7f4f79b779`)<br>Jittor Pass (`a9cf497b50af`) · PyTorch Pass (`6981b4fb600d`)<br>Jittor Pass (`dfb349ec0d79`) · PyTorch Pass (`a055b34f7c57`)<br>Jittor Fail (`1a93b78573a1`) · PyTorch Pass (`4beafedae740`) | Other configurations |
+| CUDA | L1 · `e05f8d44` · `prev_actions_prev_rewards.py`<br>`92efde5b` · Representative<br>`90c501d0` · Representative<br>`2f78cfaa` · Representative | Baseline L1 Fail<br>Pinned 92efde5b Representative Pass<br>90c501d0 Representative Pass<br>2f78cfaa Representative Fail | Jittor Fail (`37a6ada63c2f`) · PyTorch Pass (`7f6249cc4ee1`)<br>Jittor Pass (`f483669ca478`) · PyTorch Pass (`b74eed4bab7c`)<br>Jittor Pass (`2add00e92877`) · PyTorch Pass (`2dd8331259f0`)<br>Jittor Fail (`21bb903667ee`) · PyTorch Pass (`7a4214a9c140`) | Other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/connectors/prev_actions_prev_rewards.py)
 
@@ -1144,10 +1356,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `custom_evaluation.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `custom_evaluation.py` | L1 Pass | Jittor Pass (`258704`) · PyTorch Pass (`258704`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `custom_evaluation.py` | L1 Pass | Jittor Pass (`e17a764c4138`) · PyTorch Pass (`71259dc2f69d`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `custom_evaluation.py` | L1 Pass | Jittor Pass (`bc8a43008021`) · PyTorch Pass (`a1c96d970cd4`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/evaluation/custom_evaluation.py)
 
@@ -1157,10 +1372,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `evaluation_parallel_to_training.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `evaluation_parallel_to_training.py` | L1 Pass | Jittor Pass (`258704`) · PyTorch Pass (`258704`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `evaluation_parallel_to_training.py` | L1 Pass | Jittor Pass (`421a7289424d`) · PyTorch Pass (`b03d803d90cb`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `evaluation_parallel_to_training.py` | L1 Pass | Jittor Pass (`11b640e18f34`) · PyTorch Pass (`bbe72cc40888`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/evaluation/evaluation_parallel_to_training.py)
 
@@ -1170,8 +1388,8 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `deterministic_sampling_and_training.py` | L1 Fail | Jittor Fail (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `deterministic_sampling_and_training.py` | L1 Pass | Jittor Pass (`258704`) · PyTorch Pass (`258704`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `deterministic_sampling_and_training.py` | L1 Fail | Jittor Fail (`a0da276fe3ca`) · PyTorch Pass (`b1fdb6fc4141`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `deterministic_sampling_and_training.py` | L1 Pass | Jittor Pass (`83a2bdbc174b`) · PyTorch Pass (`ccbd478faec8`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -1183,7 +1401,7 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `ppo_load_rl_modules.py` | L1 Fail | Jittor Fail (`258702`) · PyTorch Fail (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `ppo_load_rl_modules.py` | L1 Fail | Jittor Fail (`41a7886f15ce`) · PyTorch Fail (`c6a7e8c8f6d5`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
@@ -1196,10 +1414,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `ppo_with_custom_loss_fn.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `ppo_with_custom_loss_fn.py` | L1 Pass | Jittor Pass (`258704`) · PyTorch Pass (`258704`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `ppo_with_custom_loss_fn.py` | L1 Pass | Jittor Pass (`a49b7ad6d68a`) · PyTorch Pass (`f5173a94e400`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `ppo_with_custom_loss_fn.py` | L1 Pass | Jittor Pass (`e697979c2ece`) · PyTorch Pass (`74847078c8ba`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/learners/ppo_with_custom_loss_fn.py)
 
@@ -1209,10 +1430,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `ppo_with_torch_lr_schedulers.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `ppo_with_torch_lr_schedulers.py` | L1 Pass | Jittor Pass (`258704`) · PyTorch Pass (`258704`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `ppo_with_torch_lr_schedulers.py` | L1 Pass | Jittor Pass (`e8bdebd58831`) · PyTorch Pass (`2bc0cf6a70cd`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `ppo_with_torch_lr_schedulers.py` | L1 Pass | Jittor Pass (`57acea7cc200`) · PyTorch Pass (`ee2584956403`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/learners/ppo_with_torch_lr_schedulers.py)
 
@@ -1222,10 +1446,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `separate_vf_lr_and_optimizer.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `separate_vf_lr_and_optimizer.py` | L1 Pass | Jittor Pass (`258704`) · PyTorch Pass (`258704`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `separate_vf_lr_and_optimizer.py` | L1 Pass | Jittor Pass (`d94482acf908`) · PyTorch Pass (`c12740e77d4c`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `separate_vf_lr_and_optimizer.py` | L1 Pass | Jittor Pass (`3ed1cff89069`) · PyTorch Pass (`d04dbd606e51`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/learners/separate_vf_lr_and_optimizer.py)
 
@@ -1235,10 +1462,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `autoregressive_actions.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `autoregressive_actions.py` | L1 Pass | Jittor Pass (`258704`) · PyTorch Pass (`258704`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `autoregressive_actions.py` | L1 Pass | Jittor Pass (`3ccccd0578e7`) · PyTorch Pass (`246e9c655f9b`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `autoregressive_actions.py` | L1 Pass | Jittor Pass (`cb1a8ba4d188`) · PyTorch Pass (`7a163e0d4e6a`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/actions/autoregressive_actions.py)
 
@@ -1248,10 +1478,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `custom_action_distribution.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `custom_action_distribution.py` | L1 Pass | Jittor Pass (`258704`) · PyTorch Pass (`258704`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `custom_action_distribution.py` | L1 Pass | Jittor Pass (`dbcb6b0d466e`) · PyTorch Pass (`e2cf0584c745`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `custom_action_distribution.py` | L1 Pass | Jittor Pass (`a861e0957550`) · PyTorch Pass (`e77113ad35ca`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/actions/custom_action_distribution.py)
 
@@ -1261,10 +1494,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `nested_action_spaces.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `nested_action_spaces.py` | L1 Pass | Jittor Pass (`258704`) · PyTorch Pass (`258704`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `nested_action_spaces.py` | L1 Pass | Jittor Pass (`edf93d71a488`) · PyTorch Pass (`36da85eb6776`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `nested_action_spaces.py` | L1 Pass | Jittor Pass (`f7ff9a5dbb96`) · PyTorch Pass (`b256c9174522`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/actions/nested_action_spaces.py)
 
@@ -1274,10 +1510,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `multi_agent_cartpole.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `multi_agent_cartpole.py` | L1 Pass | Jittor Pass (`258704`) · PyTorch Pass (`258704`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `multi_agent_cartpole.py` | L1 Pass | Jittor Pass (`4b6f0e99abea`) · PyTorch Pass (`cecc58d611d1`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `multi_agent_cartpole.py` | L1 Pass | Jittor Pass (`c9545e3fa836`) · PyTorch Pass (`6a79652c64a8`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/multi_agent/multi_agent_cartpole.py)
 
@@ -1287,10 +1526,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `custom_heuristic_policy.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `custom_heuristic_policy.py` | L1 Pass | Jittor Pass (`258704`) · PyTorch Pass (`258704`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `custom_heuristic_policy.py` | L1 Pass | Jittor Pass (`09728e0bc551`) · PyTorch Pass (`111f71a77a21`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `custom_heuristic_policy.py` | L1 Pass | Jittor Pass (`74ee4c6ab1fc`) · PyTorch Pass (`8cb26b844762`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/multi_agent/custom_heuristic_policy.py)
 
@@ -1300,10 +1542,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `pettingzoo_independent_learning.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `pettingzoo_independent_learning.py` | L1 Pass | Jittor Pass (`258704`) · PyTorch Pass (`258704`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `pettingzoo_independent_learning.py` | L1 Pass | Jittor Pass (`195be0543628`) · PyTorch Pass (`c40b5ba652d4`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `pettingzoo_independent_learning.py` | L1 Pass | Jittor Pass (`3de6073dc649`) · PyTorch Pass (`c5343ef4d866`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/multi_agent/pettingzoo_independent_learning.py)
 
@@ -1313,10 +1558,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `pettingzoo_parameter_sharing.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `pettingzoo_parameter_sharing.py` | L1 Pass | Jittor Pass (`258704`) · PyTorch Pass (`258704`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `pettingzoo_parameter_sharing.py` | L1 Pass | Jittor Pass (`1214bad2dba1`) · PyTorch Pass (`d7c2c3e5e982`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `pettingzoo_parameter_sharing.py` | L1 Pass | Jittor Pass (`38852d75fcbf`) · PyTorch Pass (`435d65460a07`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/multi_agent/pettingzoo_parameter_sharing.py)
 
@@ -1326,10 +1574,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `self_play_with_open_spiel.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `self_play_with_open_spiel.py` | L1 Pass | Jittor Pass (`258704`) · PyTorch Pass (`258704`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `self_play_with_open_spiel.py` | L1 Pass | Jittor Pass (`85db9ee7341f`) · PyTorch Pass (`f974f4d2cb41`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `self_play_with_open_spiel.py` | L1 Pass | Jittor Pass (`b5fb26ce2c19`) · PyTorch Pass (`96b78c19b06b`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/multi_agent/self_play_with_open_spiel.py)
 
@@ -1339,10 +1590,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `centralized_critic.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `centralized_critic.py` | L1 Pass | Jittor Pass (`3a3c4a9e61d8`) · PyTorch Pass (`1e2ed9c936d1`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/centralized_critic.py)
 
@@ -1352,7 +1606,7 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `replay_buffer_api.py` | L1 Fail | Jittor Fail (`258702`) · PyTorch Fail (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `replay_buffer_api.py` | L1 Fail | Jittor Fail (`a1cbd4c66b15`) · PyTorch Fail (`2b8ff67554b0`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
@@ -1365,10 +1619,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `cartpole_recording.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `cartpole_recording.py` | L1 Pass | Jittor Pass (`b11fcf67536d`) · PyTorch Pass (`878c97ef96e6`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/offline_rl/cartpole_recording.py)
 
@@ -1378,7 +1635,7 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `custom_input_api.py` | L1 Fail | Jittor Fail (`258702`) · PyTorch Fail (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `custom_input_api.py` | L1 Fail | Jittor Fail (`0231eb7ceb02`) · PyTorch Fail (`19c9b78205f2`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
@@ -1391,10 +1648,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `offline_rl.py`<br>`92efde5b` · Explicit ReLU in Torch model settings<br>`2f78cfaa` · Representative<br>`2f78cfaa` · Explicit ReLU in Torch model settings | Baseline L1 Fail<br>Pinned 92efde5b Explicit activation Pass<br>2f78cfaa Representative Fail<br>2f78cfaa Explicit activation Pass | Jittor Fail (`258702`) · PyTorch Pass (`258702`)<br>Jittor Pass · PyTorch Pass · Slurm `312910`<br>Jittor Fail · PyTorch Pass · Slurm `304831`<br>Jittor Pass · PyTorch Pass · Slurm `304845` | Other configurations |
+| CPU | L1 · `e05f8d44` · `offline_rl.py`<br>`92efde5b` · Explicit ReLU in Torch model settings<br>`2f78cfaa` · Representative<br>`2f78cfaa` · Explicit ReLU in Torch model settings | Baseline L1 Fail<br>Pinned 92efde5b Explicit activation Pass<br>2f78cfaa Representative Fail<br>2f78cfaa Explicit activation Pass | Jittor Fail (`50d8a0d4e383`) · PyTorch Pass (`cdcc1de1781b`)<br>Jittor Pass (`26ff0666d347`) · PyTorch Pass (`c7b17f872064`)<br>Jittor Fail (`92a284633d5a`) · PyTorch Pass (`d49b5d1cbc01`)<br>Jittor Pass (`c4e0ae660f05`) · PyTorch Pass (`c9b2d09ad244`) | Other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](rllib-config.en.md#activations) · `offline_rl.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/offline_rl/offline_rl.py)
 
@@ -1404,10 +1664,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `train_w_bc_finetune_w_ppo.py`<br>`92efde5b` · Explicit ReLU in Torch model settings<br>`5683a577` · Explicit ReLU in Torch model settings<br>`2f78cfaa` · Representative<br>`2f78cfaa` · Explicit ReLU in Torch model settings | Baseline L1 Fail<br>Pinned 92efde5b Explicit activation Fail<br>5683a577 Explicit activation Fail<br>2f78cfaa Representative Fail<br>2f78cfaa Explicit activation Fail | Jittor Fail (`258702`) · PyTorch Pass (`258702`)<br>Jittor Fail · PyTorch Pass · Slurm `312910`<br>Jittor Fail · PyTorch Pass · Slurm `306733`<br>Jittor Fail · PyTorch Pass · Slurm `304831`<br>Jittor Fail · PyTorch Pass · Slurm `305135` | Other configurations |
+| CPU | L1 · `e05f8d44` · `train_w_bc_finetune_w_ppo.py`<br>`92efde5b` · Explicit ReLU in Torch model settings<br>`5683a577` · Explicit ReLU in Torch model settings<br>`2f78cfaa` · Representative<br>`2f78cfaa` · Explicit ReLU in Torch model settings<br>`c4d276d9` · Explicit ReLU in Torch model settings · return ≥ 200 before PPO, ≥ 250 after | Baseline L1 Fail<br>Pinned 92efde5b Explicit activation Fail<br>5683a577 Explicit activation Fail<br>2f78cfaa Representative Fail<br>2f78cfaa Explicit activation Fail<br>c4d276d9 Explicit activation Pass | Jittor Fail (`37dca87e5fc9`) · PyTorch Pass (`c18925375271`)<br>Jittor Fail (`d7da0048e9ba`) · PyTorch Pass (`83be78e5e02b`)<br>Jittor Fail (`605ad5c29149`) · PyTorch Pass (`20bb850f553f`)<br>Jittor Fail (`591414a35acb`) · PyTorch Pass (`c4452b000de6`)<br>Jittor Fail (`9790feeda35c`) · PyTorch Pass (`293b693aa17a`)<br>Jittor Pass (`6ca9903c3f5f`) · PyTorch Pass (`63835a0541d3`) | Other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](rllib-config.en.md#activations) · `train_w_bc_finetune_w_ppo.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/offline_rl/train_w_bc_finetune_w_ppo.py)
 
@@ -1417,10 +1680,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `custom_experiment.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `custom_experiment.py` | L1 Pass | Jittor Pass (`0dd1dbd813c3`) · PyTorch Pass (`cc8421614763`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/ray_tune/custom_experiment.py)
 
@@ -1430,10 +1696,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `custom_logger.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `custom_logger.py` | L1 Pass | Jittor Pass (`ba74acb7d7e6`) · PyTorch Pass (`9409b77e3d75`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/ray_tune/custom_logger.py)
 
@@ -1443,10 +1712,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `custom_progress_reporter.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `custom_progress_reporter.py` | L1 Pass | Jittor Pass (`eace01877528`) · PyTorch Pass (`49569b6ccb25`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/ray_tune/custom_progress_reporter.py)
 
@@ -1457,9 +1729,12 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | — | Unverified | — | Other configurations |
-| CUDA | L1 · `e05f8d44` · `float16_training_and_inference.py` | L1 Pass | Jittor Pass (`258704`) · PyTorch Pass (`258704`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `float16_training_and_inference.py` | L1 Pass | Jittor Pass (`19976f140920`) · PyTorch Pass (`882d69b42bfa`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/gpus/float16_training_and_inference.py)
 
@@ -1470,9 +1745,12 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | — | Unverified | — | Other configurations |
-| CUDA | L1 · `e05f8d44` · `fractional_gpus_per_learner.py` | L1 Pass | Jittor Pass (`258704`) · PyTorch Pass (`258704`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `fractional_gpus_per_learner.py` | L1 Pass | Jittor Pass (`7320bd2b1e19`) · PyTorch Pass (`74f817294ec4`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/gpus/fractional_gpus_per_learner.py)
 
@@ -1483,9 +1761,12 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | — | Unverified | — | Other configurations |
-| CUDA | L1 · `e05f8d44` · `gpus_on_env_runners.py` | L1 Pass | Jittor Pass (`258704`) · PyTorch Pass (`258704`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `gpus_on_env_runners.py` | L1 Pass | Jittor Pass (`c346732b3bc4`) · PyTorch Pass (`6cfecf722335`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/gpus/gpus_on_env_runners.py)
 
@@ -1495,10 +1776,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `crashing_and_stalling_env.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `crashing_and_stalling_env.py` | L1 Pass | Jittor Pass (`258704`) · PyTorch Pass (`258704`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `crashing_and_stalling_env.py` | L1 Pass | Jittor Pass (`203d4fde8c43`) · PyTorch Pass (`ac423e4887c6`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `crashing_and_stalling_env.py` | L1 Pass | Jittor Pass (`d1bada511d09`) · PyTorch Pass (`46c340bbd434`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/fault_tolerance)
 
@@ -1509,9 +1793,12 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | — | Unverified | — | Other configurations |
-| CUDA | L1 · `e05f8d44` · `nccl_allreduce_example.py` | L1 Pass† | Jittor Pass (`259417`) · PyTorch Pass (`259417`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `nccl_allreduce_example.py` | L1 Pass† | Jittor Pass (`49f1d58cbe00`) · PyTorch Pass (`d8d9bd8dd787`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/util/collective/examples/nccl_allreduce_example.py)
 
@@ -1522,9 +1809,12 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | — | Unverified | — | Other configurations |
-| CUDA | L1 · `e05f8d44` · `nccl_p2p_example_multigpu.py` | L1 Pass† | Jittor Pass (`259417`) · PyTorch Pass (`259417`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `nccl_p2p_example_multigpu.py` | L1 Pass† | Jittor Pass (`c1dd529bd3b2`) · PyTorch Pass (`6f41c9dde6fc`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](workflows.en.md) · `examples/run_workflow.py nccl`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/util/collective/examples/nccl_p2p_example_multigpu.py)
 
@@ -1534,10 +1824,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `ray_serve_with_rllib.py` | L1 Pass | Jittor Pass (`260942`) · PyTorch Pass (`260942`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `ray_serve_with_rllib.py` | L1 Pass | Jittor Pass (`d56f9d217f85`) · PyTorch Pass (`80c83a06dee8`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](workflows.en.md) · `examples/run_workflow.py policy`
+
 
 [Official example](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/ray_serve)
 
@@ -1547,7 +1840,7 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `distributed_sage_example.py` | L1 Fail | Jittor Fail (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `distributed_sage_example.py` | L1 Fail | Jittor Fail (`ec20bd2bb0da`) · PyTorch Pass (`1263610c8de9`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
@@ -1560,7 +1853,7 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `pbt_transformers.py` | L1 Fail | Jittor Fail (`258702`) · PyTorch Fail (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `pbt_transformers.py` | L1 Fail | Jittor Fail (`6a0dc4d2ddf1`) · PyTorch Fail (`114324a718c1`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
@@ -1573,7 +1866,7 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `pbt_dcgan_mnist_func.py` | L1 Fail | Jittor Fail (`258702`) · PyTorch Fail (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `pbt_dcgan_mnist_func.py` | L1 Fail | Jittor Fail (`fef9dcec28bb`) · PyTorch Fail (`fda18bddbbc6`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
@@ -1586,10 +1879,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `mnist_ptl_mini.py`<br>`92efde5b` · Lightning Tune, synthetic grayscale images (128 train, 64 test), 1 trial, 1 epoch<br>`5683a577` · Lightning Tune, synthetic grayscale images (128 train, 64 test), 1 trial, 1 epoch<br>`2f78cfaa` · Lightning Tune, synthetic grayscale images (128 train, 64 test), 1 trial, 1 epoch | Baseline L1 Fail<br>Pinned 92efde5b Synthetic data Fail<br>5683a577 Synthetic data Fail<br>2f78cfaa Synthetic data Fail | Jittor Fail (`260942`) · PyTorch Pass (`260942`)<br>Jittor Fail · PyTorch Pass · Slurm `312910`<br>Jittor Fail · PyTorch Pass · Slurm `306576`<br>Jittor Fail · PyTorch Pass · Slurm `304831` | Other configurations |
+| CPU | L1 · `e05f8d44` · `mnist_ptl_mini.py`<br>`92efde5b` · Lightning Tune, synthetic grayscale images (128 train, 64 test), 1 trial, 1 epoch<br>`5683a577` · Lightning Tune, synthetic grayscale images (128 train, 64 test), 1 trial, 1 epoch<br>`2f78cfaa` · Lightning Tune, synthetic grayscale images (128 train, 64 test), 1 trial, 1 epoch<br>`c4d276d9` · Lightning Tune, synthetic grayscale images (128 train, 64 test), 1 trial, 1 epoch · layer_1=32, layer_2=64, lr=0.001, batch_size=32 | Baseline L1 Fail<br>Pinned 92efde5b Synthetic data Fail<br>5683a577 Synthetic data Fail<br>2f78cfaa Synthetic data Fail<br>c4d276d9 Synthetic data Pass | Jittor Fail (`86eb2f82675d`) · PyTorch Pass (`96e32324146b`)<br>Jittor Fail (`f3c14b375a1a`) · PyTorch Pass (`9da3087162eb`)<br>Jittor Fail (`b45a5caf4219`) · PyTorch Pass (`c1456ee243d4`)<br>Jittor Fail (`2375acac0c4b`) · PyTorch Pass (`ceff4123446e`)<br>Jittor Pass (`8bc8bff732ea`) · PyTorch Pass (`dab6d87bb364`) | Other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](workflows.en.md) · `examples/run_workflow.py lightning`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/mnist_ptl_mini.py)
 
@@ -1599,10 +1895,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `lightgbm_example.py` | L1 Pass† | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `lightgbm_example.py` | L1 Pass† | Jittor Pass (`90499d7f6580`) · PyTorch Pass (`b1cd94b33026`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/lightgbm_example.py)
 
@@ -1612,10 +1911,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `xgboost_example.py` | L1 Pass† | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `xgboost_example.py` | L1 Pass† | Jittor Pass (`af15dc6e13c5`) · PyTorch Pass (`ddd3a9af4933`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/xgboost_example.py)
 
@@ -1625,10 +1927,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `tensorflow_quick_start.py` | L1 Pass† | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `tensorflow_quick_start.py` | L1 Pass† | Jittor Pass (`3caa44cfb91f`) · PyTorch Pass (`29460bd27e98`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/tf/tensorflow_quick_start.py)
 
@@ -1638,10 +1943,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `tensorflow_mnist_example.py` | L1 Pass† | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `tensorflow_mnist_example.py` | L1 Pass† | Jittor Pass (`d2fe04837445`) · PyTorch Pass (`44b065c8ac2d`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/tf/tensorflow_mnist_example.py)
 
@@ -1651,7 +1959,7 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `tensorflow_autoencoder_example.py` | L1 Fail | Jittor Fail (`258702`) · PyTorch Fail (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `tensorflow_autoencoder_example.py` | L1 Fail | Jittor Fail (`209de6f32745`) · PyTorch Fail (`354417d2ab05`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
@@ -1664,10 +1972,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `tune_tensorflow_mnist_example.py` | L1 Pass† | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `tune_tensorflow_mnist_example.py` | L1 Pass† | Jittor Pass (`5e934ceffdd9`) · PyTorch Pass (`fb9f8a399214`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/tf/tune_tensorflow_mnist_example.py)
 
@@ -1677,10 +1988,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `tf_mnist_example.py` | L1 Pass† | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `tf_mnist_example.py` | L1 Pass† | Jittor Pass (`5a9764cd073a`) · PyTorch Pass (`278696e82067`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/tf_mnist_example.py)
 
@@ -1690,8 +2004,8 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `horovod_pytorch_example.py` | L1 Blocked | Jittor Blocked (`258702`) · PyTorch Pass (`263161`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `horovod_pytorch_example.py` | L1 Blocked | Jittor Blocked (`258703`) · PyTorch Pass (`263161`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `horovod_pytorch_example.py` | L1 Blocked | Jittor Blocked (`d625c4f2f2e2`) · PyTorch Pass (`30de8b73c304`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `horovod_pytorch_example.py` | L1 Blocked | Jittor Blocked (`4053bf8277ae`) · PyTorch Pass (`1c2197c8d97e`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -1703,8 +2017,8 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `horovod_tune_example.py` | L1 Blocked | Jittor Blocked (`258702`) · PyTorch Pass (`263161`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `horovod_tune_example.py` | L1 Blocked | Jittor Blocked (`258703`) · PyTorch Pass (`263161`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `horovod_tune_example.py` | L1 Blocked | Jittor Blocked (`7b0f845af413`) · PyTorch Pass (`18ab51768761`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `horovod_tune_example.py` | L1 Blocked | Jittor Blocked (`2219171d629b`) · PyTorch Pass (`98061e429cd0`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -1729,10 +2043,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `vpg_custom_algorithm.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `vpg_custom_algorithm.py` | L1 Pass | Jittor Pass (`258704`) · PyTorch Pass (`258704`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `vpg_custom_algorithm.py` | L1 Pass | Jittor Pass (`780ffcaa668f`) · PyTorch Pass (`42472a55d7c6`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `vpg_custom_algorithm.py` | L1 Pass | Jittor Pass (`1fdd65b66e7f`) · PyTorch Pass (`fa567c0bcea6`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/algorithms/vpg_custom_algorithm.py)
 
@@ -1742,10 +2059,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `appo_custom_algorithm_w_shared_data_actor.py` | L1 Pass | Jittor Pass (`261061`) · PyTorch Pass (`261061`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `appo_custom_algorithm_w_shared_data_actor.py` | L1 Pass | Jittor Pass (`261061`) · PyTorch Pass (`261061`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `appo_custom_algorithm_w_shared_data_actor.py` | L1 Pass | Jittor Pass (`1b09f3a056db`) · PyTorch Pass (`8b79a7b8ac6d`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `appo_custom_algorithm_w_shared_data_actor.py` | L1 Pass | Jittor Pass (`d4ecb2069095`) · PyTorch Pass (`3df0fcacb0ef`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](workflows.en.md) · `examples/run_workflow.py appo`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/algorithms/appo_custom_algorithm_w_shared_data_actor.py)
 
@@ -1755,10 +2075,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `maml_lr_supervised_learning.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `maml_lr_supervised_learning.py` | L1 Pass | Jittor Pass (`41806a237590`) · PyTorch Pass (`e743bea27480`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/algorithms/maml_lr_supervised_learning.py)
 
@@ -1768,10 +2091,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `count_based_curiosity.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `count_based_curiosity.py` | L1 Pass | Jittor Pass (`258704`) · PyTorch Pass (`258704`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `count_based_curiosity.py` | L1 Pass | Jittor Pass (`a8baba249618`) · PyTorch Pass (`9895043cef83`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `count_based_curiosity.py` | L1 Pass | Jittor Pass (`cac6fe75caa4`) · PyTorch Pass (`311be93dcbbf`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/curiosity/count_based_curiosity.py)
 
@@ -1781,10 +2107,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `euclidian_distance_based_curiosity.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `euclidian_distance_based_curiosity.py` | L1 Pass | Jittor Pass (`258704`) · PyTorch Pass (`258704`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `euclidian_distance_based_curiosity.py` | L1 Pass | Jittor Pass (`79016280d121`) · PyTorch Pass (`9da37ba03246`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `euclidian_distance_based_curiosity.py` | L1 Pass | Jittor Pass (`04619e210763`) · PyTorch Pass (`b7e4a0d44676`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/curiosity/euclidian_distance_based_curiosity.py)
 
@@ -1794,10 +2123,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `intrinsic_curiosity_model_based_curiosity.py`<br>`92efde5b` · Explicit ReLU in Torch model settings<br>`2f78cfaa` · Representative<br>`2f78cfaa` · Explicit ReLU in Torch model settings | Baseline L1 Fail<br>Pinned 92efde5b Explicit activation Pass<br>2f78cfaa Representative Fail<br>2f78cfaa Explicit activation Pass | Jittor Fail (`258702`) · PyTorch Pass (`258702`)<br>Jittor Pass · PyTorch Pass · Slurm `312910`<br>Jittor Fail · PyTorch Pass · Slurm `304831`<br>Jittor Pass · PyTorch Pass · Slurm `304845` | Other configurations |
-| CUDA | L1 · `e05f8d44` · `intrinsic_curiosity_model_based_curiosity.py`<br>`92efde5b` · Explicit ReLU in Torch model settings<br>`2f78cfaa` · Representative<br>`2f78cfaa` · Explicit ReLU in Torch model settings | Baseline L1 Fail<br>Pinned 92efde5b Explicit activation Pass<br>2f78cfaa Representative Fail<br>2f78cfaa Explicit activation Pass | Jittor Fail (`258704`) · PyTorch Pass (`258704`)<br>Jittor Pass · PyTorch Pass · Slurm `312910`<br>Jittor Fail · PyTorch Pass · Slurm `304830`<br>Jittor Pass · PyTorch Pass · Slurm `304963` | Other configurations |
+| CPU | L1 · `e05f8d44` · `intrinsic_curiosity_model_based_curiosity.py`<br>`92efde5b` · Explicit ReLU in Torch model settings<br>`2f78cfaa` · Representative<br>`2f78cfaa` · Explicit ReLU in Torch model settings | Baseline L1 Fail<br>Pinned 92efde5b Explicit activation Pass<br>2f78cfaa Representative Fail<br>2f78cfaa Explicit activation Pass | Jittor Fail (`5e8d17b56cab`) · PyTorch Pass (`d977e20b9508`)<br>Jittor Pass (`1a3782379360`) · PyTorch Pass (`79886460c1cd`)<br>Jittor Fail (`ee00129237e5`) · PyTorch Pass (`427a0b379911`)<br>Jittor Pass (`fde59ddbcd15`) · PyTorch Pass (`70d1c519fa4d`) | Other configurations |
+| CUDA | L1 · `e05f8d44` · `intrinsic_curiosity_model_based_curiosity.py`<br>`92efde5b` · Explicit ReLU in Torch model settings<br>`2f78cfaa` · Representative<br>`2f78cfaa` · Explicit ReLU in Torch model settings | Baseline L1 Fail<br>Pinned 92efde5b Explicit activation Pass<br>2f78cfaa Representative Fail<br>2f78cfaa Explicit activation Pass | Jittor Fail (`3b6c3d464fdd`) · PyTorch Pass (`7508aa723cb5`)<br>Jittor Pass (`7af7461b776d`) · PyTorch Pass (`d704b1beffa3`)<br>Jittor Fail (`169352b29111`) · PyTorch Pass (`f1ff69d3999a`)<br>Jittor Pass (`8805ba03fe86`) · PyTorch Pass (`f54e2314f753`) | Other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](rllib-config.en.md#activations) · `intrinsic_curiosity_model_based_curiosity.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/curiosity/intrinsic_curiosity_model_based_curiosity.py)
 
@@ -1807,10 +2139,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `curriculum_learning.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `curriculum_learning.py` | L1 Pass | Jittor Pass (`258704`) · PyTorch Pass (`258704`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `curriculum_learning.py` | L1 Pass | Jittor Pass (`2c138f668930`) · PyTorch Pass (`bf0c596fc730`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `curriculum_learning.py` | L1 Pass | Jittor Pass (`9d51cf433a92`) · PyTorch Pass (`15f52c6f87e7`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/curriculum)
 
@@ -1820,10 +2155,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `hierarchical_training.py` | L1 Pass | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `hierarchical_training.py` | L1 Pass | Jittor Pass (`258704`) · PyTorch Pass (`258704`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `hierarchical_training.py` | L1 Pass | Jittor Pass (`63b55a0736f8`) · PyTorch Pass (`ebf8133d75e4`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `hierarchical_training.py` | L1 Pass | Jittor Pass (`f123ca98ad7c`) · PyTorch Pass (`9ea4cf0afefe`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/hierarchical)
 
@@ -1833,8 +2171,8 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `quadx_waypoints.py` | L1 Fail | Jittor Fail (`258702`) · PyTorch Fail (`258702`) | Pinned build and other configurations |
-| CUDA | L1 · `e05f8d44` · `quadx_waypoints.py` | L1 Fail | Jittor Fail (`258704`) · PyTorch Fail (`258704`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `quadx_waypoints.py` | L1 Fail | Jittor Fail (`2c4cc372f4b9`) · PyTorch Fail (`ce04efff26f5`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `quadx_waypoints.py` | L1 Fail | Jittor Fail (`8550818b866e`) · PyTorch Fail (`e866ea8b09f7`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -1847,7 +2185,7 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | — | Unverified | — | Other configurations |
-| CUDA | L1 · `e05f8d44` · `auto_pipeline_for_host_to_device_data_transfer.py` | L1 Fail | Jittor Fail (`258704`) · PyTorch Fail (`258704`) | Pinned build and other configurations |
+| CUDA | L1 · `e05f8d44` · `auto_pipeline_for_host_to_device_data_transfer.py` | L1 Fail | Jittor Fail (`04947abc88c2`) · PyTorch Fail (`bae7a9a6db13`) | Pinned build and other configurations |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
 
@@ -1872,10 +2210,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `sklearn_quickstart.py` | L1 Pass† | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `sklearn_quickstart.py` | L1 Pass† | Jittor Pass (`0fcd073f79b3`) · PyTorch Pass (`279b87785c00`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](upstream-guide.en.md#arguments) · `tools/example_command.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/sklearn_quickstart.py)
 
@@ -1885,10 +2226,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `tutorial_tensorflow.py` | L1 Pass† | Jittor Pass (`258702`) · PyTorch Pass (`258702`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `tutorial_tensorflow.py` | L1 Pass† | Jittor Pass (`65e2a75f61c5`) · PyTorch Pass (`3836935f2097`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](workflows.en.md) · `examples/run_workflow.py tensorflow`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/tutorial_tensorflow.py)
 
@@ -1898,7 +2242,7 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `parametric_actions_cartpole.py` | L1 Fail | Jittor Fail (`263159`) · PyTorch Fail (`263159`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `parametric_actions_cartpole.py` | L1 Fail | Jittor Fail (`b214b788a59b`) · PyTorch Fail (`743b5a14d621`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
@@ -1911,7 +2255,7 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `attention_net_supervised.py` | L1 Fail | Jittor Fail (`261506`) · PyTorch Fail (`261506`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `attention_net_supervised.py` | L1 Fail | Jittor Fail (`1ee0d096dac9`) · PyTorch Fail (`2da82ee6fd1b`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
@@ -1924,10 +2268,13 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `run_connector_policy.py` | L1 Pass | Jittor Pass (`261506`) · PyTorch Pass (`261506`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `run_connector_policy.py` | L1 Pass | Jittor Pass (`939ab6cbd1f1`) · PyTorch Pass (`05344cf3a2c6`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |
+
+[Run](rllib-config.en.md#legacy) · `run_connector_policy.py`
+
 
 [Official example](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/_old_api_stack/connectors/run_connector_policy.py)
 
@@ -1937,7 +2284,7 @@ The pinned Jittor run and the retest failed the automatic transfer timing assert
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `self_play_with_policy_checkpoint.py` | L1 Fail | Jittor Fail (`261506`) · PyTorch Fail (`261506`) | Pinned build and other configurations |
+| CPU | L1 · `e05f8d44` · `self_play_with_policy_checkpoint.py` | L1 Fail | Jittor Fail (`86fea2e4eaee`) · PyTorch Fail (`a29f30e2118f`) | Pinned build and other configurations |
 | CUDA | — | Unverified | — | Hardware execution pending |
 | ROCm | — | Unverified | — | Hardware execution pending |
 | Ascend | — | Unverified | — | Hardware execution pending |

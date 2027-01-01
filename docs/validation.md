@@ -6,12 +6,12 @@
 
 | 范围 | 环境 | CPU | CUDA | 所选设备均通过 |
 |---|---|---:|---:|---:|
-| 跨版本累计 | Jittor | 105/129 | 54/63 | 111/142 |
+| 跨版本累计 | Jittor | 109/129 | 54/63 | 115/142 |
 | 跨版本累计 | 原生 PyTorch | 113/129 | 57/63 | 120/142 |
 | 历史基线 | Jittor | 93/129 | 42/63 | 97/142 |
 | 历史基线 | 原生 PyTorch | 113/129 | 57/63 | 120/142 |
 
-扣除 11 项外部框架环境检查后，累计通过数为 Jittor 100/131 · 原生 PyTorch 109/131。
+扣除 11 项外部框架环境检查后，累计通过数为 Jittor 104/131 · 原生 PyTorch 109/131。
 
 历史基线来自实测提交 `e05f8d44`，源码与上游 [`307663f9`](https://github.com/Jittor/jittor/commit/307663f936ac0fbaad7082e2b486276901fd4a87) 一致。仅列基线结果时，仓库锁定版 `92efde5b` 在该设备上仍未验证。† 使用外部框架，仅验证环境。
 
@@ -22,6 +22,8 @@
 `90c501d0` 复测 · 4/4 项在同一配置下，两端均通过全部所选设备。单独统计，不改变 L1 基线总数。
 
 `2f78cfaa` 复测 · 9/18 项在同一配置下，两端均通过全部所选设备。含显式配置和离线推理。单独统计，不改变 L1 基线总数。
+
+`c4d276d9` 复测 · 4/4 项在同一配置下，两端均通过全部所选设备。单独统计，不改变 L1 基线总数。
 
 按建议实施优先级排序，优先完成上方任务。
 
@@ -104,10 +106,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `torch_quick_start.py`<br>`92efde5b` · torchvision `42603011` · 本地 FashionMNIST<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · torchvision `42603011` · 本地 FashionMNIST | 基线 L1 失败<br>锁定版 92efde5b 真实 torchvision 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 真实 torchvision 通过 | Jittor 失败 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 失败 · PyTorch 通过 · Slurm `304831`<br>Jittor 通过 · PyTorch 通过 · Slurm `304922` | 其他配置 |
-| CUDA | L1 · `e05f8d44` · `torch_quick_start.py`<br>`92efde5b` · torchvision `42603011` · 本地 FashionMNIST<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · torchvision `42603011` · 本地 FashionMNIST | 基线 L1 失败<br>锁定版 92efde5b 真实 torchvision 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 真实 torchvision 通过 | Jittor 失败 (`258703`) · PyTorch 通过 (`258703`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 失败 · PyTorch 通过 · Slurm `304830`<br>Jittor 通过 · PyTorch 通过 · Slurm `304963` | 其他配置 |
+| CPU | L1 · `e05f8d44` · `torch_quick_start.py`<br>`92efde5b` · torchvision `42603011` · 本地 FashionMNIST<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · torchvision `42603011` · 本地 FashionMNIST | 基线 L1 失败<br>锁定版 92efde5b 真实 torchvision 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 真实 torchvision 通过 | Jittor 失败 (`032296d6ea57`) · PyTorch 通过 (`b200f068fe97`)<br>Jittor 通过 (`abdb6cff0ef1`) · PyTorch 通过 (`16d11fb7f09f`)<br>Jittor 失败 (`1f21967df3e2`) · PyTorch 通过 (`c95078b863f0`)<br>Jittor 通过 (`7edb31a6890b`) · PyTorch 通过 (`60e740f7d6dc`) | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `torch_quick_start.py`<br>`92efde5b` · torchvision `42603011` · 本地 FashionMNIST<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · torchvision `42603011` · 本地 FashionMNIST | 基线 L1 失败<br>锁定版 92efde5b 真实 torchvision 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 真实 torchvision 通过 | Jittor 失败 (`64287757e186`) · PyTorch 通过 (`453c7b67e57c`)<br>Jittor 通过 (`819ff86cae3c`) · PyTorch 通过 (`30c91db33542`)<br>Jittor 失败 (`8b8ceebc85be`) · PyTorch 通过 (`5973f4cf1a52`)<br>Jittor 通过 (`bba7e5cdb111`) · PyTorch 通过 (`f82ae9ff2df5`) | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](quickstart.md#fashion) · `examples/train_fashion_mnist.py --example quickstart`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/pytorch/torch_quick_start.py)
 
@@ -117,10 +122,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `torch_fashion_mnist_example.py`<br>`92efde5b` · torchvision `42603011` · 本地 FashionMNIST<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · torchvision `42603011` · 本地 FashionMNIST | 基线 L1 失败<br>锁定版 92efde5b 真实 torchvision 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 真实 torchvision 通过 | Jittor 失败 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 失败 · PyTorch 通过 · Slurm `304831`<br>Jittor 通过 · PyTorch 通过 · Slurm `304922` | 其他配置 |
-| CUDA | L1 · `e05f8d44` · `torch_fashion_mnist_example.py`<br>`92efde5b` · torchvision `42603011` · 本地 FashionMNIST<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · torchvision `42603011` · 本地 FashionMNIST | 基线 L1 失败<br>锁定版 92efde5b 真实 torchvision 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 真实 torchvision 通过 | Jittor 失败 (`258703`) · PyTorch 通过 (`258703`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 失败 · PyTorch 通过 · Slurm `304830`<br>Jittor 通过 · PyTorch 通过 · Slurm `304963` | 其他配置 |
+| CPU | L1 · `e05f8d44` · `torch_fashion_mnist_example.py`<br>`92efde5b` · torchvision `42603011` · 本地 FashionMNIST<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · torchvision `42603011` · 本地 FashionMNIST | 基线 L1 失败<br>锁定版 92efde5b 真实 torchvision 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 真实 torchvision 通过 | Jittor 失败 (`76da2a00ce7f`) · PyTorch 通过 (`db9bac6ae165`)<br>Jittor 通过 (`6199744d1ea6`) · PyTorch 通过 (`89fb1a1336be`)<br>Jittor 失败 (`fcc5ab84b978`) · PyTorch 通过 (`30d6bed53a02`)<br>Jittor 通过 (`e771cbc93b8f`) · PyTorch 通过 (`db42409139ca`) | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `torch_fashion_mnist_example.py`<br>`92efde5b` · torchvision `42603011` · 本地 FashionMNIST<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · torchvision `42603011` · 本地 FashionMNIST | 基线 L1 失败<br>锁定版 92efde5b 真实 torchvision 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 真实 torchvision 通过 | Jittor 失败 (`0ef0c3082f70`) · PyTorch 通过 (`f44ce027a027`)<br>Jittor 通过 (`ef7eccbcbf48`) · PyTorch 通过 (`9163e69ff69a`)<br>Jittor 失败 (`3fff2e14bdb2`) · PyTorch 通过 (`dbbd368a5608`)<br>Jittor 通过 (`34a56cd86bb5`) · PyTorch 通过 (`1173116be12a`) | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](quickstart.md#fashion) · `examples/train_fashion_mnist.py --example classification`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/pytorch/torch_fashion_mnist_example.py)
 
@@ -130,10 +138,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | `--smoke-test`，10 次试验，每次 5 条报告<br>L1 · `e05f8d44` · `tune_basic_example.py` | 锁定版部分验证<br>L1 通过 | L1 · jittor 最优 `mean_loss=-7.08734297` · torch 最优 `mean_loss=-7.08734297` · Slurm `312910`<br>Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 模型训练及其他配置 |
+| CPU | `--smoke-test`，10 次试验，每次 5 条报告<br>L1 · `e05f8d44` · `tune_basic_example.py` | 锁定版部分验证<br>L1 通过 | L1 · jittor 最优 `mean_loss=-7.08734297` · torch 最优 `mean_loss=-7.08734297` · jittor `2d058f1933cc` · torch `8f2166c17140`<br>Jittor 通过 (`12c096f46880`) · PyTorch 通过 (`98579dbf4213`) | 模型训练及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/tune_basic_example.py)
 
@@ -143,10 +154,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `mnist_pytorch.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `mnist_pytorch.py` | L1 通过 | Jittor 通过 (`258703`) · PyTorch 通过 (`258703`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `mnist_pytorch.py` | L1 通过 | Jittor 通过 (`9576aba61e76`) · PyTorch 通过 (`d4375742f627`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `mnist_pytorch.py` | L1 通过 | Jittor 通过 (`3f00ad28e9c0`) · PyTorch 通过 (`fd84ea760aeb`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](offline-train.md) · `examples/tune_mnist.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/mnist_pytorch.py)
 
@@ -156,10 +170,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `tune_torch_regression_example.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `tune_torch_regression_example.py` | L1 通过 | Jittor 通过 (`258703`) · PyTorch 通过 (`258703`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `tune_torch_regression_example.py` | L1 通过 | Jittor 通过 (`3aab0514ab08`) · PyTorch 通过 (`62536b442d58`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `tune_torch_regression_example.py` | L1 通过 | Jittor 通过 (`e04b4b60a286`) · PyTorch 通过 (`f126d6881ece`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](offline-train.md) · `examples/tune_regression.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/pytorch/tune_torch_regression_example.py)
 
@@ -169,10 +186,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `transformers_torch_trainer_basic.py`<br>`92efde5b` · 小型 BERT、合成文本、两个训练进程、3 步及检查点<br>`2f78cfaa` · 小型 BERT、合成文本、两个训练进程、3 步及检查点 | 基线 L1 失败<br>锁定版 92efde5b 小型 BERT 通过<br>2f78cfaa 小型 BERT 通过 | Jittor 失败 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 通过 · PyTorch 通过 · Slurm `304831` | 其他配置 |
-| CUDA | L1 · `e05f8d44` · `transformers_torch_trainer_basic.py`<br>`92efde5b` · 小型 BERT、合成文本、两个训练进程、3 步及检查点<br>`2f78cfaa` · 小型 BERT、合成文本、两个训练进程、3 步及检查点 | 基线 L1 失败<br>锁定版 92efde5b 小型 BERT 通过<br>2f78cfaa 小型 BERT 通过 | Jittor 失败 (`258703`) · PyTorch 通过 (`258703`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 通过 · PyTorch 通过 · Slurm `304830` | 其他配置 |
+| CPU | L1 · `e05f8d44` · `transformers_torch_trainer_basic.py`<br>`92efde5b` · 小型 BERT、合成文本、两个训练进程、3 步及检查点<br>`2f78cfaa` · 小型 BERT、合成文本、两个训练进程、3 步及检查点 | 基线 L1 失败<br>锁定版 92efde5b 小型 BERT 通过<br>2f78cfaa 小型 BERT 通过 | Jittor 失败 (`f453450f8a72`) · PyTorch 通过 (`8b8334fce235`)<br>Jittor 通过 (`add5fc0ba160`) · PyTorch 通过 (`8b8334fce235`)<br>Jittor 通过 (`844a53f970b4`) · PyTorch 通过 (`8b8334fce235`) | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `transformers_torch_trainer_basic.py`<br>`92efde5b` · 小型 BERT、合成文本、两个训练进程、3 步及检查点<br>`2f78cfaa` · 小型 BERT、合成文本、两个训练进程、3 步及检查点 | 基线 L1 失败<br>锁定版 92efde5b 小型 BERT 通过<br>2f78cfaa 小型 BERT 通过 | Jittor 失败 (`83167f4b0789`) · PyTorch 通过 (`9e5c9ce6f516`)<br>Jittor 通过 (`8132f04b2fe7`) · PyTorch 通过 (`9e5c9ce6f516`)<br>Jittor 通过 (`7733f2bcb5c7`) · PyTorch 通过 (`9e5c9ce6f516`) | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](offline-train.md) · `examples/train_transformers.py`
+
 
 [官方示例](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/transformers)
 
@@ -182,10 +202,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | 4 个 CPU 槽位，1 次 Tune 试验读取 `ray.data.range(10)`<br>L1 · `e05f8d44` · `key_concepts.py` | 锁定版部分验证<br>L1 通过 | L1 · 两套环境均完整读取 0–9 共 10 行，每行一次 · Slurm `312910`<br>Jittor 通过 (`259692`) · PyTorch 通过 (`259692`) | 其他配置 |
+| CPU | 4 个 CPU 槽位，1 次 Tune 试验读取 `ray.data.range(10)`<br>L1 · `e05f8d44` · `key_concepts.py` | 锁定版部分验证<br>L1 通过 | L1 · 两套环境均完整读取 0–9 共 10 行，每行一次 · jittor `3c84e86cda0c` · torch `a7937f354a09`<br>Jittor 通过 (`578432308172`) · PyTorch 通过 (`a56419ce246c`) | 其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/data/doc_code/key_concepts.py)
 
@@ -195,10 +218,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | 官方分片、缩放、缺失值填补、自定义变换和列拼接片段<br>L1 · `e05f8d44` · `preprocessors.py` | 锁定版部分验证<br>L1 通过 | L1 · 两套环境各通过 9/9 项检查 · Slurm `312910`<br>Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | XGBoost 训练段及其他配置 |
+| CPU | 官方分片、缩放、缺失值填补、自定义变换和列拼接片段<br>L1 · `e05f8d44` · `preprocessors.py` | 锁定版部分验证<br>L1 通过 | L1 · 两套环境各通过 9/9 项检查 · jittor `c5aecb9ebb0e` · torch `842b528c51a2`<br>Jittor 通过 (`2d1800362db6`) · PyTorch 通过 (`18936994bb44`) | XGBoost 训练段及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/data/doc_code/preprocessors.py)
 
@@ -208,10 +234,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `quickstart.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `quickstart.py` | L1 通过 | Jittor 通过 (`d07427fe2c7d`) · PyTorch 通过 (`f04d90b1f836`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/quickstart.py)
 
@@ -221,10 +250,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `translator_example.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `translator_example.py` | L1 通过 | Jittor 通过 (`258704`) · PyTorch 通过 (`258704`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `translator_example.py` | L1 通过 | Jittor 通过 (`cb3dca3e2ecb`) · PyTorch 通过 (`78fc2ffad829`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `translator_example.py` | L1 通过 | Jittor 通过 (`983f884a9fec`) · PyTorch 通过 (`81811bc0dd9c`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](workflows.md) · `examples/run_workflow.py translate`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/transformers_example.py)
 
@@ -235,9 +267,12 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
 | CPU | — | 未验证 | — | 其他配置 |
-| CUDA | L1 · `e05f8d44` · `whisper_example.py` | L1 通过† | Jittor 通过 (`258704`) · PyTorch 通过 (`261506`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `whisper_example.py` | L1 通过† | Jittor 通过 (`66b64fc93d76`) · PyTorch 通过 (`d9dee123be13`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](workflows.md) · `examples/run_workflow.py whisper`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/whisper_example.py)
 
@@ -247,10 +282,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `batching_guide.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `batching_guide.py` | L1 通过 | Jittor 通过 (`8bddd304a9ae`) · PyTorch 通过 (`d7ea430cbe25`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/batching_guide.py)
 
@@ -260,10 +298,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `streaming_tutorial.py`<br>`92efde5b` · 小型 GPT-2，离线随机权重，验证 HTTP 200 和流式响应分块，不评估模型质量<br>`90c501d0` · 小型 GPT-2，离线随机权重，验证 HTTP 200 和流式响应分块，不评估模型质量<br>`2f78cfaa` · 小型 GPT-2，离线随机权重，验证 HTTP 200 和流式响应分块，不评估模型质量 | 基线 L1 通过<br>锁定版 92efde5b 小型 GPT-2 通过<br>90c501d0 小型 GPT-2 通过<br>2f78cfaa 小型 GPT-2 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 通过 · PyTorch 通过 · Slurm `305258`<br>Jittor 通过 · PyTorch 通过 · Slurm `304831` | 其他配置 |
-| CUDA | L1 · `e05f8d44` · `streaming_tutorial.py`<br>`92efde5b` · 小型 GPT-2，离线随机权重，验证 HTTP 200 和流式响应分块，不评估模型质量<br>`90c501d0` · 小型 GPT-2，离线随机权重，验证 HTTP 200 和流式响应分块，不评估模型质量<br>`2f78cfaa` · 小型 GPT-2，离线随机权重，验证 HTTP 200 和流式响应分块，不评估模型质量 | 基线 L1 失败<br>锁定版 92efde5b 小型 GPT-2 通过<br>90c501d0 小型 GPT-2 通过<br>2f78cfaa 小型 GPT-2 失败 | Jittor 失败 (`258704`) · PyTorch 通过 (`258704`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 通过 · PyTorch 通过 · Slurm `305295`<br>Jittor 失败 · PyTorch 通过 · Slurm `304830` | 其他配置 |
+| CPU | L1 · `e05f8d44` · `streaming_tutorial.py`<br>`92efde5b` · 小型 GPT-2，离线随机权重，验证 HTTP 200 和流式响应分块，不评估模型质量<br>`90c501d0` · 小型 GPT-2，离线随机权重，验证 HTTP 200 和流式响应分块，不评估模型质量<br>`2f78cfaa` · 小型 GPT-2，离线随机权重，验证 HTTP 200 和流式响应分块，不评估模型质量 | 基线 L1 通过<br>锁定版 92efde5b 小型 GPT-2 通过<br>90c501d0 小型 GPT-2 通过<br>2f78cfaa 小型 GPT-2 通过 | Jittor 通过 (`e9cd4f2b3c40`) · PyTorch 通过 (`263e20e93217`)<br>Jittor 通过 (`458fa9338e99`) · PyTorch 通过 (`bebd12a322c7`)<br>Jittor 通过 (`b067a27add8c`) · PyTorch 通过 (`852d2d2ecc49`)<br>Jittor 通过 (`14fa329c08c8`) · PyTorch 通过 (`fa4d4cf3f8a9`) | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `streaming_tutorial.py`<br>`92efde5b` · 小型 GPT-2，离线随机权重，验证 HTTP 200 和流式响应分块，不评估模型质量<br>`90c501d0` · 小型 GPT-2，离线随机权重，验证 HTTP 200 和流式响应分块，不评估模型质量<br>`2f78cfaa` · 小型 GPT-2，离线随机权重，验证 HTTP 200 和流式响应分块，不评估模型质量 | 基线 L1 失败<br>锁定版 92efde5b 小型 GPT-2 通过<br>90c501d0 小型 GPT-2 通过<br>2f78cfaa 小型 GPT-2 失败 | Jittor 失败 (`3b383c9006c3`) · PyTorch 通过 (`f0b9a930e430`)<br>Jittor 通过 (`05c9e0479e3f`) · PyTorch 通过 (`652f636ce7c1`)<br>Jittor 通过 (`6e74d15f56e6`) · PyTorch 通过 (`0ba148be6600`)<br>Jittor 失败 (`f65809b97395`) · PyTorch 通过 (`a51731712d85`) | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](workflows.md) · `examples/run_workflow.py stream`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/streaming_tutorial.py)
 
@@ -273,10 +314,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `huggingface_vit_batch_prediction.ipynb` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `huggingface_vit_batch_prediction.ipynb` | L1 通过 | Jittor 通过 (`258704`) · PyTorch 通过 (`258704`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `huggingface_vit_batch_prediction.ipynb` | L1 通过 | Jittor 通过 (`bbd11efafc0a`) · PyTorch 通过 (`767077ea19b8`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `huggingface_vit_batch_prediction.ipynb` | L1 通过 | Jittor 通过 (`f13bd35f5ad4`) · PyTorch 通过 (`de664fd3858f`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](ray-data-images.md) · `examples/ray_data_images.py classify`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/data/examples/pytorch_resnet_batch_prediction.ipynb)
 
@@ -286,10 +330,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `batch_inference_object_detection.ipynb`<br>`92efde5b` · 4 张合成图、随机权重、缩放至 64、显式绑定 Jittor 视觉算子<br>`2f78cfaa` · 4 张合成图、随机权重、缩放至 64、显式绑定 Jittor 视觉算子 | 基线 L1 失败<br>锁定版 92efde5b 离线检测 通过<br>2f78cfaa 离线检测 通过 | Jittor 失败 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 通过 · PyTorch 通过 · Slurm `304831` | 其他配置 |
-| CUDA | L1 · `e05f8d44` · `batch_inference_object_detection.ipynb`<br>`92efde5b` · 4 张合成图、随机权重、缩放至 64、显式绑定 Jittor 视觉算子<br>`2f78cfaa` · 4 张合成图、随机权重、缩放至 64、显式绑定 Jittor 视觉算子 | 基线 L1 失败<br>锁定版 92efde5b 离线检测 通过<br>2f78cfaa 离线检测 通过 | Jittor 失败 (`258704`) · PyTorch 通过 (`258704`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 通过 · PyTorch 通过 · Slurm `304830` | 其他配置 |
+| CPU | L1 · `e05f8d44` · `batch_inference_object_detection.ipynb`<br>`92efde5b` · 4 张合成图、随机权重、缩放至 64、显式绑定 Jittor 视觉算子<br>`2f78cfaa` · 4 张合成图、随机权重、缩放至 64、显式绑定 Jittor 视觉算子 | 基线 L1 失败<br>锁定版 92efde5b 离线检测 通过<br>2f78cfaa 离线检测 通过 | Jittor 失败 (`1e77171ec52a`) · PyTorch 通过 (`32c999dd4402`)<br>Jittor 通过 (`1775a266d190`) · PyTorch 通过 (`5d3c203a3a02`)<br>Jittor 通过 (`12a022cdf800`) · PyTorch 通过 (`15b21d0c3feb`) | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `batch_inference_object_detection.ipynb`<br>`92efde5b` · 4 张合成图、随机权重、缩放至 64、显式绑定 Jittor 视觉算子<br>`2f78cfaa` · 4 张合成图、随机权重、缩放至 64、显式绑定 Jittor 视觉算子 | 基线 L1 失败<br>锁定版 92efde5b 离线检测 通过<br>2f78cfaa 离线检测 通过 | Jittor 失败 (`2d7ad01281d0`) · PyTorch 通过 (`656c2518449b`)<br>Jittor 通过 (`46618987707d`) · PyTorch 通过 (`28f7decb2368`)<br>Jittor 通过 (`75ee899758bb`) · PyTorch 通过 (`101596a8d5ba`) | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](quickstart.md#detection) · `examples/ray_data_detection.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/data/examples/batch_inference_object_detection.ipynb)
 
@@ -300,7 +347,7 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
 | CPU | — | 未验证 | — | 其他配置 |
-| CUDA | L1 · `e05f8d44` · `vllm_example.py` | L1 前置阻塞 | Jittor 前置阻塞 (`258704`) · PyTorch 前置阻塞 (`258704`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `vllm_example.py` | L1 前置阻塞 | Jittor 前置阻塞 (`27bf97ee03f3`) · PyTorch 前置阻塞 (`5b6bf1d0af8d`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -312,10 +359,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `distilbert.py`<br>`92efde5b` · 小型 DistilBERT，离线随机权重，验证 HTTP 200 和分类标签和分数范围，不评估模型质量<br>`90c501d0` · 小型 DistilBERT，离线随机权重，验证 HTTP 200 和分类标签和分数范围，不评估模型质量<br>`2f78cfaa` · 小型 DistilBERT，离线随机权重，验证 HTTP 200 和分类标签和分数范围，不评估模型质量 | 基线 L1 通过<br>锁定版 92efde5b 小型 DistilBERT 通过<br>90c501d0 小型 DistilBERT 通过<br>2f78cfaa 小型 DistilBERT 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 通过 · PyTorch 通过 · Slurm `305258`<br>Jittor 通过 · PyTorch 通过 · Slurm `304831` | 其他配置 |
-| CUDA | L1 · `e05f8d44` · `distilbert.py`<br>`92efde5b` · 小型 DistilBERT，离线随机权重，验证 HTTP 200 和分类标签和分数范围，不评估模型质量<br>`90c501d0` · 小型 DistilBERT，离线随机权重，验证 HTTP 200 和分类标签和分数范围，不评估模型质量<br>`2f78cfaa` · 小型 DistilBERT，离线随机权重，验证 HTTP 200 和分类标签和分数范围，不评估模型质量 | 基线 L1 失败<br>锁定版 92efde5b 小型 DistilBERT 通过<br>90c501d0 小型 DistilBERT 通过<br>2f78cfaa 小型 DistilBERT 失败 | Jittor 失败 (`258704`) · PyTorch 通过 (`258704`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 通过 · PyTorch 通过 · Slurm `305295`<br>Jittor 失败 · PyTorch 通过 · Slurm `304830` | 其他配置 |
+| CPU | L1 · `e05f8d44` · `distilbert.py`<br>`92efde5b` · 小型 DistilBERT，离线随机权重，验证 HTTP 200 和分类标签和分数范围，不评估模型质量<br>`90c501d0` · 小型 DistilBERT，离线随机权重，验证 HTTP 200 和分类标签和分数范围，不评估模型质量<br>`2f78cfaa` · 小型 DistilBERT，离线随机权重，验证 HTTP 200 和分类标签和分数范围，不评估模型质量 | 基线 L1 通过<br>锁定版 92efde5b 小型 DistilBERT 通过<br>90c501d0 小型 DistilBERT 通过<br>2f78cfaa 小型 DistilBERT 通过 | Jittor 通过 (`f6b78cefdffc`) · PyTorch 通过 (`bd37f15b9228`)<br>Jittor 通过 (`960e76084257`) · PyTorch 通过 (`783594747bd2`)<br>Jittor 通过 (`001e1173e4da`) · PyTorch 通过 (`a458c666135a`)<br>Jittor 通过 (`7d5385d311fb`) · PyTorch 通过 (`2eb2582f8c4c`) | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `distilbert.py`<br>`92efde5b` · 小型 DistilBERT，离线随机权重，验证 HTTP 200 和分类标签和分数范围，不评估模型质量<br>`90c501d0` · 小型 DistilBERT，离线随机权重，验证 HTTP 200 和分类标签和分数范围，不评估模型质量<br>`2f78cfaa` · 小型 DistilBERT，离线随机权重，验证 HTTP 200 和分类标签和分数范围，不评估模型质量 | 基线 L1 失败<br>锁定版 92efde5b 小型 DistilBERT 通过<br>90c501d0 小型 DistilBERT 通过<br>2f78cfaa 小型 DistilBERT 失败 | Jittor 失败 (`630f5f11f9d6`) · PyTorch 通过 (`03a97b3b734d`)<br>Jittor 通过 (`72d776cea0cb`) · PyTorch 通过 (`1ae1e443a61a`)<br>Jittor 通过 (`9960877bcf8f`) · PyTorch 通过 (`6cf069a48afa`)<br>Jittor 失败 (`5a21a7ff8d1e`) · PyTorch 通过 (`d4069f9e5606`) | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](workflows.md) · `examples/run_workflow.py sentiment`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/distilbert.py)
 
@@ -325,10 +375,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `image_classifier_example.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `image_classifier_example.py` | L1 通过 | Jittor 通过 (`258704`) · PyTorch 通过 (`258704`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `image_classifier_example.py` | L1 通过 | Jittor 通过 (`40e4ab5f7122`) · PyTorch 通过 (`b510cea6e2c7`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `image_classifier_example.py` | L1 通过 | Jittor 通过 (`23b56c69260d`) · PyTorch 通过 (`e4355c43d8eb`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](workflows.md) · `examples/run_workflow.py vision`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/resnet50_example.py)
 
@@ -339,7 +392,7 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
 | CPU | — | 未验证 | — | 其他配置 |
-| CUDA | L1 · `e05f8d44` · `object_detection.py` | L1 前置阻塞 | Jittor 前置阻塞 (`258704`) · PyTorch 前置阻塞 (`258704`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `object_detection.py` | L1 前置阻塞 | Jittor 前置阻塞 (`1d695a37f862`) · PyTorch 前置阻塞 (`bc8ecc0484df`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -352,7 +405,7 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
 | CPU | — | 未验证 | — | 其他配置 |
-| CUDA | L1 · `e05f8d44` · `stable_diffusion.py` | L1 失败 | Jittor 失败 (`258704`) · PyTorch 失败 (`258704`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `stable_diffusion.py` | L1 失败 | Jittor 失败 (`d5f5cad89ebc`) · PyTorch 失败 (`94367b6bd3d4`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -364,10 +417,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `policy_inference_after_training.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `policy_inference_after_training.py` | L1 通过 | Jittor 通过 (`dbacbf8bb038`) · PyTorch 通过 (`91c3af4118e0`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/inference)
 
@@ -377,10 +433,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `async_hyperband_example.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `async_hyperband_example.py` | L1 通过 | Jittor 通过 (`f44aafb9d053`) · PyTorch 通过 (`201a6d46d0c0`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/async_hyperband_example.py)
 
@@ -390,10 +449,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `hyperband_example.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `hyperband_example.py` | L1 通过 | Jittor 通过 (`04db8baa747b`) · PyTorch 通过 (`b7d9924d021e`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/hyperband_example.py)
 
@@ -403,10 +465,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `optuna_example.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `optuna_example.py` | L1 通过 | Jittor 通过 (`c40c3c70962d`) · PyTorch 通过 (`caebd33c57a7`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/optuna_example.py)
 
@@ -416,10 +481,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `hyperopt_conditional_search_space_example.py` | L1 通过 | Jittor 通过 (`260942`) · PyTorch 通过 (`260942`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `hyperopt_conditional_search_space_example.py` | L1 通过 | Jittor 通过 (`adbb4ac254c3`) · PyTorch 通过 (`7f3d54f1f183`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/hyperopt_conditional_search_space_example.py)
 
@@ -429,10 +497,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `bayesopt_example.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `bayesopt_example.py` | L1 通过 | Jittor 通过 (`016795bbed65`) · PyTorch 通过 (`d9b499d3154e`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/bayesopt_example.py)
 
@@ -442,10 +513,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `ax_example.py`<br>`92efde5b` · Ax 搜索，10 次试验<br>`5683a577` · Ax 搜索，10 次试验<br>`2f78cfaa` · Ax 搜索，10 次试验 | 基线 L1 失败<br>锁定版 92efde5b Ax 搜索 失败<br>5683a577 Ax 搜索 失败<br>2f78cfaa Ax 搜索 失败 | Jittor 失败 (`261706`) · PyTorch 通过 (`261706`)<br>Jittor 失败 · PyTorch 通过 · Slurm `312910`<br>Jittor 失败 · PyTorch 通过 · Slurm `306576`<br>Jittor 失败 · PyTorch 通过 · Slurm `304831` | 其他配置 |
+| CPU | L1 · `e05f8d44` · `ax_example.py`<br>`92efde5b` · Ax 搜索，10 次试验<br>`5683a577` · Ax 搜索，10 次试验<br>`2f78cfaa` · Ax 搜索，10 次试验<br>`c4d276d9` · Ax 搜索，10 次试验 | 基线 L1 失败<br>锁定版 92efde5b Ax 搜索 失败<br>5683a577 Ax 搜索 失败<br>2f78cfaa Ax 搜索 失败<br>c4d276d9 Ax 搜索 通过 | Jittor 失败 (`3afe92b1dd4b`) · PyTorch 通过 (`69ce2fb0f25b`)<br>Jittor 失败 (`5c22a63ed4bd`) · PyTorch 通过 (`1446bd55d733`)<br>Jittor 失败 (`2e5bd748c6ad`) · PyTorch 通过 (`a58c9f31a91c`)<br>Jittor 失败 (`46e03e401c70`) · PyTorch 通过 (`9b75426ee5cf`)<br>Jittor 通过 (`016ca7667131`) · PyTorch 通过 (`016ebaab145a`) | 其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/ax_example.py)
 
@@ -455,10 +529,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `bohb_example.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `bohb_example.py` | L1 通过 | Jittor 通过 (`92674092dcc9`) · PyTorch 通过 (`7bc2a1541f9d`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/bohb_example.py)
 
@@ -468,10 +545,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `nevergrad_example.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `nevergrad_example.py` | L1 通过 | Jittor 通过 (`516b4fd2c2a9`) · PyTorch 通过 (`e922bb593041`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/nevergrad_example.py)
 
@@ -481,10 +561,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `pbt_example.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `pbt_example.py` | L1 通过 | Jittor 通过 (`90adbcbef4f4`) · PyTorch 通过 (`5e008af0cc55`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/pbt_example.py)
 
@@ -494,10 +577,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `pb2_example.py` | L1 通过 | Jittor 通过 (`261506`) · PyTorch 通过 (`261506`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `pb2_example.py` | L1 通过 | Jittor 通过 (`b09af87e7597`) · PyTorch 通过 (`e965fd77d8d8`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/pb2_example.py)
 
@@ -507,10 +593,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `custom_func_checkpointing.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `custom_func_checkpointing.py` | L1 通过 | Jittor 通过 (`ebc6884c0910`) · PyTorch 通过 (`535352431b54`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/custom_func_checkpointing.py)
 
@@ -520,10 +609,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `logging_example.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `logging_example.py` | L1 通过 | Jittor 通过 (`66f3762bb812`) · PyTorch 通过 (`0b33adec9da5`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/logging_example.py)
 
@@ -533,10 +625,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `mlflow_example.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `mlflow_example.py` | L1 通过 | Jittor 通过 (`a048f89c52e6`) · PyTorch 通过 (`9637ef7c44c5`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/mlflow_example.py)
 
@@ -546,10 +641,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `accelerate_torch_trainer.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `accelerate_torch_trainer.py` | L1 通过 | Jittor 通过 (`258704`) · PyTorch 通过 (`258704`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `accelerate_torch_trainer.py` | L1 通过 | Jittor 通过 (`2e559692ab85`) · PyTorch 通过 (`5b1c0272c45d`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `accelerate_torch_trainer.py` | L1 通过 | Jittor 通过 (`d3c3ad34fb9a`) · PyTorch 通过 (`78985ec385c7`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](workflows.md) · `examples/run_workflow.py accelerate`
+
 
 [官方示例](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/accelerate)
 
@@ -560,7 +658,7 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
 | CPU | — | 未验证 | — | 其他配置 |
-| CUDA | L1 · `e05f8d44` · `deepspeed_torch_trainer.py` | L1 前置阻塞 | Jittor 前置阻塞 (`259195`) · PyTorch 通过 (`261594`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `deepspeed_torch_trainer.py` | L1 前置阻塞 | Jittor 前置阻塞 (`6dba2fae67e8`) · PyTorch 通过 (`4d5be021234c`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -572,10 +670,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `custom_datasource_example.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `custom_datasource_example.py` | L1 通过 | Jittor 通过 (`a9205cd46a66`) · PyTorch 通过 (`f3b6773bf0f3`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](ray-data-images.md) · `examples/ray_data_images.py roundtrip`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/data/doc_code/custom_datasource_example.py)
 
@@ -585,7 +686,7 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `lightning_exp_tracking_wandb.py` | L1 前置阻塞 | Jittor 前置阻塞 (`258702`) · PyTorch 前置阻塞 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `lightning_exp_tracking_wandb.py` | L1 前置阻塞 | Jittor 前置阻塞 (`fa6affd85410`) · PyTorch 前置阻塞 (`b4db30594efb`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
@@ -598,10 +699,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `lightning_exp_tracking_tensorboard.py`<br>`92efde5b` · Lightning TensorBoard，两个 CPU 训练进程，5 轮<br>`5683a577` · Lightning TensorBoard，两个 CPU 训练进程，5 轮<br>`2f78cfaa` · Lightning TensorBoard，两个 CPU 训练进程，5 轮 | 基线 L1 失败<br>锁定版 92efde5b 双进程训练 通过<br>5683a577 双进程训练 通过<br>2f78cfaa 双进程训练 失败 | Jittor 失败 (`261061`) · PyTorch 通过 (`261061`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 通过 · PyTorch 通过 · Slurm `306576`<br>Jittor 失败 · PyTorch 通过 · Slurm `304831` | 其他配置 |
+| CPU | L1 · `e05f8d44` · `lightning_exp_tracking_tensorboard.py`<br>`92efde5b` · Lightning TensorBoard，两个 CPU 训练进程，5 轮<br>`5683a577` · Lightning TensorBoard，两个 CPU 训练进程，5 轮<br>`2f78cfaa` · Lightning TensorBoard，两个 CPU 训练进程，5 轮 | 基线 L1 失败<br>锁定版 92efde5b 双进程训练 通过<br>5683a577 双进程训练 通过<br>2f78cfaa 双进程训练 失败 | Jittor 失败 (`7aa8f9edca9f`) · PyTorch 通过 (`9a21eae802eb`)<br>Jittor 通过 (`ba23c85bbdc3`) · PyTorch 通过 (`631d39d564f6`)<br>Jittor 通过 (`1d074b285332`) · PyTorch 通过 (`37920425fb6a`)<br>Jittor 失败 (`da7dbf84ee01`) · PyTorch 通过 (`228afb89e416`) | 其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](quickstart.md#lightning) · `examples/lightning_tensorboard.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/experiment_tracking/lightning_exp_tracking_tensorboard.py)
 
@@ -611,7 +715,7 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `lightning_exp_tracking_comet.py` | L1 前置阻塞 | Jittor 前置阻塞 (`258702`) · PyTorch 前置阻塞 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `lightning_exp_tracking_comet.py` | L1 前置阻塞 | Jittor 前置阻塞 (`2e504413bd3f`) · PyTorch 前置阻塞 (`bc07d12bbdf3`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
@@ -624,10 +728,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `custom_trainer.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `custom_trainer.py` | L1 通过 | Jittor 通过 (`887751e76f3f`) · PyTorch 通过 (`57efed85cf66`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/air/examples/custom_trainer.py)
 
@@ -637,10 +744,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `multiplexed.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `multiplexed.py` | L1 通过 | Jittor 通过 (`6961373a70dc`) · PyTorch 通过 (`0fa9b84762c1`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](workflows.md) · `examples/run_workflow.py multiplex`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/multiplexed.py)
 
@@ -650,10 +760,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `fastapi_example.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `fastapi_example.py` | L1 通过 | Jittor 通过 (`baee1ee87fa0`) · PyTorch 通过 (`a722728096c9`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/fastapi_example.py)
 
@@ -663,10 +776,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `gradio-integration.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `gradio-integration.py` | L1 通过 | Jittor 通过 (`c5bf0e8e78e1`) · PyTorch 通过 (`ef17a5db59ef`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](workflows.md) · `examples/run_workflow.py gradio`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/gradio-integration.py)
 
@@ -676,10 +792,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `http_guide.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `http_guide.py` | L1 通过 | Jittor 通过 (`f7f2b84b141c`) · PyTorch 通过 (`b0144361f81d`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/http_guide/http_guide.py)
 
@@ -689,10 +808,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `streaming_example.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `streaming_example.py` | L1 通过 | Jittor 通过 (`f0c6ec1e26ea`) · PyTorch 通过 (`05a6f19baeca`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/http_guide/streaming_example.py)
 
@@ -702,10 +824,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `websockets_example.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `websockets_example.py` | L1 通过 | Jittor 通过 (`73b532777ef9`) · PyTorch 通过 (`02d207b70560`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/http_guide/websockets_example.py)
 
@@ -715,10 +840,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `grpc_guide.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `grpc_guide.py` | L1 通过 | Jittor 通过 (`e9dc100ccf3d`) · PyTorch 通过 (`f9f720c95886`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](workflows.md) · `examples/run_workflow.py protobuf`
+
 
 [官方示例](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/grpc_proxy)
 
@@ -728,10 +856,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `chaining_example.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `chaining_example.py` | L1 通过 | Jittor 通过 (`1b6f170014e5`) · PyTorch 通过 (`7b9850ec9e32`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/model_composition)
 
@@ -741,10 +872,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `app_builder.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `app_builder.py` | L1 通过 | Jittor 通过 (`f4d46401e617`) · PyTorch 通过 (`9fe52c853824`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/app_builder.py)
 
@@ -754,10 +888,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `model_deployment.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `model_deployment.py` | L1 通过 | Jittor 通过 (`090db81d9399`) · PyTorch 通过 (`f1d79c2dc65f`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/configure_serve_deployment)
 
@@ -767,10 +904,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `autoscale_model_comp_example.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `autoscale_model_comp_example.py` | L1 通过 | Jittor 通过 (`8d57fb41c48c`) · PyTorch 通过 (`9f3abc7a114f`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/autoscale_model_comp_example.py)
 
@@ -780,10 +920,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `custom_request_router_app.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `custom_request_router_app.py` | L1 通过 | Jittor 通过 (`df35bc097779`) · PyTorch 通过 (`b0336fdf1dc8`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/custom_request_router_app.py)
 
@@ -793,10 +936,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `load_shedding.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `load_shedding.py` | L1 通过 | Jittor 通过 (`f43b31686590`) · PyTorch 通过 (`c86d1e0a1f1b`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/load_shedding.py)
 
@@ -806,10 +952,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `requests_best_practices.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `requests_best_practices.py` | L1 通过 | Jittor 通过 (`604b76840d81`) · PyTorch 通过 (`6b3f6d25c60d`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/requests_best_practices.py)
 
@@ -819,10 +968,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `sleepy_pid.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `sleepy_pid.py` | L1 通过 | Jittor 通过 (`97e5ba4f7d75`) · PyTorch 通过 (`bbb88b9cdc55`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](workflows.md) · `examples/run_workflow.py redeploy`
+
 
 [官方示例](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/fault_tolerance)
 
@@ -832,10 +984,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `custom_metric_snippet.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `custom_metric_snippet.py` | L1 通过 | Jittor 通过 (`4e35d33638a6`) · PyTorch 通过 (`184d066f359f`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/monitoring)
 
@@ -845,10 +1000,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `varying_deps.py` | L1 通过 | Jittor 通过 (`260942`) · PyTorch 通过 (`260942`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `varying_deps.py` | L1 通过 | Jittor 通过 (`3b9085f35ee2`) · PyTorch 通过 (`3b00df350178`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/varying_deps.py)
 
@@ -858,10 +1016,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `text_ml.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `text_ml.py` | L1 通过 | Jittor 通过 (`258704`) · PyTorch 通过 (`258704`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `text_ml.py` | L1 通过 | Jittor 通过 (`abe94ce4557b`) · PyTorch 通过 (`1b27a86ca077`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `text_ml.py` | L1 通过 | Jittor 通过 (`6fd821ca7cca`) · PyTorch 通过 (`44535c0487f9`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](workflows.md) · `examples/run_workflow.py summarize`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/production_guide/text_ml.py)
 
@@ -871,7 +1032,7 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `run_tune.py` | L1 失败 | Jittor 失败 (`260942`) · PyTorch 失败 (`260942`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `run_tune.py` | L1 失败 | Jittor 失败 (`665125871f93`) · PyTorch 失败 (`b484484f1ec8`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
@@ -884,10 +1045,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `custom_metrics_in_algorithm_training_step.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `custom_metrics_in_algorithm_training_step.py` | L1 通过 | Jittor 通过 (`258704`) · PyTorch 通过 (`258704`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `custom_metrics_in_algorithm_training_step.py` | L1 通过 | Jittor 通过 (`df98df89dfeb`) · PyTorch 通过 (`09e48f596fec`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `custom_metrics_in_algorithm_training_step.py` | L1 通过 | Jittor 通过 (`87c08b407adf`) · PyTorch 通过 (`46c5d2aa9823`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/metrics)
 
@@ -897,10 +1061,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `checkpoint_by_custom_criteria.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `checkpoint_by_custom_criteria.py` | L1 通过 | Jittor 通过 (`dfaf847b72af`) · PyTorch 通过 (`6f5bdd7064fa`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/checkpoints/continue_training_from_checkpoint.py)
 
@@ -910,7 +1077,7 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `onnx_torch_lstm.py` | L1 失败 | Jittor 失败 (`258702`) · PyTorch 失败 (`261506`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `onnx_torch_lstm.py` | L1 失败 | Jittor 失败 (`69ddd018a97f`) · PyTorch 失败 (`8f5de9be7e1d`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
@@ -923,10 +1090,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `custom_gym_env.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `custom_gym_env.py` | L1 通过 | Jittor 通过 (`258704`) · PyTorch 通过 (`258704`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `custom_gym_env.py` | L1 通过 | Jittor 通过 (`c5b5abdbb272`) · PyTorch 通过 (`61c2272bbe8a`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `custom_gym_env.py` | L1 通过 | Jittor 通过 (`ddc3af96d069`) · PyTorch 通过 (`4f9af2f6c02e`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/envs/custom_gym_env.py)
 
@@ -936,10 +1106,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `env_rendering_and_recording.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `env_rendering_and_recording.py` | L1 通过 | Jittor 通过 (`258704`) · PyTorch 通过 (`258704`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `env_rendering_and_recording.py` | L1 通过 | Jittor 通过 (`7a2e94bf6f49`) · PyTorch 通过 (`5525594040ec`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `env_rendering_and_recording.py` | L1 通过 | Jittor 通过 (`d036b73732ae`) · PyTorch 通过 (`73cf292d2eea`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/envs/env_rendering_and_recording.py)
 
@@ -949,10 +1122,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `async_gym_env_vectorization.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `async_gym_env_vectorization.py` | L1 通过 | Jittor 通过 (`258704`) · PyTorch 通过 (`258704`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `async_gym_env_vectorization.py` | L1 通过 | Jittor 通过 (`02454b6613ce`) · PyTorch 通过 (`ec20275ed7db`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `async_gym_env_vectorization.py` | L1 通过 | Jittor 通过 (`9a3b816714cf`) · PyTorch 通过 (`2e6e075a5c60`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/envs/async_gym_env_vectorization.py)
 
@@ -962,10 +1138,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `agents_act_in_sequence.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `agents_act_in_sequence.py` | L1 通过 | Jittor 通过 (`258704`) · PyTorch 通过 (`258704`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `agents_act_in_sequence.py` | L1 通过 | Jittor 通过 (`5b9400c5da9e`) · PyTorch 通过 (`6ffcb1f03061`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `agents_act_in_sequence.py` | L1 通过 | Jittor 通过 (`f254aa4a130a`) · PyTorch 通过 (`910da7acad47`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/envs/agents_act_in_sequence.py)
 
@@ -975,10 +1154,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `env_w_protobuf_observations.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `env_w_protobuf_observations.py` | L1 通过 | Jittor 通过 (`258704`) · PyTorch 通过 (`258704`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `env_w_protobuf_observations.py` | L1 通过 | Jittor 通过 (`3ca4abb9a996`) · PyTorch 通过 (`f2d6aa0e6933`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `env_w_protobuf_observations.py` | L1 通过 | Jittor 通过 (`948dedcbbc5b`) · PyTorch 通过 (`038360ab4da0`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/envs/env_w_protobuf_observations.py)
 
@@ -988,8 +1170,8 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `env_connecting_to_rllib_w_tcp_client.py` | L1 证据不足 | Jittor 证据不足 (`258702`) · PyTorch 证据不足 (`258702`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `env_connecting_to_rllib_w_tcp_client.py` | L1 证据不足 | Jittor 证据不足 (`258704`) · PyTorch 证据不足 (`258704`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `env_connecting_to_rllib_w_tcp_client.py` | L1 证据不足 | Jittor 证据不足 (`39cbebe25235`) · PyTorch 证据不足 (`3e73756b6107`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `env_connecting_to_rllib_w_tcp_client.py` | L1 证据不足 | Jittor 证据不足 (`03bf7776400c`) · PyTorch 证据不足 (`1e9f34b17670`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -1001,7 +1183,7 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `unity3d_env_local.py` | L1 前置阻塞 | Jittor 前置阻塞 (`258702`) · PyTorch 前置阻塞 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `unity3d_env_local.py` | L1 前置阻塞 | Jittor 前置阻塞 (`6409a1e91015`) · PyTorch 前置阻塞 (`013a502d83f6`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
@@ -1014,10 +1196,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `bandit_envs_recommender_system.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `bandit_envs_recommender_system.py` | L1 通过 | Jittor 通过 (`a378356338f2`) · PyTorch 通过 (`3ec28178856c`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/envs/classes/multi_agent/bandit_envs_recommender_system.py)
 
@@ -1027,10 +1212,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `custom_lstm_rl_module.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `custom_lstm_rl_module.py` | L1 通过 | Jittor 通过 (`258704`) · PyTorch 通过 (`258704`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `custom_lstm_rl_module.py` | L1 通过 | Jittor 通过 (`9bca3e660e05`) · PyTorch 通过 (`ebe27e7063b7`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `custom_lstm_rl_module.py` | L1 通过 | Jittor 通过 (`a1b87dbd6bc9`) · PyTorch 通过 (`b3ad159ca1ce`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/rl_modules/custom_cnn_rl_module.py)
 
@@ -1040,10 +1228,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `action_masking_rl_module.py`<br>`92efde5b` · 在 Torch 模型配置中显式选用 ReLU<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU | 基线 L1 失败<br>锁定版 92efde5b 显式激活层 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过 | Jittor 失败 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 失败 · PyTorch 通过 · Slurm `304831`<br>Jittor 通过 · PyTorch 通过 · Slurm `304845` | 其他配置 |
-| CUDA | L1 · `e05f8d44` · `action_masking_rl_module.py`<br>`92efde5b` · 在 Torch 模型配置中显式选用 ReLU<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU | 基线 L1 失败<br>锁定版 92efde5b 显式激活层 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过 | Jittor 失败 (`258704`) · PyTorch 通过 (`258704`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 失败 · PyTorch 通过 · Slurm `304830`<br>Jittor 通过 · PyTorch 通过 · Slurm `304963` | 其他配置 |
+| CPU | L1 · `e05f8d44` · `action_masking_rl_module.py`<br>`92efde5b` · 在 Torch 模型配置中显式选用 ReLU<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU | 基线 L1 失败<br>锁定版 92efde5b 显式激活层 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过 | Jittor 失败 (`e523fc2947fe`) · PyTorch 通过 (`e57f8704b271`)<br>Jittor 通过 (`f2e190da6653`) · PyTorch 通过 (`1fa1b3c901ed`)<br>Jittor 失败 (`c6afa07fdfc1`) · PyTorch 通过 (`bed537d53983`)<br>Jittor 通过 (`b6a499096503`) · PyTorch 通过 (`db8bf3fd5c58`) | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `action_masking_rl_module.py`<br>`92efde5b` · 在 Torch 模型配置中显式选用 ReLU<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU | 基线 L1 失败<br>锁定版 92efde5b 显式激活层 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过 | Jittor 失败 (`70c2b947084e`) · PyTorch 通过 (`cdcd8fcd811d`)<br>Jittor 通过 (`ed4235f3f083`) · PyTorch 通过 (`e13547465941`)<br>Jittor 失败 (`622284f9b3c5`) · PyTorch 通过 (`c5d2356a6c39`)<br>Jittor 通过 (`84b6e755df63`) · PyTorch 通过 (`e949eb01934d`) | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](rllib-config.md#activations) · `action_masking_rl_module.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/rl_modules/action_masking_rl_module.py)
 
@@ -1053,10 +1244,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `migrate_modelv2_to_new_api_stack_by_config.py`<br>`92efde5b` · 策略迁移，回报阈值 350<br>`5683a577` · 策略迁移，回报阈值 350<br>`2f78cfaa` · 策略迁移，回报阈值 350 | 基线 L1 失败<br>锁定版 92efde5b 策略迁移 失败<br>5683a577 策略迁移 失败<br>2f78cfaa 策略迁移 失败 | Jittor 失败 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 失败 · PyTorch 通过 · Slurm `312910`<br>Jittor 失败 · PyTorch 通过 · Slurm `306733`<br>Jittor 失败 · PyTorch 通过 · Slurm `304831` | 其他配置 |
+| CPU | L1 · `e05f8d44` · `migrate_modelv2_to_new_api_stack_by_config.py`<br>`92efde5b` · 策略迁移，回报阈值 350<br>`5683a577` · 策略迁移，回报阈值 350<br>`2f78cfaa` · 策略迁移，回报阈值 350<br>`c4d276d9` · 策略迁移，回报阈值 350 | 基线 L1 失败<br>锁定版 92efde5b 策略迁移 失败<br>5683a577 策略迁移 失败<br>2f78cfaa 策略迁移 失败<br>c4d276d9 策略迁移 通过 | Jittor 失败 (`9482ef856d99`) · PyTorch 通过 (`08ea24a78083`)<br>Jittor 失败 (`ae03408dd5fb`) · PyTorch 通过 (`0d7873f1edb0`)<br>Jittor 失败 (`efc5c71b333e`) · PyTorch 通过 (`32d5bbade7d1`)<br>Jittor 失败 (`db25d1512c13`) · PyTorch 通过 (`f437ccb86875`)<br>Jittor 通过 (`3a9e031efb8f`) · PyTorch 通过 (`a81e8a3b2310`) | 其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/rl_modules/migrate_modelv2_to_new_api_stack_by_config.py)
 
@@ -1066,10 +1260,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `pretraining_single_agent_training_multi_agent.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `pretraining_single_agent_training_multi_agent.py` | L1 通过 | Jittor 通过 (`89cb95a30a7f`) · PyTorch 通过 (`df1617aee951`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/rl_modules/pretraining_single_agent_training_multi_agent.py)
 
@@ -1079,10 +1276,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `single_agent_observation_preprocessor.py`<br>`92efde5b` · 代表配置<br>`90c501d0` · 代表配置<br>`2f78cfaa` · 代表配置 | 基线 L1 失败<br>锁定版 92efde5b 代表配置 通过<br>90c501d0 代表配置 通过<br>2f78cfaa 代表配置 失败 | Jittor 失败 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 通过 · PyTorch 通过 · Slurm `305258`<br>Jittor 失败 · PyTorch 通过 · Slurm `304831` | 其他配置 |
-| CUDA | L1 · `e05f8d44` · `single_agent_observation_preprocessor.py`<br>`92efde5b` · 代表配置<br>`90c501d0` · 代表配置<br>`2f78cfaa` · 代表配置 | 基线 L1 失败<br>锁定版 92efde5b 代表配置 通过<br>90c501d0 代表配置 通过<br>2f78cfaa 代表配置 失败 | Jittor 失败 (`258704`) · PyTorch 通过 (`258704`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 通过 · PyTorch 通过 · Slurm `305295`<br>Jittor 失败 · PyTorch 通过 · Slurm `304830` | 其他配置 |
+| CPU | L1 · `e05f8d44` · `single_agent_observation_preprocessor.py`<br>`92efde5b` · 代表配置<br>`90c501d0` · 代表配置<br>`2f78cfaa` · 代表配置 | 基线 L1 失败<br>锁定版 92efde5b 代表配置 通过<br>90c501d0 代表配置 通过<br>2f78cfaa 代表配置 失败 | Jittor 失败 (`f8b9b9f7887c`) · PyTorch 通过 (`313feb7fcdda`)<br>Jittor 通过 (`67b5fdebabdf`) · PyTorch 通过 (`e20c7aa4ac5a`)<br>Jittor 通过 (`fc1d9574054e`) · PyTorch 通过 (`6d3f9fa228cf`)<br>Jittor 失败 (`3a6be50d3546`) · PyTorch 通过 (`ddd77d5ab75c`) | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `single_agent_observation_preprocessor.py`<br>`92efde5b` · 代表配置<br>`90c501d0` · 代表配置<br>`2f78cfaa` · 代表配置 | 基线 L1 失败<br>锁定版 92efde5b 代表配置 通过<br>90c501d0 代表配置 通过<br>2f78cfaa 代表配置 失败 | Jittor 失败 (`4b144e480c4f`) · PyTorch 通过 (`74b2327c6992`)<br>Jittor 通过 (`de2c42d32140`) · PyTorch 通过 (`d4cb8f1a35df`)<br>Jittor 通过 (`4a45163c9eaf`) · PyTorch 通过 (`115ab7790113`)<br>Jittor 失败 (`8512003a2957`) · PyTorch 通过 (`1698623b231a`) | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/connectors/single_agent_observation_preprocessor.py)
 
@@ -1092,10 +1292,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `flatten_observations_dict_space.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `flatten_observations_dict_space.py` | L1 通过 | Jittor 通过 (`258704`) · PyTorch 通过 (`258704`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `flatten_observations_dict_space.py` | L1 通过 | Jittor 通过 (`0048618998a9`) · PyTorch 通过 (`eed3416285e4`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `flatten_observations_dict_space.py` | L1 通过 | Jittor 通过 (`2d211df7eaea`) · PyTorch 通过 (`13fb76247680`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/connectors/flatten_observations_dict_space.py)
 
@@ -1105,10 +1308,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `frame_stacking.py`<br>`92efde5b` · 在 Torch 模型配置中显式选用 ReLU<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU | 基线 L1 失败<br>锁定版 92efde5b 显式激活层 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过 | Jittor 失败 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 失败 · PyTorch 通过 · Slurm `304831`<br>Jittor 通过 · PyTorch 通过 · Slurm `304845` | 其他配置 |
-| CUDA | L1 · `e05f8d44` · `frame_stacking.py`<br>`92efde5b` · 在 Torch 模型配置中显式选用 ReLU<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU | 基线 L1 失败<br>锁定版 92efde5b 显式激活层 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过 | Jittor 失败 (`258704`) · PyTorch 通过 (`258704`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 失败 · PyTorch 通过 · Slurm `304830`<br>Jittor 通过 · PyTorch 通过 · Slurm `304963` | 其他配置 |
+| CPU | L1 · `e05f8d44` · `frame_stacking.py`<br>`92efde5b` · 在 Torch 模型配置中显式选用 ReLU<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU | 基线 L1 失败<br>锁定版 92efde5b 显式激活层 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过 | Jittor 失败 (`0d8d3d14b879`) · PyTorch 通过 (`a83c740b9731`)<br>Jittor 通过 (`25a383f4b67b`) · PyTorch 通过 (`6c8bfaf308d7`)<br>Jittor 失败 (`7aec72b443b9`) · PyTorch 通过 (`9388b645316c`)<br>Jittor 通过 (`76d305fac5ce`) · PyTorch 通过 (`9df162b845fb`) | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `frame_stacking.py`<br>`92efde5b` · 在 Torch 模型配置中显式选用 ReLU<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU | 基线 L1 失败<br>锁定版 92efde5b 显式激活层 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过 | Jittor 失败 (`d18d36507f04`) · PyTorch 通过 (`785515d9d6ff`)<br>Jittor 通过 (`ecad70c46331`) · PyTorch 通过 (`dc6b49b64232`)<br>Jittor 失败 (`5b78366e230e`) · PyTorch 通过 (`ac09aa035edd`)<br>Jittor 通过 (`b932f90a85d2`) · PyTorch 通过 (`805f151f2fc9`) | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](rllib-config.md#activations) · `frame_stacking.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/connectors/frame_stacking.py)
 
@@ -1118,10 +1324,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `mean_std_filtering.py`<br>`92efde5b` · 在 Torch 模型配置中显式选用 ReLU<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU | 基线 L1 失败<br>锁定版 92efde5b 显式激活层 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过 | Jittor 失败 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 失败 · PyTorch 通过 · Slurm `304831`<br>Jittor 通过 · PyTorch 通过 · Slurm `304845` | 其他配置 |
-| CUDA | L1 · `e05f8d44` · `mean_std_filtering.py`<br>`92efde5b` · 在 Torch 模型配置中显式选用 ReLU<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU | 基线 L1 失败<br>锁定版 92efde5b 显式激活层 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过 | Jittor 失败 (`258704`) · PyTorch 通过 (`258704`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 失败 · PyTorch 通过 · Slurm `304830`<br>Jittor 通过 · PyTorch 通过 · Slurm `304963` | 其他配置 |
+| CPU | L1 · `e05f8d44` · `mean_std_filtering.py`<br>`92efde5b` · 在 Torch 模型配置中显式选用 ReLU<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU | 基线 L1 失败<br>锁定版 92efde5b 显式激活层 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过 | Jittor 失败 (`c5f66332a56e`) · PyTorch 通过 (`5af8877e41f9`)<br>Jittor 通过 (`9c60b0b1db1c`) · PyTorch 通过 (`a9110a312c63`)<br>Jittor 失败 (`f1ea6f926eea`) · PyTorch 通过 (`1fabd4dc266e`)<br>Jittor 通过 (`238a71c14fc5`) · PyTorch 通过 (`1879efac3af0`) | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `mean_std_filtering.py`<br>`92efde5b` · 在 Torch 模型配置中显式选用 ReLU<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU | 基线 L1 失败<br>锁定版 92efde5b 显式激活层 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过 | Jittor 失败 (`3dfd73a47dec`) · PyTorch 通过 (`cf1fefcff2d5`)<br>Jittor 通过 (`57e87ee14cc4`) · PyTorch 通过 (`03cace0344dc`)<br>Jittor 失败 (`98af2102050d`) · PyTorch 通过 (`d666d2bab8e6`)<br>Jittor 通过 (`c6a9e6750850`) · PyTorch 通过 (`7f0268c1ab12`) | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](rllib-config.md#activations) · `mean_std_filtering.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/connectors/mean_std_filtering.py)
 
@@ -1131,10 +1340,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `prev_actions_prev_rewards.py`<br>`92efde5b` · 代表配置<br>`90c501d0` · 代表配置<br>`2f78cfaa` · 代表配置 | 基线 L1 失败<br>锁定版 92efde5b 代表配置 通过<br>90c501d0 代表配置 通过<br>2f78cfaa 代表配置 失败 | Jittor 失败 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 通过 · PyTorch 通过 · Slurm `305258`<br>Jittor 失败 · PyTorch 通过 · Slurm `304831` | 其他配置 |
-| CUDA | L1 · `e05f8d44` · `prev_actions_prev_rewards.py`<br>`92efde5b` · 代表配置<br>`90c501d0` · 代表配置<br>`2f78cfaa` · 代表配置 | 基线 L1 失败<br>锁定版 92efde5b 代表配置 通过<br>90c501d0 代表配置 通过<br>2f78cfaa 代表配置 失败 | Jittor 失败 (`258704`) · PyTorch 通过 (`258704`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 通过 · PyTorch 通过 · Slurm `305295`<br>Jittor 失败 · PyTorch 通过 · Slurm `304830` | 其他配置 |
+| CPU | L1 · `e05f8d44` · `prev_actions_prev_rewards.py`<br>`92efde5b` · 代表配置<br>`90c501d0` · 代表配置<br>`2f78cfaa` · 代表配置 | 基线 L1 失败<br>锁定版 92efde5b 代表配置 通过<br>90c501d0 代表配置 通过<br>2f78cfaa 代表配置 失败 | Jittor 失败 (`2feddcdb8121`) · PyTorch 通过 (`2e7f4f79b779`)<br>Jittor 通过 (`a9cf497b50af`) · PyTorch 通过 (`6981b4fb600d`)<br>Jittor 通过 (`dfb349ec0d79`) · PyTorch 通过 (`a055b34f7c57`)<br>Jittor 失败 (`1a93b78573a1`) · PyTorch 通过 (`4beafedae740`) | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `prev_actions_prev_rewards.py`<br>`92efde5b` · 代表配置<br>`90c501d0` · 代表配置<br>`2f78cfaa` · 代表配置 | 基线 L1 失败<br>锁定版 92efde5b 代表配置 通过<br>90c501d0 代表配置 通过<br>2f78cfaa 代表配置 失败 | Jittor 失败 (`37a6ada63c2f`) · PyTorch 通过 (`7f6249cc4ee1`)<br>Jittor 通过 (`f483669ca478`) · PyTorch 通过 (`b74eed4bab7c`)<br>Jittor 通过 (`2add00e92877`) · PyTorch 通过 (`2dd8331259f0`)<br>Jittor 失败 (`21bb903667ee`) · PyTorch 通过 (`7a4214a9c140`) | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/connectors/prev_actions_prev_rewards.py)
 
@@ -1144,10 +1356,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `custom_evaluation.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `custom_evaluation.py` | L1 通过 | Jittor 通过 (`258704`) · PyTorch 通过 (`258704`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `custom_evaluation.py` | L1 通过 | Jittor 通过 (`e17a764c4138`) · PyTorch 通过 (`71259dc2f69d`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `custom_evaluation.py` | L1 通过 | Jittor 通过 (`bc8a43008021`) · PyTorch 通过 (`a1c96d970cd4`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/evaluation/custom_evaluation.py)
 
@@ -1157,10 +1372,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `evaluation_parallel_to_training.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `evaluation_parallel_to_training.py` | L1 通过 | Jittor 通过 (`258704`) · PyTorch 通过 (`258704`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `evaluation_parallel_to_training.py` | L1 通过 | Jittor 通过 (`421a7289424d`) · PyTorch 通过 (`b03d803d90cb`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `evaluation_parallel_to_training.py` | L1 通过 | Jittor 通过 (`11b640e18f34`) · PyTorch 通过 (`bbe72cc40888`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/evaluation/evaluation_parallel_to_training.py)
 
@@ -1170,8 +1388,8 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `deterministic_sampling_and_training.py` | L1 失败 | Jittor 失败 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `deterministic_sampling_and_training.py` | L1 通过 | Jittor 通过 (`258704`) · PyTorch 通过 (`258704`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `deterministic_sampling_and_training.py` | L1 失败 | Jittor 失败 (`a0da276fe3ca`) · PyTorch 通过 (`b1fdb6fc4141`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `deterministic_sampling_and_training.py` | L1 通过 | Jittor 通过 (`83a2bdbc174b`) · PyTorch 通过 (`ccbd478faec8`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -1183,7 +1401,7 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `ppo_load_rl_modules.py` | L1 失败 | Jittor 失败 (`258702`) · PyTorch 失败 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `ppo_load_rl_modules.py` | L1 失败 | Jittor 失败 (`41a7886f15ce`) · PyTorch 失败 (`c6a7e8c8f6d5`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
@@ -1196,10 +1414,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `ppo_with_custom_loss_fn.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `ppo_with_custom_loss_fn.py` | L1 通过 | Jittor 通过 (`258704`) · PyTorch 通过 (`258704`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `ppo_with_custom_loss_fn.py` | L1 通过 | Jittor 通过 (`a49b7ad6d68a`) · PyTorch 通过 (`f5173a94e400`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `ppo_with_custom_loss_fn.py` | L1 通过 | Jittor 通过 (`e697979c2ece`) · PyTorch 通过 (`74847078c8ba`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/learners/ppo_with_custom_loss_fn.py)
 
@@ -1209,10 +1430,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `ppo_with_torch_lr_schedulers.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `ppo_with_torch_lr_schedulers.py` | L1 通过 | Jittor 通过 (`258704`) · PyTorch 通过 (`258704`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `ppo_with_torch_lr_schedulers.py` | L1 通过 | Jittor 通过 (`e8bdebd58831`) · PyTorch 通过 (`2bc0cf6a70cd`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `ppo_with_torch_lr_schedulers.py` | L1 通过 | Jittor 通过 (`57acea7cc200`) · PyTorch 通过 (`ee2584956403`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/learners/ppo_with_torch_lr_schedulers.py)
 
@@ -1222,10 +1446,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `separate_vf_lr_and_optimizer.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `separate_vf_lr_and_optimizer.py` | L1 通过 | Jittor 通过 (`258704`) · PyTorch 通过 (`258704`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `separate_vf_lr_and_optimizer.py` | L1 通过 | Jittor 通过 (`d94482acf908`) · PyTorch 通过 (`c12740e77d4c`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `separate_vf_lr_and_optimizer.py` | L1 通过 | Jittor 通过 (`3ed1cff89069`) · PyTorch 通过 (`d04dbd606e51`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/learners/separate_vf_lr_and_optimizer.py)
 
@@ -1235,10 +1462,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `autoregressive_actions.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `autoregressive_actions.py` | L1 通过 | Jittor 通过 (`258704`) · PyTorch 通过 (`258704`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `autoregressive_actions.py` | L1 通过 | Jittor 通过 (`3ccccd0578e7`) · PyTorch 通过 (`246e9c655f9b`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `autoregressive_actions.py` | L1 通过 | Jittor 通过 (`cb1a8ba4d188`) · PyTorch 通过 (`7a163e0d4e6a`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/actions/autoregressive_actions.py)
 
@@ -1248,10 +1478,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `custom_action_distribution.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `custom_action_distribution.py` | L1 通过 | Jittor 通过 (`258704`) · PyTorch 通过 (`258704`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `custom_action_distribution.py` | L1 通过 | Jittor 通过 (`dbcb6b0d466e`) · PyTorch 通过 (`e2cf0584c745`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `custom_action_distribution.py` | L1 通过 | Jittor 通过 (`a861e0957550`) · PyTorch 通过 (`e77113ad35ca`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/actions/custom_action_distribution.py)
 
@@ -1261,10 +1494,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `nested_action_spaces.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `nested_action_spaces.py` | L1 通过 | Jittor 通过 (`258704`) · PyTorch 通过 (`258704`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `nested_action_spaces.py` | L1 通过 | Jittor 通过 (`edf93d71a488`) · PyTorch 通过 (`36da85eb6776`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `nested_action_spaces.py` | L1 通过 | Jittor 通过 (`f7ff9a5dbb96`) · PyTorch 通过 (`b256c9174522`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/actions/nested_action_spaces.py)
 
@@ -1274,10 +1510,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `multi_agent_cartpole.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `multi_agent_cartpole.py` | L1 通过 | Jittor 通过 (`258704`) · PyTorch 通过 (`258704`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `multi_agent_cartpole.py` | L1 通过 | Jittor 通过 (`4b6f0e99abea`) · PyTorch 通过 (`cecc58d611d1`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `multi_agent_cartpole.py` | L1 通过 | Jittor 通过 (`c9545e3fa836`) · PyTorch 通过 (`6a79652c64a8`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/multi_agent/multi_agent_cartpole.py)
 
@@ -1287,10 +1526,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `custom_heuristic_policy.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `custom_heuristic_policy.py` | L1 通过 | Jittor 通过 (`258704`) · PyTorch 通过 (`258704`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `custom_heuristic_policy.py` | L1 通过 | Jittor 通过 (`09728e0bc551`) · PyTorch 通过 (`111f71a77a21`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `custom_heuristic_policy.py` | L1 通过 | Jittor 通过 (`74ee4c6ab1fc`) · PyTorch 通过 (`8cb26b844762`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/multi_agent/custom_heuristic_policy.py)
 
@@ -1300,10 +1542,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `pettingzoo_independent_learning.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `pettingzoo_independent_learning.py` | L1 通过 | Jittor 通过 (`258704`) · PyTorch 通过 (`258704`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `pettingzoo_independent_learning.py` | L1 通过 | Jittor 通过 (`195be0543628`) · PyTorch 通过 (`c40b5ba652d4`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `pettingzoo_independent_learning.py` | L1 通过 | Jittor 通过 (`3de6073dc649`) · PyTorch 通过 (`c5343ef4d866`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/multi_agent/pettingzoo_independent_learning.py)
 
@@ -1313,10 +1558,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `pettingzoo_parameter_sharing.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `pettingzoo_parameter_sharing.py` | L1 通过 | Jittor 通过 (`258704`) · PyTorch 通过 (`258704`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `pettingzoo_parameter_sharing.py` | L1 通过 | Jittor 通过 (`1214bad2dba1`) · PyTorch 通过 (`d7c2c3e5e982`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `pettingzoo_parameter_sharing.py` | L1 通过 | Jittor 通过 (`38852d75fcbf`) · PyTorch 通过 (`435d65460a07`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/multi_agent/pettingzoo_parameter_sharing.py)
 
@@ -1326,10 +1574,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `self_play_with_open_spiel.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `self_play_with_open_spiel.py` | L1 通过 | Jittor 通过 (`258704`) · PyTorch 通过 (`258704`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `self_play_with_open_spiel.py` | L1 通过 | Jittor 通过 (`85db9ee7341f`) · PyTorch 通过 (`f974f4d2cb41`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `self_play_with_open_spiel.py` | L1 通过 | Jittor 通过 (`b5fb26ce2c19`) · PyTorch 通过 (`96b78c19b06b`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/multi_agent/self_play_with_open_spiel.py)
 
@@ -1339,10 +1590,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `centralized_critic.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `centralized_critic.py` | L1 通过 | Jittor 通过 (`3a3c4a9e61d8`) · PyTorch 通过 (`1e2ed9c936d1`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/centralized_critic.py)
 
@@ -1352,7 +1606,7 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `replay_buffer_api.py` | L1 失败 | Jittor 失败 (`258702`) · PyTorch 失败 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `replay_buffer_api.py` | L1 失败 | Jittor 失败 (`a1cbd4c66b15`) · PyTorch 失败 (`2b8ff67554b0`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
@@ -1365,10 +1619,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `cartpole_recording.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `cartpole_recording.py` | L1 通过 | Jittor 通过 (`b11fcf67536d`) · PyTorch 通过 (`878c97ef96e6`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/offline_rl/cartpole_recording.py)
 
@@ -1378,7 +1635,7 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `custom_input_api.py` | L1 失败 | Jittor 失败 (`258702`) · PyTorch 失败 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `custom_input_api.py` | L1 失败 | Jittor 失败 (`0231eb7ceb02`) · PyTorch 失败 (`19c9b78205f2`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
@@ -1391,10 +1648,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `offline_rl.py`<br>`92efde5b` · 在 Torch 模型配置中显式选用 ReLU<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU | 基线 L1 失败<br>锁定版 92efde5b 显式激活层 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过 | Jittor 失败 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 失败 · PyTorch 通过 · Slurm `304831`<br>Jittor 通过 · PyTorch 通过 · Slurm `304845` | 其他配置 |
+| CPU | L1 · `e05f8d44` · `offline_rl.py`<br>`92efde5b` · 在 Torch 模型配置中显式选用 ReLU<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU | 基线 L1 失败<br>锁定版 92efde5b 显式激活层 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过 | Jittor 失败 (`50d8a0d4e383`) · PyTorch 通过 (`cdcc1de1781b`)<br>Jittor 通过 (`26ff0666d347`) · PyTorch 通过 (`c7b17f872064`)<br>Jittor 失败 (`92a284633d5a`) · PyTorch 通过 (`d49b5d1cbc01`)<br>Jittor 通过 (`c4e0ae660f05`) · PyTorch 通过 (`c9b2d09ad244`) | 其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](rllib-config.md#activations) · `offline_rl.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/offline_rl/offline_rl.py)
 
@@ -1404,10 +1664,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `train_w_bc_finetune_w_ppo.py`<br>`92efde5b` · 在 Torch 模型配置中显式选用 ReLU<br>`5683a577` · 在 Torch 模型配置中显式选用 ReLU<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU | 基线 L1 失败<br>锁定版 92efde5b 显式激活层 失败<br>5683a577 显式激活层 失败<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 失败 | Jittor 失败 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 失败 · PyTorch 通过 · Slurm `312910`<br>Jittor 失败 · PyTorch 通过 · Slurm `306733`<br>Jittor 失败 · PyTorch 通过 · Slurm `304831`<br>Jittor 失败 · PyTorch 通过 · Slurm `305135` | 其他配置 |
+| CPU | L1 · `e05f8d44` · `train_w_bc_finetune_w_ppo.py`<br>`92efde5b` · 在 Torch 模型配置中显式选用 ReLU<br>`5683a577` · 在 Torch 模型配置中显式选用 ReLU<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU<br>`c4d276d9` · 在 Torch 模型配置中显式选用 ReLU · PPO 微调前回报 ≥ 200，微调后 ≥ 250 | 基线 L1 失败<br>锁定版 92efde5b 显式激活层 失败<br>5683a577 显式激活层 失败<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 失败<br>c4d276d9 显式激活层 通过 | Jittor 失败 (`37dca87e5fc9`) · PyTorch 通过 (`c18925375271`)<br>Jittor 失败 (`d7da0048e9ba`) · PyTorch 通过 (`83be78e5e02b`)<br>Jittor 失败 (`605ad5c29149`) · PyTorch 通过 (`20bb850f553f`)<br>Jittor 失败 (`591414a35acb`) · PyTorch 通过 (`c4452b000de6`)<br>Jittor 失败 (`9790feeda35c`) · PyTorch 通过 (`293b693aa17a`)<br>Jittor 通过 (`6ca9903c3f5f`) · PyTorch 通过 (`63835a0541d3`) | 其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](rllib-config.md#activations) · `train_w_bc_finetune_w_ppo.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/offline_rl/train_w_bc_finetune_w_ppo.py)
 
@@ -1417,10 +1680,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `custom_experiment.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `custom_experiment.py` | L1 通过 | Jittor 通过 (`0dd1dbd813c3`) · PyTorch 通过 (`cc8421614763`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/ray_tune/custom_experiment.py)
 
@@ -1430,10 +1696,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `custom_logger.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `custom_logger.py` | L1 通过 | Jittor 通过 (`ba74acb7d7e6`) · PyTorch 通过 (`9409b77e3d75`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/ray_tune/custom_logger.py)
 
@@ -1443,10 +1712,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `custom_progress_reporter.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `custom_progress_reporter.py` | L1 通过 | Jittor 通过 (`eace01877528`) · PyTorch 通过 (`49569b6ccb25`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/ray_tune/custom_progress_reporter.py)
 
@@ -1457,9 +1729,12 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
 | CPU | — | 未验证 | — | 其他配置 |
-| CUDA | L1 · `e05f8d44` · `float16_training_and_inference.py` | L1 通过 | Jittor 通过 (`258704`) · PyTorch 通过 (`258704`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `float16_training_and_inference.py` | L1 通过 | Jittor 通过 (`19976f140920`) · PyTorch 通过 (`882d69b42bfa`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/gpus/float16_training_and_inference.py)
 
@@ -1470,9 +1745,12 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
 | CPU | — | 未验证 | — | 其他配置 |
-| CUDA | L1 · `e05f8d44` · `fractional_gpus_per_learner.py` | L1 通过 | Jittor 通过 (`258704`) · PyTorch 通过 (`258704`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `fractional_gpus_per_learner.py` | L1 通过 | Jittor 通过 (`7320bd2b1e19`) · PyTorch 通过 (`74f817294ec4`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/gpus/fractional_gpus_per_learner.py)
 
@@ -1483,9 +1761,12 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
 | CPU | — | 未验证 | — | 其他配置 |
-| CUDA | L1 · `e05f8d44` · `gpus_on_env_runners.py` | L1 通过 | Jittor 通过 (`258704`) · PyTorch 通过 (`258704`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `gpus_on_env_runners.py` | L1 通过 | Jittor 通过 (`c346732b3bc4`) · PyTorch 通过 (`6cfecf722335`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/gpus/gpus_on_env_runners.py)
 
@@ -1495,10 +1776,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `crashing_and_stalling_env.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `crashing_and_stalling_env.py` | L1 通过 | Jittor 通过 (`258704`) · PyTorch 通过 (`258704`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `crashing_and_stalling_env.py` | L1 通过 | Jittor 通过 (`203d4fde8c43`) · PyTorch 通过 (`ac423e4887c6`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `crashing_and_stalling_env.py` | L1 通过 | Jittor 通过 (`d1bada511d09`) · PyTorch 通过 (`46c340bbd434`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/fault_tolerance)
 
@@ -1509,9 +1793,12 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
 | CPU | — | 未验证 | — | 其他配置 |
-| CUDA | L1 · `e05f8d44` · `nccl_allreduce_example.py` | L1 通过† | Jittor 通过 (`259417`) · PyTorch 通过 (`259417`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `nccl_allreduce_example.py` | L1 通过† | Jittor 通过 (`49f1d58cbe00`) · PyTorch 通过 (`d8d9bd8dd787`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/util/collective/examples/nccl_allreduce_example.py)
 
@@ -1522,9 +1809,12 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
 | CPU | — | 未验证 | — | 其他配置 |
-| CUDA | L1 · `e05f8d44` · `nccl_p2p_example_multigpu.py` | L1 通过† | Jittor 通过 (`259417`) · PyTorch 通过 (`259417`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `nccl_p2p_example_multigpu.py` | L1 通过† | Jittor 通过 (`c1dd529bd3b2`) · PyTorch 通过 (`6f41c9dde6fc`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](workflows.md) · `examples/run_workflow.py nccl`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/util/collective/examples/nccl_p2p_example_multigpu.py)
 
@@ -1534,10 +1824,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `ray_serve_with_rllib.py` | L1 通过 | Jittor 通过 (`260942`) · PyTorch 通过 (`260942`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `ray_serve_with_rllib.py` | L1 通过 | Jittor 通过 (`d56f9d217f85`) · PyTorch 通过 (`80c83a06dee8`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](workflows.md) · `examples/run_workflow.py policy`
+
 
 [官方示例](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/ray_serve)
 
@@ -1547,7 +1840,7 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `distributed_sage_example.py` | L1 失败 | Jittor 失败 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `distributed_sage_example.py` | L1 失败 | Jittor 失败 (`ec20bd2bb0da`) · PyTorch 通过 (`1263610c8de9`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
@@ -1560,7 +1853,7 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `pbt_transformers.py` | L1 失败 | Jittor 失败 (`258702`) · PyTorch 失败 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `pbt_transformers.py` | L1 失败 | Jittor 失败 (`6a0dc4d2ddf1`) · PyTorch 失败 (`114324a718c1`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
@@ -1573,7 +1866,7 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `pbt_dcgan_mnist_func.py` | L1 失败 | Jittor 失败 (`258702`) · PyTorch 失败 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `pbt_dcgan_mnist_func.py` | L1 失败 | Jittor 失败 (`fef9dcec28bb`) · PyTorch 失败 (`fda18bddbbc6`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
@@ -1586,10 +1879,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `mnist_ptl_mini.py`<br>`92efde5b` · Lightning Tune，合成灰度图（训练 128 张、测试 64 张），1 次试验，1 轮<br>`5683a577` · Lightning Tune，合成灰度图（训练 128 张、测试 64 张），1 次试验，1 轮<br>`2f78cfaa` · Lightning Tune，合成灰度图（训练 128 张、测试 64 张），1 次试验，1 轮 | 基线 L1 失败<br>锁定版 92efde5b 合成数据 失败<br>5683a577 合成数据 失败<br>2f78cfaa 合成数据 失败 | Jittor 失败 (`260942`) · PyTorch 通过 (`260942`)<br>Jittor 失败 · PyTorch 通过 · Slurm `312910`<br>Jittor 失败 · PyTorch 通过 · Slurm `306576`<br>Jittor 失败 · PyTorch 通过 · Slurm `304831` | 其他配置 |
+| CPU | L1 · `e05f8d44` · `mnist_ptl_mini.py`<br>`92efde5b` · Lightning Tune，合成灰度图（训练 128 张、测试 64 张），1 次试验，1 轮<br>`5683a577` · Lightning Tune，合成灰度图（训练 128 张、测试 64 张），1 次试验，1 轮<br>`2f78cfaa` · Lightning Tune，合成灰度图（训练 128 张、测试 64 张），1 次试验，1 轮<br>`c4d276d9` · Lightning Tune，合成灰度图（训练 128 张、测试 64 张），1 次试验，1 轮 · layer_1=32, layer_2=64, lr=0.001, batch_size=32 | 基线 L1 失败<br>锁定版 92efde5b 合成数据 失败<br>5683a577 合成数据 失败<br>2f78cfaa 合成数据 失败<br>c4d276d9 合成数据 通过 | Jittor 失败 (`86eb2f82675d`) · PyTorch 通过 (`96e32324146b`)<br>Jittor 失败 (`f3c14b375a1a`) · PyTorch 通过 (`9da3087162eb`)<br>Jittor 失败 (`b45a5caf4219`) · PyTorch 通过 (`c1456ee243d4`)<br>Jittor 失败 (`2375acac0c4b`) · PyTorch 通过 (`ceff4123446e`)<br>Jittor 通过 (`8bc8bff732ea`) · PyTorch 通过 (`dab6d87bb364`) | 其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](workflows.md) · `examples/run_workflow.py lightning`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/mnist_ptl_mini.py)
 
@@ -1599,10 +1895,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `lightgbm_example.py` | L1 通过† | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `lightgbm_example.py` | L1 通过† | Jittor 通过 (`90499d7f6580`) · PyTorch 通过 (`b1cd94b33026`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/lightgbm_example.py)
 
@@ -1612,10 +1911,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `xgboost_example.py` | L1 通过† | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `xgboost_example.py` | L1 通过† | Jittor 通过 (`af15dc6e13c5`) · PyTorch 通过 (`ddd3a9af4933`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/xgboost_example.py)
 
@@ -1625,10 +1927,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `tensorflow_quick_start.py` | L1 通过† | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `tensorflow_quick_start.py` | L1 通过† | Jittor 通过 (`3caa44cfb91f`) · PyTorch 通过 (`29460bd27e98`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/tf/tensorflow_quick_start.py)
 
@@ -1638,10 +1943,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `tensorflow_mnist_example.py` | L1 通过† | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `tensorflow_mnist_example.py` | L1 通过† | Jittor 通过 (`d2fe04837445`) · PyTorch 通过 (`44b065c8ac2d`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/tf/tensorflow_mnist_example.py)
 
@@ -1651,7 +1959,7 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `tensorflow_autoencoder_example.py` | L1 失败 | Jittor 失败 (`258702`) · PyTorch 失败 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `tensorflow_autoencoder_example.py` | L1 失败 | Jittor 失败 (`209de6f32745`) · PyTorch 失败 (`354417d2ab05`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
@@ -1664,10 +1972,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `tune_tensorflow_mnist_example.py` | L1 通过† | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `tune_tensorflow_mnist_example.py` | L1 通过† | Jittor 通过 (`5e934ceffdd9`) · PyTorch 通过 (`fb9f8a399214`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/train/examples/tf/tune_tensorflow_mnist_example.py)
 
@@ -1677,10 +1988,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `tf_mnist_example.py` | L1 通过† | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `tf_mnist_example.py` | L1 通过† | Jittor 通过 (`5a9764cd073a`) · PyTorch 通过 (`278696e82067`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/python/ray/tune/examples/tf_mnist_example.py)
 
@@ -1690,8 +2004,8 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `horovod_pytorch_example.py` | L1 前置阻塞 | Jittor 前置阻塞 (`258702`) · PyTorch 通过 (`263161`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `horovod_pytorch_example.py` | L1 前置阻塞 | Jittor 前置阻塞 (`258703`) · PyTorch 通过 (`263161`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `horovod_pytorch_example.py` | L1 前置阻塞 | Jittor 前置阻塞 (`d625c4f2f2e2`) · PyTorch 通过 (`30de8b73c304`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `horovod_pytorch_example.py` | L1 前置阻塞 | Jittor 前置阻塞 (`4053bf8277ae`) · PyTorch 通过 (`1c2197c8d97e`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -1703,8 +2017,8 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `horovod_tune_example.py` | L1 前置阻塞 | Jittor 前置阻塞 (`258702`) · PyTorch 通过 (`263161`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `horovod_tune_example.py` | L1 前置阻塞 | Jittor 前置阻塞 (`258703`) · PyTorch 通过 (`263161`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `horovod_tune_example.py` | L1 前置阻塞 | Jittor 前置阻塞 (`7b0f845af413`) · PyTorch 通过 (`18ab51768761`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `horovod_tune_example.py` | L1 前置阻塞 | Jittor 前置阻塞 (`2219171d629b`) · PyTorch 通过 (`98061e429cd0`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -1729,10 +2043,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `vpg_custom_algorithm.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `vpg_custom_algorithm.py` | L1 通过 | Jittor 通过 (`258704`) · PyTorch 通过 (`258704`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `vpg_custom_algorithm.py` | L1 通过 | Jittor 通过 (`780ffcaa668f`) · PyTorch 通过 (`42472a55d7c6`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `vpg_custom_algorithm.py` | L1 通过 | Jittor 通过 (`1fdd65b66e7f`) · PyTorch 通过 (`fa567c0bcea6`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/algorithms/vpg_custom_algorithm.py)
 
@@ -1742,10 +2059,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `appo_custom_algorithm_w_shared_data_actor.py` | L1 通过 | Jittor 通过 (`261061`) · PyTorch 通过 (`261061`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `appo_custom_algorithm_w_shared_data_actor.py` | L1 通过 | Jittor 通过 (`261061`) · PyTorch 通过 (`261061`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `appo_custom_algorithm_w_shared_data_actor.py` | L1 通过 | Jittor 通过 (`1b09f3a056db`) · PyTorch 通过 (`8b79a7b8ac6d`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `appo_custom_algorithm_w_shared_data_actor.py` | L1 通过 | Jittor 通过 (`d4ecb2069095`) · PyTorch 通过 (`3df0fcacb0ef`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](workflows.md) · `examples/run_workflow.py appo`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/algorithms/appo_custom_algorithm_w_shared_data_actor.py)
 
@@ -1755,10 +2075,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `maml_lr_supervised_learning.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `maml_lr_supervised_learning.py` | L1 通过 | Jittor 通过 (`41806a237590`) · PyTorch 通过 (`e743bea27480`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/algorithms/maml_lr_supervised_learning.py)
 
@@ -1768,10 +2091,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `count_based_curiosity.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `count_based_curiosity.py` | L1 通过 | Jittor 通过 (`258704`) · PyTorch 通过 (`258704`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `count_based_curiosity.py` | L1 通过 | Jittor 通过 (`a8baba249618`) · PyTorch 通过 (`9895043cef83`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `count_based_curiosity.py` | L1 通过 | Jittor 通过 (`cac6fe75caa4`) · PyTorch 通过 (`311be93dcbbf`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/curiosity/count_based_curiosity.py)
 
@@ -1781,10 +2107,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `euclidian_distance_based_curiosity.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `euclidian_distance_based_curiosity.py` | L1 通过 | Jittor 通过 (`258704`) · PyTorch 通过 (`258704`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `euclidian_distance_based_curiosity.py` | L1 通过 | Jittor 通过 (`79016280d121`) · PyTorch 通过 (`9da37ba03246`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `euclidian_distance_based_curiosity.py` | L1 通过 | Jittor 通过 (`04619e210763`) · PyTorch 通过 (`b7e4a0d44676`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/curiosity/euclidian_distance_based_curiosity.py)
 
@@ -1794,10 +2123,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `intrinsic_curiosity_model_based_curiosity.py`<br>`92efde5b` · 在 Torch 模型配置中显式选用 ReLU<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU | 基线 L1 失败<br>锁定版 92efde5b 显式激活层 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过 | Jittor 失败 (`258702`) · PyTorch 通过 (`258702`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 失败 · PyTorch 通过 · Slurm `304831`<br>Jittor 通过 · PyTorch 通过 · Slurm `304845` | 其他配置 |
-| CUDA | L1 · `e05f8d44` · `intrinsic_curiosity_model_based_curiosity.py`<br>`92efde5b` · 在 Torch 模型配置中显式选用 ReLU<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU | 基线 L1 失败<br>锁定版 92efde5b 显式激活层 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过 | Jittor 失败 (`258704`) · PyTorch 通过 (`258704`)<br>Jittor 通过 · PyTorch 通过 · Slurm `312910`<br>Jittor 失败 · PyTorch 通过 · Slurm `304830`<br>Jittor 通过 · PyTorch 通过 · Slurm `304963` | 其他配置 |
+| CPU | L1 · `e05f8d44` · `intrinsic_curiosity_model_based_curiosity.py`<br>`92efde5b` · 在 Torch 模型配置中显式选用 ReLU<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU | 基线 L1 失败<br>锁定版 92efde5b 显式激活层 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过 | Jittor 失败 (`5e8d17b56cab`) · PyTorch 通过 (`d977e20b9508`)<br>Jittor 通过 (`1a3782379360`) · PyTorch 通过 (`79886460c1cd`)<br>Jittor 失败 (`ee00129237e5`) · PyTorch 通过 (`427a0b379911`)<br>Jittor 通过 (`fde59ddbcd15`) · PyTorch 通过 (`70d1c519fa4d`) | 其他配置 |
+| CUDA | L1 · `e05f8d44` · `intrinsic_curiosity_model_based_curiosity.py`<br>`92efde5b` · 在 Torch 模型配置中显式选用 ReLU<br>`2f78cfaa` · 代表配置<br>`2f78cfaa` · 在 Torch 模型配置中显式选用 ReLU | 基线 L1 失败<br>锁定版 92efde5b 显式激活层 通过<br>2f78cfaa 代表配置 失败<br>2f78cfaa 显式激活层 通过 | Jittor 失败 (`3b6c3d464fdd`) · PyTorch 通过 (`7508aa723cb5`)<br>Jittor 通过 (`7af7461b776d`) · PyTorch 通过 (`d704b1beffa3`)<br>Jittor 失败 (`169352b29111`) · PyTorch 通过 (`f1ff69d3999a`)<br>Jittor 通过 (`8805ba03fe86`) · PyTorch 通过 (`f54e2314f753`) | 其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](rllib-config.md#activations) · `intrinsic_curiosity_model_based_curiosity.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/curiosity/intrinsic_curiosity_model_based_curiosity.py)
 
@@ -1807,10 +2139,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `curriculum_learning.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `curriculum_learning.py` | L1 通过 | Jittor 通过 (`258704`) · PyTorch 通过 (`258704`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `curriculum_learning.py` | L1 通过 | Jittor 通过 (`2c138f668930`) · PyTorch 通过 (`bf0c596fc730`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `curriculum_learning.py` | L1 通过 | Jittor 通过 (`9d51cf433a92`) · PyTorch 通过 (`15f52c6f87e7`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/curriculum)
 
@@ -1820,10 +2155,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `hierarchical_training.py` | L1 通过 | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `hierarchical_training.py` | L1 通过 | Jittor 通过 (`258704`) · PyTorch 通过 (`258704`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `hierarchical_training.py` | L1 通过 | Jittor 通过 (`63b55a0736f8`) · PyTorch 通过 (`ebf8133d75e4`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `hierarchical_training.py` | L1 通过 | Jittor 通过 (`f123ca98ad7c`) · PyTorch 通过 (`9ea4cf0afefe`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/tree/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/hierarchical)
 
@@ -1833,8 +2171,8 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `quadx_waypoints.py` | L1 失败 | Jittor 失败 (`258702`) · PyTorch 失败 (`258702`) | 锁定版及其他配置 |
-| CUDA | L1 · `e05f8d44` · `quadx_waypoints.py` | L1 失败 | Jittor 失败 (`258704`) · PyTorch 失败 (`258704`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `quadx_waypoints.py` | L1 失败 | Jittor 失败 (`2c4cc372f4b9`) · PyTorch 失败 (`ce04efff26f5`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `quadx_waypoints.py` | L1 失败 | Jittor 失败 (`8550818b866e`) · PyTorch 失败 (`e866ea8b09f7`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -1847,7 +2185,7 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
 | CPU | — | 未验证 | — | 其他配置 |
-| CUDA | L1 · `e05f8d44` · `auto_pipeline_for_host_to_device_data_transfer.py` | L1 失败 | Jittor 失败 (`258704`) · PyTorch 失败 (`258704`) | 锁定版及其他配置 |
+| CUDA | L1 · `e05f8d44` · `auto_pipeline_for_host_to_device_data_transfer.py` | L1 失败 | Jittor 失败 (`04947abc88c2`) · PyTorch 失败 (`bae7a9a6db13`) | 锁定版及其他配置 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
 
@@ -1872,10 +2210,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `sklearn_quickstart.py` | L1 通过† | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `sklearn_quickstart.py` | L1 通过† | Jittor 通过 (`0fcd073f79b3`) · PyTorch 通过 (`279b87785c00`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](upstream-guide.md#arguments) · `tools/example_command.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/sklearn_quickstart.py)
 
@@ -1885,10 +2226,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `tutorial_tensorflow.py` | L1 通过† | Jittor 通过 (`258702`) · PyTorch 通过 (`258702`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `tutorial_tensorflow.py` | L1 通过† | Jittor 通过 (`65e2a75f61c5`) · PyTorch 通过 (`3836935f2097`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](workflows.md) · `examples/run_workflow.py tensorflow`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/doc/source/serve/doc_code/tutorial_tensorflow.py)
 
@@ -1898,7 +2242,7 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `parametric_actions_cartpole.py` | L1 失败 | Jittor 失败 (`263159`) · PyTorch 失败 (`263159`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `parametric_actions_cartpole.py` | L1 失败 | Jittor 失败 (`b214b788a59b`) · PyTorch 失败 (`743b5a14d621`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
@@ -1911,7 +2255,7 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `attention_net_supervised.py` | L1 失败 | Jittor 失败 (`261506`) · PyTorch 失败 (`261506`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `attention_net_supervised.py` | L1 失败 | Jittor 失败 (`1ee0d096dac9`) · PyTorch 失败 (`2da82ee6fd1b`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
@@ -1924,10 +2268,13 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `run_connector_policy.py` | L1 通过 | Jittor 通过 (`261506`) · PyTorch 通过 (`261506`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `run_connector_policy.py` | L1 通过 | Jittor 通过 (`939ab6cbd1f1`) · PyTorch 通过 (`05344cf3a2c6`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |
+
+[运行](rllib-config.md#legacy) · `run_connector_policy.py`
+
 
 [官方示例](https://github.com/ray-project/ray/blob/03491225d59a1ffde99c3628969ccf456be13efd/rllib/examples/_old_api_stack/connectors/run_connector_policy.py)
 
@@ -1937,7 +2284,7 @@ Jittor 锁定版与复测版均未通过自动搬运的耗时断言。各自的�
 
 | 芯片 | 选定范围 | 结果 | 证据 | 未覆盖 |
 |---|---|---|---|---|
-| CPU | L1 · `e05f8d44` · `self_play_with_policy_checkpoint.py` | L1 失败 | Jittor 失败 (`261506`) · PyTorch 失败 (`261506`) | 锁定版及其他配置 |
+| CPU | L1 · `e05f8d44` · `self_play_with_policy_checkpoint.py` | L1 失败 | Jittor 失败 (`86fea2e4eaee`) · PyTorch 失败 (`a29f30e2118f`) | 锁定版及其他配置 |
 | CUDA | — | 未验证 | — | 待目标硬件执行 |
 | ROCm | — | 未验证 | — | 待目标硬件执行 |
 | Ascend | — | 未验证 | — | 待目标硬件执行 |

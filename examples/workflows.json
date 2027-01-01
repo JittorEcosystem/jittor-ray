@@ -1,0 +1,121 @@
+{
+  "translate": {
+    "source": "doc/source/serve/doc_code/translator_example.py",
+    "sha256": "00f65955275e5714ef38fb292d49bc142bd21a95dbc84a361f3669fa35bc9814",
+    "devices": [
+      "cpu",
+      "cuda"
+    ]
+  },
+  "whisper": {
+    "source": "doc/source/serve/doc_code/whisper_example.py",
+    "sha256": "9bebdf5bc2634f5075c693c6836fc29ef295ede12008d359a3134838e924d8df",
+    "devices": [
+      "cuda"
+    ]
+  },
+  "stream": {
+    "source": "doc/source/serve/doc_code/streaming_tutorial.py",
+    "sha256": "1f678efae5410c4ec79ee6ebf74072b174360d708bcf0ba2cd53a8537064cc41",
+    "devices": [
+      "cpu",
+      "cuda"
+    ]
+  },
+  "sentiment": {
+    "source": "doc/source/serve/doc_code/distilbert.py",
+    "sha256": "cf82a839b20af727eb079aeda150bbd91e69714ad63da747daa88e7d65e05822",
+    "devices": [
+      "cpu",
+      "cuda"
+    ]
+  },
+  "vision": {
+    "source": "doc/source/serve/doc_code/image_classifier_example.py",
+    "sha256": "1d5409af05729c9d546b81194534f99b301eaaf122519af226723345e0661a62",
+    "devices": [
+      "cpu",
+      "cuda"
+    ]
+  },
+  "accelerate": {
+    "source": "python/ray/train/examples/accelerate/accelerate_torch_trainer.py",
+    "sha256": "bf68735759c92e3abde0d0cd1d6206a3c67df9459ed7a8903ae54fc9704bae6a",
+    "devices": [
+      "cpu",
+      "cuda"
+    ]
+  },
+  "multiplex": {
+    "source": "doc/source/serve/doc_code/multiplexed.py",
+    "sha256": "318e1fd67241ff751cff3f1aa1b325c6250926a2eb9a7e283a5145bdee1cc614",
+    "devices": [
+      "cpu"
+    ]
+  },
+  "gradio": {
+    "source": "doc/source/serve/doc_code/gradio-integration.py",
+    "sha256": "f8285705e233b9ce19fc8cfe93077194369d12ca50d9699b8af40d16221cc243",
+    "devices": [
+      "cpu"
+    ]
+  },
+  "protobuf": {
+    "source": "doc/source/serve/doc_code/grpc_proxy/grpc_guide.py",
+    "sha256": "2d719ba8c439dd78519804c47595ec0badee20c29dac19f455045c4e0e33aa55",
+    "devices": [
+      "cpu"
+    ]
+  },
+  "redeploy": {
+    "source": "doc/source/serve/doc_code/fault_tolerance/sleepy_pid.py",
+    "sha256": "9b2bfd13c8cc496c197e0ad07e30153384ee0599f873e5dccb82203e41018945",
+    "devices": [
+      "cpu"
+    ]
+  },
+  "summarize": {
+    "source": "doc/source/serve/doc_code/production_guide/text_ml.py",
+    "sha256": "2253103ccf450c7a5f84282f0b9d9ea01a6f98ab34ffdbad8d2d37a3c416e3ca",
+    "devices": [
+      "cpu",
+      "cuda"
+    ]
+  },
+  "nccl": {
+    "source": "python/ray/util/collective/examples/nccl_p2p_example_multigpu.py",
+    "sha256": "a0547189edaf09bed35be1a0a72145ec5a8b1dbe91616ed9d9d6507412fa9c45",
+    "devices": [
+      "cuda"
+    ]
+  },
+  "policy": {
+    "source": "rllib/examples/ray_serve/ray_serve_with_rllib.py",
+    "sha256": "56caea8f01f27ebc6d13a5b0e692aebffe6ada1a134adfd7ffc12a7937fda099",
+    "devices": [
+      "cpu"
+    ]
+  },
+  "lightning": {
+    "source": "python/ray/tune/examples/mnist_ptl_mini.py",
+    "sha256": "210bef7330986b9b9dba482cbb023fb8ee9121f1f6cc74558b15d58bc12232b8",
+    "devices": [
+      "cpu"
+    ]
+  },
+  "appo": {
+    "source": "rllib/examples/algorithms/appo_custom_algorithm_w_shared_data_actor.py",
+    "sha256": "b150c1e670d5d000f4fde1f90e51d94428dffb147c63051c16d974fd0d8a8fd6",
+    "devices": [
+      "cpu",
+      "cuda"
+    ]
+  },
+  "tensorflow": {
+    "source": "doc/source/serve/doc_code/tutorial_tensorflow.py",
+    "sha256": "1fd42b334d34681bee5a8c2cdb7d6fe86bf82e5a5e733e7ef1189e8cc6d96185",
+    "devices": [
+      "cpu"
+    ]
+  }
+}

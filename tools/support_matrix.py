@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate task support and readable validation records in both languages."""
 import argparse
+import example_routes
 import cuda_evidence
 import hashlib
 import json
@@ -150,6 +151,7 @@ def render(config,results,en):
             intro += [l1_retest.summary(batch, table, revision, en), '']
         support[4:4] = intro
         validation[4:4] = intro
+    routes = example_routes.catalog(items, table)
     for task in items:
         cpu_example = results.get("cpu_examples", {}).get(task.get("directory"))
         title = task['en' if en else 'zh']
@@ -163,21 +165,21 @@ def render(config,results,en):
                 runs=[r for r in results['runs'] if r['kind']=='official-tests'];scope=f"{len(config['official_nodes'])} selected official nodes" if en else f"{len(config['official_nodes'])} 个官方节点";evidence='; '.join(r['backend']+': '+str(len(passed_nodes(r)))+'/'+str(len(r['collected']))+(' passed' if en else ' 通过') for r in runs) or '—';uncovered='Remaining official tests and distributed workers' if en else '其余官方测试及分布式 worker'
             elif d == 'CPU' and cpu_example:
                 runs = cpu_example['runs']
-                jobs = dict.fromkeys(item['job_id'] for item in runs.values())
-                job = ', '.join(str(job_id) for job_id in jobs)
+                digests = ' · '.join(f"{role} `{item['raw_sha256'][:12]}`"
+                                     for role, item in runs.items())
                 if task['directory'] == DATA_BASICS:
                     scope = '4 CPUs, 1 Tune trial over `ray.data.range(10)`' if en else '4 个 CPU 槽位，1 次 Tune 试验读取 `ray.data.range(10)`'
-                    evidence = ('L1 · both environments read each row 0–9 exactly once' if en else 'L1 · 两套环境均完整读取 0–9 共 10 行，每行一次') + f' · Slurm `{job}`'
+                    evidence = ('L1 · both environments read each row 0–9 exactly once' if en else 'L1 · 两套环境均完整读取 0–9 共 10 行，每行一次') + ' · ' + digests
                 elif task['directory'] == DATA_PREPROCESSORS:
                     scope = ('Official split, scaling, imputation, custom transform and concatenation examples' if en else
                              '官方分片、缩放、缺失值填补、自定义变换和列拼接片段')
-                    evidence = ('L1 · 9/9 checks in both environments' if en else 'L1 · 两套环境各通过 9/9 项检查') + f' · Slurm `{job}`'
+                    evidence = ('L1 · 9/9 checks in both environments' if en else 'L1 · 两套环境各通过 9/9 项检查') + ' · ' + digests
                     uncovered = 'XGBoost trainer section and other configurations' if en else 'XGBoost 训练段及其他配置'
                 else:
                     scope = '`--smoke-test`, 10 trials, 5 reports each' if en else '`--smoke-test`，10 次试验，每次 5 条报告'
                     evidence = 'L1 · ' + ' · '.join(f"{name} best `mean_loss={item['best_mean_loss']:.8f}`" if en else
                                                     f"{name} 最优 `mean_loss={item['best_mean_loss']:.8f}`"
-                                                    for name, item in runs.items()) + f' · Slurm `{job}`'
+                                                    for name, item in runs.items()) + ' · ' + digests
                     uncovered = 'Model training and other configurations' if en else '模型训练及其他配置'
             elif d!='CPU':uncovered='Hardware execution pending' if en else '待目标硬件执行'
             if d == 'CUDA' and task['id'] == 'unit-tests' and 'cuda_units' in results:
@@ -221,7 +223,14 @@ def render(config,results,en):
                 evidence += '<br>' + result
             links.append(f"[{label}](validation{suffix}.md#{task['id']})")
             validation.append(f'| {d} | {scope} | {label} | {evidence} | {uncovered} |')
-        support.append(f'| [{title}]({url}) | ' + ' | '.join(links) + ' |')
+        usage = ''
+        if task['id'] in routes:
+            route = routes[task['id']]
+            target = example_routes.doc(route, en)
+            caption = 'Run' if en else '运行'
+            usage = f' · [{caption}]({target})'
+            validation += ['', f'[{caption}]({target}) · `{route[4]}`', '']
+        support.append(f'| [{title}]({url}){usage} | ' + ' | '.join(links) + ' |')
         if task['id']=='unit-tests':
             validation += ['',('Selected CPU nodes: ' if en else 'CPU 选定节点：')+', '.join('`'+p+'`' for p in task['paths']),'']
             if 'unit_retest' in results:
@@ -281,6 +290,13 @@ def main():
             meta = results['l1_baseline']
             table = l1_baseline.load(meta, config, examples)
             pages['l1-baseline'] = render_l1_page(config, results, table, examples, en)
+            if not en:
+                module = ROOT / 'jittor_ray/_examples.py'
+                code = example_routes.generate(example_routes.catalog(examples, table))
+                if a.update:
+                    module.write_bytes(code.encode('utf8'))
+                elif not module.exists() or module.read_text(encoding='utf8') != code:
+                    raise ValueError('Stale jittor-ray find catalog')
             readme = ROOT / ('README.en.md' if en else 'README.md')
             original = readme.read_text(encoding='utf-8')
             updated = readme_with_coverage(original, table, results, config, en)

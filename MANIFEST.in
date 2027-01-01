@@ -1,0 +1,9 @@
+include AGENTS.md README.en.md compatibility.json requirements.txt
+graft docs
+graft examples
+graft support
+graft tests
+graft tools
+graft upstream
+global-exclude *.py[cod]
+prune .pytest_cache

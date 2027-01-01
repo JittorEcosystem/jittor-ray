@@ -36,3 +36,7 @@ The [example baseline](l1-baseline.en.md) reads `l1_baseline` in `support/result
 The [unit test follow-up](validation.en.md#unit-retest) reads `unit_retest`. It separates CPU, single-GPU and dual-GPU results for both backends. Match setup, call and teardown by node ID and check fallback counts in the reports. Preserve skip reasons and failed assertions. A separate correctness check cannot override a timing failure. Offline training evidence belongs only to the local example.
 
 After changing the evidence, run `python tools/support_matrix.py --update`, check both README summaries and run the full host test suite. Repeating the experiments requires the corresponding revisions, dependencies and hardware.
+
+The support generator also builds the installed lookup index from official source paths, `examples/arguments.csv`, `examples/workflows.json` and the special cases in `tools/example_routes.py`. Edit these inputs and run `python tools/support_matrix.py --update`. Check the wheel, CLI and source distribution with `python tools/check_package.py`. Paired retests can use a measurement script SHA-256 plus the two separate artifact digests. Retain the original reports outside Git.
+
+The L1 example tables identify each report by the first 12 hexadecimal digits of its SHA-256 digest. Keep the complete digests in the evidence records.

@@ -4,12 +4,12 @@
 
 | 范围 | 环境 | CPU | CUDA | 所选设备均通过 |
 |---|---|---:|---:|---:|
-| 跨版本累计 | Jittor | 105/129 | 54/63 | 111/142 |
+| 跨版本累计 | Jittor | 109/129 | 54/63 | 115/142 |
 | 跨版本累计 | 原生 PyTorch | 113/129 | 57/63 | 120/142 |
 | 历史基线 | Jittor | 93/129 | 42/63 | 97/142 |
 | 历史基线 | 原生 PyTorch | 113/129 | 57/63 | 120/142 |
 
-扣除 11 项外部框架环境检查后，累计通过数为 Jittor 100/131 · 原生 PyTorch 109/131。
+扣除 11 项外部框架环境检查后，累计通过数为 Jittor 104/131 · 原生 PyTorch 109/131。
 
 累计结果按任务去重。复测要求两个框架在同一版本组合、同一配置下通过全部所选设备。各设备的结果见[验收记录](validation.md)。
 
@@ -18,26 +18,22 @@
 | 模块 | 任务数 | Jittor 通过 | PyTorch 通过 | 仅 PyTorch 通过 | 两端均未完整通过 |
 |---|---:|---:|---:|---:|---:|
 | Train | 17 | 9 | 13 | 4 | 4 |
-| Tune | 21 | 17 | 19 | 2 | 2 |
+| Tune | 21 | 19 | 19 | 0 | 2 |
 | Data | 5 | 5 | 5 | 0 | 0 |
 | Serve | 32 | 27 | 27 | 0 | 5 |
-| RLlib | 63 | 50 | 53 | 3 | 10 |
+| RLlib | 63 | 52 | 53 | 1 | 10 |
 | AIR | 1 | 1 | 1 | 0 | 0 |
 | Util | 3 | 2 | 2 | 0 | 1 |
 
 最后一列含 Serve 的两项专用硬件检查。两端结果不同的任务仍需逐项定位原因。
 
-## 仅 PyTorch 完整通过的任务 (9)
+## 仅 PyTorch 完整通过的任务 (5)
 
 | 任务与证据 | Jittor 基线未通过的设备及结果 |
 |---|---|
-| [Ax 实验搜索](validation.md#task-a924e3d86df8) | CPU · 失败 |
 | [DeepSpeed 分布式训练](validation.md#task-745ebfae204a) | CUDA · 前置阻塞 |
-| [策略模块新接口迁移](validation.md#task-42257cdb709f) | CPU · 失败 |
 | [确定性采样与训练调试](validation.md#task-626eb7bffacd) | CPU · 失败 |
-| [行为克隆与 PPO 微调](validation.md#task-70417023bb7c) | CPU · 失败 |
 | [图神经网络分布式训练](validation.md#task-0788cd878e68) | CPU · 失败 |
-| [Lightning 模型调参](validation.md#task-ebf3b19687c6) | CPU · 失败 |
 | [Horovod 分布式训练](validation.md#task-d610dc6e5fd9) | CPU · 前置阻塞 / CUDA · 前置阻塞 |
 | [Horovod 训练调参](validation.md#task-0cb51454076f) | CPU · 前置阻塞 / CUDA · 前置阻塞 |
 
