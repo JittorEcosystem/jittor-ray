@@ -49,7 +49,12 @@ runpy.run_path(sys.argv[0], run_name="__main__")' "$EX/connectors/frame_stacking
 python "$EX/offline_rl/offline_rl.py" --stop-iters=1
 ```
 
-BC followed by PPO also needs `tests/data/cartpole/cartpole-v1_large` relative to the `rllib` directory. The pinned Jittor revision has an outstanding failure in this example. The activation setting alone is insufficient for the complete run.
+BC followed by PPO needs `tests/data/cartpole/cartpole-v1_large` under `rllib`. The quickstart pin has a known failure. For this example, use a separate CPU environment built from Jittor `c4d276d954fcfa76fbaa3e608c10d6eb65566e64` with its own shim and cache. Set the three hidden activations in the copy as above. The script checks returns of at least 200 before fine-tuning and 250 after fine-tuning.
+
+```bash
+python "$EX/offline_rl/train_w_bc_finetune_w_ppo.py" --num-cpus=8 --num-env-runners=0 \
+  --num-learners=0 --num-gpus-per-learner=0 --framework=torch
+```
 
 ## Legacy connectors
 

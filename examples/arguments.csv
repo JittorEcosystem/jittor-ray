@@ -22,6 +22,7 @@ python/ray/train/examples/tf/tensorflow_mnist_example.py,cpu,--num-workers=2 --e
 python/ray/train/examples/tf/tensorflow_quick_start.py,cpu,,external
 python/ray/train/examples/tf/tune_tensorflow_mnist_example.py,cpu,--smoke-test,external
 python/ray/tune/examples/async_hyperband_example.py,cpu,--smoke-test,
+python/ray/tune/examples/ax_example.py,cpu,--smoke-test,
 python/ray/tune/examples/bayesopt_example.py,cpu,--smoke-test,
 python/ray/tune/examples/bohb_example.py,cpu,,
 python/ray/tune/examples/custom_func_checkpointing.py,cpu,--smoke-test,
@@ -108,4 +109,5 @@ rllib/examples/ray_tune/custom_logger.py,cpu,,
 rllib/examples/ray_tune/custom_progress_reporter.py,cpu,,
 rllib/examples/rl_modules/custom_lstm_rl_module.py,cpu,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=0 --no-tune,
 rllib/examples/rl_modules/custom_lstm_rl_module.py,cuda,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=1 --no-tune,
+rllib/examples/rl_modules/migrate_modelv2_to_new_api_stack_by_config.py,cpu,,
 rllib/examples/rl_modules/pretraining_single_agent_training_multi_agent.py,cpu,--enable-new-api-stack --framework=torch --num-cpus=8 --stop-iters=1 --stop-timesteps=4000 --num-env-runners=0 --num-learners=0 --num-gpus-per-learner=0 --num-agents=2 --stop-reward-pretraining=10,

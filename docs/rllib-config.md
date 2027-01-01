@@ -49,7 +49,12 @@ runpy.run_path(sys.argv[0], run_name="__main__")' "$EX/connectors/frame_stacking
 python "$EX/offline_rl/offline_rl.py" --stop-iters=1
 ```
 
-行为克隆与 PPO 微调还依赖 `rllib` 目录下的 `tests/data/cartpole/cartpole-v1_large`。此示例在仓库固定的 Jittor 版本上仍有失败记录，仅修改激活层配置无法保证完成训练。
+行为克隆与 PPO 微调需要 `rllib` 下的 `tests/data/cartpole/cartpole-v1_large`。快速入门的固定版本在此示例上仍有失败记录。请为此例使用 Jittor `c4d276d954fcfa76fbaa3e608c10d6eb65566e64` 单独建立 CPU 环境、兼容层目录和编译缓存，按上表修改副本中的三处激活层配置。脚本要求微调前回报至少为 200，微调后至少为 250。
+
+```bash
+python "$EX/offline_rl/train_w_bc_finetune_w_ppo.py" --num-cpus=8 --num-env-runners=0 \
+  --num-learners=0 --num-gpus-per-learner=0 --framework=torch
+```
 
 ## 旧版连接器
 

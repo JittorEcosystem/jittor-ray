@@ -22,6 +22,9 @@ def test_catalog():
         assert all(arg.startswith("--") for arg in args)
     tune = "python/ray/tune/examples/tune_basic_example.py"
     assert index[tune, "cpu"][1] == ["--smoke-test"]
+    assert index["python/ray/tune/examples/ax_example.py", "cpu"][1] == ["--smoke-test"]
+    migration = "rllib/examples/rl_modules/migrate_modelv2_to_new_api_stack_by_config.py"
+    assert index[migration, "cpu"][1] == []
 
 
 def test_source_digest_and_quoting(tmp_path):
